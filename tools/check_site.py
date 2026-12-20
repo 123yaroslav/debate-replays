@@ -33,9 +33,10 @@ assert update(html) == html, "Rebuild with python tools/site_figures.py --write"
 rows = read_csv(root / "data/arguments.csv")
 n = len(rows)
 a, b = [sum(r[key] for r in rows) for key in ("votes", "none")]
-assert f"<strong>{n}</strong>" in html and f"<strong>{16 * n:,}</strong>" in html
-assert f"{a} times with votes and {b} times without, in {8 * n:,} replays" in html
-assert "794 of 872 traces (91.1%)" in html and "37 of 872 explanations (4.2%)" in html
+details = "\n".join(re.findall(r"<details\b.*?</details>", html, re.S))
+assert f"{n} split decisions" in details and f"{16 * n:,} replays" in details
+assert f"{a} times with votes and {b} times without, in {8 * n:,} replays" in details
+assert "794 of 872 traces (91.1%)" in details and "37 of 872 explanations (4.2%)" in details
 assert (site / "paper.pdf").read_bytes().startswith(b"%PDF")
 print(
     "Switch chart, five result tables, totals, local links, paper file and BibTeX checked."

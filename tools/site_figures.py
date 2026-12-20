@@ -84,12 +84,12 @@ def render():
             bars.append(
                 f'  <div class="bar {label}"><span class="sr">Votes {label}</span>'
                 f'<div class="track"><i style="width:{percent / 0.6:.4f}%"></i></div>'
-                f'<b><span class="pct">{percent:.1f}%</span><span class="count">{count} / {n * 8}</span></b></div>'
+                f'<b><span class="pct">{percent:.0f}%</span><span class="count">{count} / {n * 8}</span></b></div>'
             )
         rates.extend(
             [
                 '<div class="model">',
-                f"  <h3>{name}<small>{n} splits</small></h3>",
+                f'  <h3>{name}<small class="count">{n} splits</small></h3>',
                 *bars,
                 "</div>",
             ]
