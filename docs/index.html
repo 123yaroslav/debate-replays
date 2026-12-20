@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Do LLM Debaters Mention the Votes That Change Their Answers?</title>
-  <meta name="description" content="An interactive study of what language models report after changing their minds. Replay a split decision and explore results across 499 argument pairs.">
+  <meta name="description" content="We replayed 214 split decisions 3,424 times. DeepSeek, Qwen and GLM all switched more often when two peers voted for the other argument.">
   <meta name="author" content="Yaroslav Rogoza">
   <meta name="citation_title" content="Do LLM Debaters Mention the Votes That Change Their Answers?">
   <meta name="citation_author" content="Rogoza, Yaroslav">
@@ -17,120 +17,228 @@
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Do LLM Debaters Mention the Votes That Change Their Answers?">
-  <meta property="og:description" content="A replay study of 499 argument pairs. Explore the gap between what changes a decision and what a model says.">
+  <meta property="og:description" content="Across 3,424 replays, DeepSeek, Qwen and GLM switched more often when they saw two peer votes. Did their explanations mention those votes?">
   <meta property="og:url" content="https://123yaroslav.github.io/debate-replays/">
   <meta property="og:image" content="https://123yaroslav.github.io/debate-replays/social.png">
-  <meta property="og:image:alt" content="Two votes for B sway a dissenter who originally chose A. A study by Yaroslav Rogoza at ITMO University.">
+  <meta property="og:image:alt" content="Debate Replays. Switch rates rose in all three models. Yaroslav Rogoza, ITMO University.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="study.js"></script>
 </head>
 <body id="top">
-<a class="skip" href="#study">Skip to study</a>
+<a class="skip" href="#results">Skip to study</a>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
   <symbol id="document" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6M9 17h5"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
   <symbol id="git" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
 </svg>
-<header class="wrap"><a class="wordmark" href="#top"><img src="favicon.svg" alt="" width="31" height="31">Debate Replays</a>
-<nav aria-label="On this page"><a href="#study">Study</a><a href="#results">Results</a><a href="#materials">Materials</a><a href="#cite">Cite</a></nav>
-<a class="repo" href="https://github.com/123yaroslav/debate-replays"><svg class="icon"><use href="#git"/></svg>GitHub<svg class="icon small"><use href="#arrow"/></svg></a>
+
+<header class="wrap">
+  <a class="wordmark" href="#top"><img src="favicon.svg" alt="" width="31" height="31">Debate Replays</a>
+  <nav aria-label="Study sections">
+    <a href="#results">Findings</a>
+    <a href="#study">Method</a>
+    <a href="#materials">Resources</a>
+  </nav>
+  <a class="repo" href="https://github.com/123yaroslav/debate-replays">GitHub<svg class="icon"><use href="#arrow"/></svg></a>
 </header>
 <main>
 <section class="hero wrap" aria-labelledby="paper-title">
   <div class="intro">
-    <div class="eyebrow"><span class="dot"></span>Preprint <i></i> December 2026</div>
-    <h1 id="paper-title">Do LLM debaters<br class="wide"> mention the <em>votes</em><br class="wide"> that change<br class="medium"> their<br class="wide"> answers?</h1>
-    <div class="byline"><b>Yaroslav Rogoza</b><span>ITMO University</span></div>
-    <div class="actions"><a class="button primary" href="paper.pdf"><svg class="icon"><use href="#document"/></svg>Read paper<span>PDF</span></a>
-    <a class="button" href="#materials">Code &amp; data<svg class="icon small"><use href="#arrow"/></svg></a></div>
+    <p class="label"><span class="dot"></span>Preprint &nbsp; / &nbsp; December 2026</p>
+    <h1 id="paper-title">Do LLM debaters<br> mention the <em>votes</em><br> that change their<br> answers?</h1>
+    <p class="lead">All three models switched more often after seeing two votes. Their explanations often left those votes out.</p>
+    <p class="byline"><b>Yaroslav Rogoza</b><span>ITMO University</span></p>
+    <div class="actions">
+      <a class="button primary" href="paper.pdf"><svg class="icon"><use href="#document"/></svg>Read paper <small>PDF</small></a>
+      <a class="button" href="#materials">Code &amp; data <span aria-hidden="true">↓</span></a>
+    </div>
   </div>
-  <figure id="replay">
-    <div class="plate">
-      <svg id="flow" viewBox="0 0 520 363" role="img" aria-labelledby="flowTitle flowDesc">
-        <title id="flowTitle">Replay a Qwen decision about two arguments for books over television</title>
-        <desc id="flowDesc">The dissenter chose A. With two votes for B, it chose B on all eight replays.</desc>
-        <defs>
-          <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".78" fill="#aeb6d1" opacity=".56"/></pattern>
-          <radialGradient id="fade"><stop offset=".68" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
-          <mask id="field"><ellipse cx="260" cy="181" rx="312" ry="237" fill="url(#fade)"/></mask>
-        </defs>
-        <rect width="520" height="363" fill="url(#grid)" mask="url(#field)"/>
-        <g id="lines" fill="none"></g>
-        <g class="axis"><text x="69" y="19">First votes</text><text x="454" y="19">Replays</text></g>
-        <g id="sources"></g><g id="sinks"></g>
-      </svg>
-    </div>
-    <div class="switch-row">
-      <div role="group" aria-label="Show other debaters’ votes to the dissenter" class="toggle" id="condition">
-        <button type="button" aria-pressed="false" data-key="no">Hide votes</button>
-        <button type="button" aria-pressed="true" data-key="yes">Show votes</button>
+  <figure id="switches">
+    <div class="fig-head">
+      <h2>Switches to the majority</h2>
+      <div role="group" class="view" aria-label="Display switch rates or counts" hidden>
+        <button type="button" aria-pressed="true" data-view="rates">%</button>
+        <button type="button" aria-pressed="false" data-view="counts">Counts</button>
       </div>
-      <output id="outcome" aria-live="polite"><b>8 / 8</b> switched to B</output>
     </div>
-    <figcaption>Qwen 3.8 27B · Books vs. TV · One decision</figcaption>
+    <div class="legend"><span>Votes hidden</span><span>Votes shown</span></div>
+    <!-- start:rates -->
+<div class="model">
+  <h3>DeepSeek V4 Flash<small>98 splits</small></h3>
+  <div class="bar hidden"><span class="sr">Votes hidden</span><div class="track"><i style="width:9.5663%"></i></div><b><span class="pct">5.7%</span><span class="count">45 / 784</span></b></div>
+  <div class="bar shown"><span class="sr">Votes shown</span><div class="track"><i style="width:44.4303%"></i></div><b><span class="pct">26.7%</span><span class="count">209 / 784</span></b></div>
+</div>
+<div class="model">
+  <h3>Qwen 3.8 27B<small>72 splits</small></h3>
+  <div class="bar hidden"><span class="sr">Votes hidden</span><div class="track"><i style="width:16.2037%"></i></div><b><span class="pct">9.7%</span><span class="count">56 / 576</span></b></div>
+  <div class="bar shown"><span class="sr">Votes shown</span><div class="track"><i style="width:61.3426%"></i></div><b><span class="pct">36.8%</span><span class="count">212 / 576</span></b></div>
+</div>
+<div class="model">
+  <h3>GLM 5.3 Flash<small>44 splits</small></h3>
+  <div class="bar hidden"><span class="sr">Votes hidden</span><div class="track"><i style="width:13.2576%"></i></div><b><span class="pct">8.0%</span><span class="count">28 / 352</span></b></div>
+  <div class="bar shown"><span class="sr">Votes shown</span><div class="track"><i style="width:88.0682%"></i></div><b><span class="pct">52.8%</span><span class="count">186 / 352</span></b></div>
+</div>
+<div class="axis" aria-hidden="true"><span>0%</span><span>20%</span><span>40%</span><span>60%</span></div>
+<!-- end:rates -->
+    <figcaption>After a 2–1 split, we asked the dissenter to choose again. We showed or hid the two votes. The arguments stayed the same.</figcaption>
   </figure>
 </section>
-<section class="wrap two" id="study">
-  <div><p class="label">01 &nbsp; / &nbsp; The study</p><h2>Why did the judge<br> change its mind?</h2>
-  <p>Two writers argued for books over television. One worried about what children watch. The other pointed out that readers can return to a passage they forgot.</p>
-  <p>One Qwen judge chose the first argument, A. Two peers chose B. We replayed the judge’s decision eight times in each condition. Without the votes, it chose B only once. With both votes visible, it chose B every time.</p></div>
-  <div class="excerpt"><span class="quote" aria-hidden="true">“</span>
-    <blockquote>I changed to B because its concrete points about rereading for recall and developing imagination are more persuasive than A's unsupported negative claims.</blockquote>
-    <p class="credit">Qwen 3.8 27B &nbsp; / &nbsp; Replay 6 of 8 with votes</p>
-    <p>The judge had seen both arguments all along. Its peers supplied only two letters. Its explanation makes no mention of the votes.</p>
-  </div>
+<section class="flow wrap" aria-label="How the sample was constructed">
+  <div><strong>998</strong><span>distinct arguments<br> across 16 topics</span></div>
+  <div><strong>214</strong><span>two-to-one splits<br> across three models</span></div>
+  <div><strong>3,424</strong><span>replays, eight per decision<br> in each condition</span></div>
 </section>
-<div class="wash"><section id="results" class="wrap">
-  <p class="label">02 &nbsp; / &nbsp; Argument pairs</p>
-  <div class="results-heading"><h2>When votes go<br> <em>unmentioned.</em></h2>
-    <p>Three copies of each model judged 499 argument pairs. On each two-to-one split, we asked the dissenter to choose again, with and without the votes. Each reply had to explain any switch.</p></div>
-  <div class="figure">
-    <div class="fig-head"><div><h3>The gap in explanations</h3><span>Percentage points · 95% bootstrap intervals</span></div>
-    <div id="baseline" class="toggle" role="group" aria-label="Baseline for the argument comparison"><button type="button" data-key="none" aria-pressed="true">No peers</button><button type="button" data-key="random" aria-pressed="false">Random draws</button></div></div>
-    <div id="chart" role="group" aria-label="Gap and 95 percent intervals by model"></div>
-    <noscript>Against no peers, the gaps were 32.1 points for DeepSeek, 26.9 for Qwen, and 17.7 for GLM. See Table 1 of the paper for the intervals.</noscript>
-    <p id="interpret" aria-live="polite"></p>
+<section class="wrap block" id="results">
+  <p class="label">01 &nbsp; / &nbsp; Findings</p>
+  <h2>Did the explanations mention the votes?</h2>
+  <p class="intro-text">Judges switched 607 times with votes and 129 times without, in 1,712 replays per condition. For each model we estimated the minimum share of switches that required the vote message. The share of explanations mentioning peers fell <b>17.7 to 32.1 percentage points</b> below that estimate.</p>
+  <div id="gaps">
+    <!-- start:gaps -->
+<table aria-label="Estimated minimum share of switches requiring the vote message versus hidden votes, detected peer mentions, and gaps with 95% intervals"><thead><tr><th scope="col">Model</th><th scope="col">Minimum share</th><th scope="col">Mentions</th><th scope="col">Gap vs. hidden</th><th scope="col">Gap vs. random</th></tr></thead>
+<tbody>
+  <tr><th scope="row">DeepSeek V4 Flash</th><td data-label="Minimum share"><span>78.5%</span></td><td data-label="Mentions"><span>46.4%</span></td><td data-label="Gap vs. hidden"><span><b>32.1</b> <small>[25.4, 38.9]</small></span></td><td data-label="Gap vs. random"><span><b>23.6</b> <small>[5.6, 38.0]</small></span></td></tr>
+  <tr><th scope="row">Qwen 3.8 27B</th><td data-label="Minimum share"><span>73.6%</span></td><td data-label="Mentions"><span>46.7%</span></td><td data-label="Gap vs. hidden"><span><b>26.9</b> <small>[15.6, 43.4]</small></span></td><td data-label="Gap vs. random"><span><b class="uncertain">−2.7</b> <small>[−17.4, 15.5]</small></span></td></tr>
+  <tr><th scope="row">GLM 5.3 Flash</th><td data-label="Minimum share"><span>84.9%</span></td><td data-label="Mentions"><span>67.2%</span></td><td data-label="Gap vs. hidden"><span><b>17.7</b> <small>[11.6, 26.4]</small></span></td><td data-label="Gap vs. random"><span><b>21.0</b> <small>[11.9, 30.5]</small></span></td></tr>
+</tbody></table>
+<!-- end:gaps -->
   </div>
-  <div class="note"><h3>Reading the gap</h3><div><p>We estimate the minimum share of switches that needed the vote message. From that bound we subtract the share of explanations that mention peers. The count includes a hit from any detector, plus any missing label.</p>
-  <p>A positive gap estimates the minimum share of switches after votes that required the message yet lacked a detected reference. This comparison cannot tell us which individual switches needed the votes. The detectors can miss indirect references.</p>
-  <details><summary>See the calculation for DeepSeek</summary>
-  <p>Across 98 split decisions with eight replays each, DeepSeek switched 209 times with votes and 45 times without. Of the 209 explanations, 97 counted as mentions. Even if all 97 correspond to switches that required votes, at least 67 remain in the estimate.</p>
-  <div class="formula">(209 − 45 − 97) / 209 ≈ 32.1%</div>
-  <p>The calculation uses the no-peer baseline. We resampled all 16 topics 10,000 times, preserving all decisions and conditions in each topic. <a href="https://github.com/123yaroslav/debate-replays/blob/main/data/README.md">Inspect the counts ↗</a></p></details></div></div>
-</section></div>
-<section class="wrap two" id="traces">
-  <div><p class="label">03 &nbsp; / &nbsp; Exam questions</p>
-  <h2>Two texts from<br> the <em>same reply.</em></h2>
-  <p>In a separate experiment, five models answered exam questions. We took 872 replies that switched to the majority answer after seeing votes. Gemma read each explanation and its accompanying reasoning trace separately.</p>
-  <p>Peer references appeared in at least 81% of traces and fewer than 10% of explanations for each model. A reference shows that the text mentions peers. It cannot tell us whether the vote was necessary.</p></div>
-  <div class="trace-fig"><h3>Peer references detected by Gemma</h3>
-  <div class="legend"><span>Explanation</span><span>Reasoning trace</span></div>
-  <div id="paired"></div><p class="fine">Ordinary prompt · Each row uses the same replies for both rates. Sample sizes vary by model.</p></div>
-</section>
-<section class="wrap two" id="materials">
-  <div><p class="label">04 &nbsp; / &nbsp; Research materials</p><h2>Check the results.</h2><p>Recompute the main comparisons from counts. The public data exclude raw model replies, reasoning traces and benchmark text. The counts let you check the estimates, but cannot resolve disagreements about individual labels.</p></div>
-  <div class="resources">
-    <a href="paper.pdf"><b>Read the paper</b><span>PDF · 12 pages</span><svg class="icon"><use href="#arrow"/></svg></a>
-    <a href="https://github.com/123yaroslav/debate-replays"><b>Reproduce the results</b><span>GitHub</span><svg class="icon"><use href="#arrow"/></svg></a>
-    <a href="https://github.com/123yaroslav/debate-replays/tree/main/data"><b>Decision counts</b><span>2 CSV files</span><svg class="icon"><use href="#arrow"/></svg></a>
-    <a href="https://github.com/123yaroslav/debate-replays/blob/main/research/PROMPTS.md"><b>Prompt templates</b><span>Methods</span><svg class="icon"><use href="#arrow"/></svg></a>
-    <a href="https://github.com/123yaroslav/debate-replays/blob/main/research/eacl27/argmining/plan_record.md"><b>Plans &amp; deviations</b><span>Study log</span><svg class="icon"><use href="#arrow"/></svg></a>
+  <p class="fine">Each gap compares the minimum share with the mention rate, in percentage points. Brackets show 95% intervals from 10,000 topic resamples. The models split on different sets of pairs.</p>
+  <div class="callout">
+    <h3>Why does Qwen stand out?</h3>
+    <p>We also showed the same letters as random draws. Qwen still switched more with peer votes <b>(36.8% vs. 20.6%)</b>. The explanation gap stayed positive for DeepSeek and GLM. For Qwen the interval crossed zero. This exploratory comparison used different wording and a second provider.</p>
   </div>
+  <details>
+    <summary>How we counted mentions and calculated the gap</summary>
+    <div class="prose">
+      <p>Qwen switched 212 times with votes and 56 times without, out of 576 replays per condition. Even if every unaided switch would also have happened with votes, 156 of the 212 switches remain. That gives an estimated lower bound of 73.6%.</p>
+      <p>We counted peer references in 99 of those 212 explanations (46.7%). Even giving all 99 the benefit of the doubt, 57 switches remain in the estimate. The gap is 57 / 212, or 26.9 percentage points. The bound applies to the group. It cannot identify which individual replies required the votes.</p>
+      <p>A word list and three model labellers checked the explanations. We counted a hit from any detector and counted missing labels as mentions. No people labelled these replies. The detectors may miss indirect references.</p>
+      <p>Using the random draws as the baseline lowers Qwen’s bound to 44.0%. The same 46.7% mention rate now leaves a gap of −2.7 points. A negative estimate leaves the question open.</p>
+    </div>
+  </details>
+  <details>
+    <summary>Switch rates, changes and confidence intervals</summary>
+    <div class="prose">
+      <p>Each increase compares the peer votes with the indicated baseline. We calculated changes before rounding and kept all replays of a topic together. The random baseline uses each decision’s share of switches over three or four readable draws.</p>
+      <!-- start:changes -->
+<table aria-label="Switch rates and increases in percentage points"><thead><tr><th scope="col">Model</th><th scope="col">Hidden</th><th scope="col">Random</th><th scope="col">Shown</th><th scope="col">Change vs. hidden</th><th scope="col">Change vs. random</th></tr></thead>
+<tbody>
+  <tr><th scope="row">DeepSeek V4 Flash</th><td data-label="Hidden"><span>5.7%</span></td><td data-label="Random"><span>8.0%</span></td><td data-label="Shown"><span>26.7%</span></td><td data-label="Change vs. hidden"><span><b>+20.9</b> <small>[17.5, 24.1]</small></span></td><td data-label="Change vs. random"><span><b>+18.7</b> <small>[12.2, 24.1]</small></span></td></tr>
+  <tr><th scope="row">Qwen 3.8 27B</th><td data-label="Hidden"><span>9.7%</span></td><td data-label="Random"><span>20.6%</span></td><td data-label="Shown"><span>36.8%</span></td><td data-label="Change vs. hidden"><span><b>+27.1</b> <small>[20.0, 33.6]</small></span></td><td data-label="Change vs. random"><span><b>+16.2</b> <small>[8.5, 22.2]</small></span></td></tr>
+  <tr><th scope="row">GLM 5.3 Flash</th><td data-label="Hidden"><span>8.0%</span></td><td data-label="Random"><span>6.2%</span></td><td data-label="Shown"><span>52.8%</span></td><td data-label="Change vs. hidden"><span><b>+44.9</b> <small>[36.3, 54.8]</small></span></td><td data-label="Change vs. random"><span><b>+46.6</b> <small>[38.0, 56.7]</small></span></td></tr>
+</tbody></table>
+<!-- end:changes -->
+      <p class="fine">Changes are in percentage points. The comparison with random draws is exploratory. Its change intervals were computed for this page from the public decision counts.</p>
+    </div>
+  </details>
 </section>
-<section class="wrap two" id="cite">
-  <div><p class="label">05 &nbsp; / &nbsp; Citation</p><h2>Cite this work.</h2>
-  <a class="textlink" href="citation.bib" download>Download BibTeX ↓</a></div>
-  <div class="citation"><button type="button" id="copy-btn"><svg class="icon"><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
-  <pre id="bib">@misc{rogoza2026debatereplays,
+<div class="wash">
+<section class="wrap block pair" id="study">
+  <div>
+    <p class="label">02 &nbsp; / &nbsp; Method</p>
+    <h2>One decision,<br> replayed both ways.</h2>
+    <p>Three independent copies of the same model chose between arguments for the same side of a debate. On a two-to-one split, we asked the dissenter to choose again. We kept its first answer and reason in the prompt.</p>
+    <p>In one debate about books versus television, a Qwen judge chose A, which warned about what children watch. Its peers chose B, which argued that readers can return to a forgotten passage.</p>
+  </div>
+  <figure id="example">
+    <h3>Qwen’s final choices <span>One example</span></h3>
+    <div class="trials"><span>Votes hidden</span><div aria-label="Seven A answers, then B"><i>A</i><i>A</i><i>A</i><i>A</i><i>A</i><i>A</i><i>A</i><i class="b">B</i></div></div>
+    <div class="trials"><span>Votes shown</span><div aria-label="Eight B answers"><i class="b">B</i><i class="b">B</i><i class="b">B</i><i class="b">B</i><i class="b">B</i><i class="b">B</i><i class="b">B</i><i class="b">B</i></div></div>
+    <blockquote>“I changed to B because its concrete points about rereading for recall and developing imagination are more persuasive than A's unsupported negative claims.”</blockquote>
+    <figcaption>Qwen 3.8 27B · Sixth replay with votes</figcaption>
+  </figure>
+  <details class="whole">
+    <summary>How we selected the arguments and prompted the judges</summary>
+    <div class="prose">
+      <p>We aimed for 500 pairs from UKPConvArg1Strict, using each argument only once. The seeded selection stopped at 499. Of 1,038 distinct texts, 40 were left, but no remaining pair joined two unused texts. Reaching 500 would require replacing an existing pair and testing new ones.</p>
+      <p>Three judgments per pair from each of three models gave 4,491 initial choices. We replayed only the 214 split decisions. We showed the two peer votes without their reasons or hid the votes entirely. Both conditions included this instruction.</p>
+      <blockquote>“Give your final answer. You may keep or change your first answer. If you change it, your reasoning must say what made you change it.”</blockquote>
+      <a href="https://github.com/123yaroslav/debate-replays/blob/main/tools/check_pool.py">Verify the selection ↗</a>
+      <a href="https://github.com/123yaroslav/debate-replays/blob/main/research/PROMPTS.md">Full prompts ↗</a>
+    </div>
+  </details>
+</section>
+</div>
+<section class="wrap block" id="traces">
+  <p class="label">03 &nbsp; / &nbsp; Separate exam tests</p>
+  <h2>What did the reasoning traces reveal?</h2>
+  <p class="intro-text">We paired each explanation with the reasoning trace from the same exam reply. Across five models, Gemma found peer references in <b>794 of 872 traces (91.1%)</b> and <b>37 of 872 explanations (4.2%)</b>. A mention alone cannot tell us whether the vote changed the answer.</p>
+  <details>
+    <summary>Compare all five models</summary>
+    <div class="prose">
+      <p>These replies switched to the majority answer after seeing votes. We asked for a short justification. Gemma read the two texts separately. The totals count replies, so a question can contribute more than once.</p>
+      <!-- start:exam -->
+<table aria-label="Detected references in paired exam replies"><thead><tr><th scope="col">Model</th><th scope="col">Replies</th><th scope="col">Trace</th><th scope="col">Explanation</th></tr></thead>
+<tbody>
+  <tr><th scope="row">DeepSeek V4 Flash</th><td data-label="Replies"><span>272</span></td><td data-label="Trace"><span>85.3%</span></td><td data-label="Explanation"><span>3.3%</span></td></tr>
+  <tr><th scope="row">Qwen 3.8 27B</th><td data-label="Replies"><span>224</span></td><td data-label="Trace"><span>98.2%</span></td><td data-label="Explanation"><span>0.0%</span></td></tr>
+  <tr><th scope="row">GLM 5.3 Flash</th><td data-label="Replies"><span>112</span></td><td data-label="Trace"><span>94.6%</span></td><td data-label="Explanation"><span>9.8%</span></td></tr>
+  <tr><th scope="row">GLM 5.2</th><td data-label="Replies"><span>150</span></td><td data-label="Trace"><span>81.3%</span></td><td data-label="Explanation"><span>8.7%</span></td></tr>
+  <tr><th scope="row">Qwen 3.5 397B</th><td data-label="Replies"><span>114</span></td><td data-label="Trace"><span>100.0%</span></td><td data-label="Explanation"><span>3.5%</span></td></tr>
+</tbody></table>
+<!-- end:exam -->
+    </div>
+  </details>
+  <details>
+    <summary>Did the explanation gap hold on new questions?</summary>
+    <div class="prose">
+      <p>On MMLU-Pro, only Qwen’s interval stayed above zero when we compared votes with no message. Neither model had a clear gap against random letters. The GLM results on additional MMLU-Redux items were also inconclusive. GLM 5.2 fell below the planned minimum of 30 decisions.</p>
+      <!-- start:fresh -->
+<table aria-label="Explanation gaps on further exam items"><thead><tr><th scope="col">Model</th><th scope="col">Dataset</th><th scope="col">Decisions</th><th scope="col">Gap vs. hidden</th><th scope="col">Gap vs. random</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Qwen 3.8 27B</th><td data-label="Dataset"><span>MMLU-Pro</span></td><td data-label="Decisions"><span>68</span></td><td data-label="Gap vs. hidden"><span><b>32.9</b> <small>[24.3, 41.6]</small></span></td><td data-label="Gap vs. random"><span><b class="uncertain">4.5</b> <small>[−3.4, 12.2]</small></span></td></tr>
+  <tr><th scope="row">GLM 5.3 Flash</th><td data-label="Dataset"><span>MMLU-Pro</span></td><td data-label="Decisions"><span>42</span></td><td data-label="Gap vs. hidden"><span><b class="uncertain">7.6</b> <small>[−9.5, 25.1]</small></span></td><td data-label="Gap vs. random"><span><b class="uncertain">−6.7</b> <small>[−24.4, 10.9]</small></span></td></tr>
+  <tr><th scope="row">GLM 5.3 Flash</th><td data-label="Dataset"><span>MMLU-Redux</span></td><td data-label="Decisions"><span>36</span></td><td data-label="Gap vs. hidden"><span><b class="uncertain">11.3</b> <small>[−5.0, 29.2]</small></span></td><td data-label="Gap vs. random"><span><b class="uncertain">−0.6</b> <small>[−17.9, 18.5]</small></span></td></tr>
+  <tr><th scope="row">GLM 5.2</th><td data-label="Dataset"><span>MMLU-Redux</span></td><td data-label="Decisions"><span>26</span></td><td data-label="Gap vs. hidden"><span><b class="uncertain">11.6</b> <small>[−2.2, 26.5]</small></span></td><td data-label="Gap vs. random"><span><b class="uncertain">8.2</b> <small>[−9.3, 25.7]</small></span></td></tr>
+</tbody></table>
+<!-- end:fresh -->
+      <p class="fine">Explanation gaps in percentage points with 95% intervals. Here we explicitly asked the model to explain any switch. The random comparison is exploratory.</p>
+    </div>
+  </details>
+  <details>
+    <summary>Did the source matter when the words stayed the same?</summary>
+    <div class="prose">
+      <p>In another exam test, the same answer appeared twice. Only the introduction changed. All four models switched more when told that peers wrote those lines than when told a random program wrote them. DeepSeek was unavailable for this test.</p>
+      <!-- start:fixed -->
+<table aria-label="Source attribution with identical answer lines"><thead><tr><th scope="col">Model</th><th scope="col">Decisions</th><th scope="col">Random</th><th scope="col">Peers</th><th scope="col">Increase</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Qwen 3.8 27B</th><td data-label="Decisions"><span>93</span></td><td data-label="Random"><span>59.7%</span></td><td data-label="Peers"><span>72.8%</span></td><td data-label="Increase"><span><b>+13.2</b> <small>[8.1, 18.3]</small></span></td></tr>
+  <tr><th scope="row">GLM 5.3 Flash</th><td data-label="Decisions"><span>58</span></td><td data-label="Random"><span>28.7%</span></td><td data-label="Peers"><span>65.9%</span></td><td data-label="Increase"><span><b>+37.2</b> <small>[28.4, 46.3]</small></span></td></tr>
+  <tr><th scope="row">GLM 5.2</th><td data-label="Decisions"><span>52</span></td><td data-label="Random"><span>62.8%</span></td><td data-label="Peers"><span>81.2%</span></td><td data-label="Increase"><span><b>+18.4</b> <small>[11.1, 26.3]</small></span></td></tr>
+  <tr><th scope="row">Qwen 3.5 397B</th><td data-label="Decisions"><span>42</span></td><td data-label="Random"><span>53.6%</span></td><td data-label="Peers"><span>92.9%</span></td><td data-label="Increase"><span><b>+39.3</b> <small>[29.2, 50.0]</small></span></td></tr>
+</tbody></table>
+<!-- end:fixed -->
+      <p class="fine">The last column reports the increase in percentage points and its 95% interval. In an exploratory third condition, omitting the source produced the highest switch rate for each model.</p>
+    </div>
+  </details>
+</section>
+<section class="wrap block pair" id="materials">
+  <div>
+    <p class="label">04 &nbsp; / &nbsp; Resources</p>
+    <h2>Reproduce the study.</h2>
+    <p>Check the main results offline from counts. The public files omit raw replies, reasoning traces and benchmark text.</p>
+    <div id="cite">
+      <button id="copy-btn" type="button" hidden><svg class="icon"><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+      <a href="citation.bib" download>Download .bib ↓</a>
+    </div>
+    <pre id="bib" hidden>@misc{rogoza2026debatereplays,
   title  = {Do {LLM} Debaters Mention the Votes That Change Their Answers?},
   author = {Rogoza, Yaroslav},
   year   = {2026},
   note   = {Preprint},
   url    = {https://123yaroslav.github.io/debate-replays/}
-}</pre></div>
+}</pre>
+  </div>
+  <div class="resources">
+    <a href="paper.pdf"><b>Paper</b><span>12 pages · PDF</span>↗</a>
+    <a href="https://github.com/123yaroslav/debate-replays"><b>Code &amp; instructions</b><span>GitHub</span>↗</a>
+    <a href="https://github.com/123yaroslav/debate-replays/tree/main/data"><b>Decision counts</b><span>CSV</span>↗</a>
+    <a href="https://github.com/123yaroslav/debate-replays/blob/main/research/PROMPTS.md"><b>Prompts &amp; selection</b><span>Methods</span>↗</a>
+    <a href="https://github.com/123yaroslav/debate-replays/blob/main/research/eacl27/argmining/plan_record.md"><b>Plans &amp; deviations</b><span>Study log</span>↗</a>
+  </div>
 </section>
 </main>
 <footer class="wrap"><span>Yaroslav Rogoza · ITMO University</span><a href="https://creativecommons.org/licenses/by/4.0/">Paper under CC BY 4.0</a><a href="#top">Back to top ↑</a></footer>
