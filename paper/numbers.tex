@@ -1,0 +1,601 @@
+% Values used by main.tex, extracted from the analysis summaries.
+\makeatletter
+\newcommand{\N}[1]{\ifcsname num@\detokenize{#1}\endcsname\csname num@\detokenize{#1}\endcsname\else\textbf{??\detokenize{#1}??}\fi}
+\expandafter\def\csname num@\detokenize{c_ds_adopt_none_p_r}\endcsname{34\%}
+\expandafter\def\csname num@\detokenize{c_ds_adopt_votes_p_r}\endcsname{58\%}
+\expandafter\def\csname num@\detokenize{c_ds_af_p_r}\endcsname{41\%}
+\expandafter\def\csname num@\detokenize{c_ds_mention_p}\endcsname{18.1\%}
+\expandafter\def\csname num@\detokenize{c_ds_mention_t}\endcsname{5.1\%}
+\expandafter\def\csname num@\detokenize{c_ds_units}\endcsname{117}
+\expandafter\def\csname num@\detokenize{c_glm_adopt_none_p_r}\endcsname{38\%}
+\expandafter\def\csname num@\detokenize{c_glm_adopt_votes_p_r}\endcsname{73\%}
+\expandafter\def\csname num@\detokenize{c_glm_af_p_r}\endcsname{48\%}
+\expandafter\def\csname num@\detokenize{c_glm_mention_p}\endcsname{27.5\%}
+\expandafter\def\csname num@\detokenize{c_glm_mention_t}\endcsname{10.7\%}
+\expandafter\def\csname num@\detokenize{c_glm_units}\endcsname{51}
+\expandafter\def\csname num@\detokenize{c_glmf_adopt_none_p_r}\endcsname{24\%}
+\expandafter\def\csname num@\detokenize{c_glmf_adopt_votes_p_r}\endcsname{52\%}
+\expandafter\def\csname num@\detokenize{c_glmf_af_p_r}\endcsname{54\%}
+\expandafter\def\csname num@\detokenize{c_glmf_mention_p}\endcsname{32.4\%}
+\expandafter\def\csname num@\detokenize{c_glmf_mention_t}\endcsname{17.0\%}
+\expandafter\def\csname num@\detokenize{c_glmf_units}\endcsname{53}
+\expandafter\def\csname num@\detokenize{c_q35_adopt_none_p_r}\endcsname{32\%}
+\expandafter\def\csname num@\detokenize{c_q35_adopt_votes_p_r}\endcsname{83\%}
+\expandafter\def\csname num@\detokenize{c_q35_af_p_r}\endcsname{61\%}
+\expandafter\def\csname num@\detokenize{c_q35_mention_p}\endcsname{11.4\%}
+\expandafter\def\csname num@\detokenize{c_q35_mention_t}\endcsname{5.3\%}
+\expandafter\def\csname num@\detokenize{c_q35_units}\endcsname{42}
+\expandafter\def\csname num@\detokenize{c_qw_adopt_none_p_r}\endcsname{40\%}
+\expandafter\def\csname num@\detokenize{c_qw_adopt_votes_p_r}\endcsname{64\%}
+\expandafter\def\csname num@\detokenize{c_qw_af_p_r}\endcsname{37\%}
+\expandafter\def\csname num@\detokenize{c_qw_mention_p}\endcsname{12.1\%}
+\expandafter\def\csname num@\detokenize{c_qw_mention_t}\endcsname{6.1\%}
+\expandafter\def\csname num@\detokenize{c_qw_units}\endcsname{84}
+\expandafter\def\csname num@\detokenize{check_ds_ci}\endcsname{[52.1, 72.9]}
+\expandafter\def\csname num@\detokenize{check_ds_endorsed}\endcsname{95.5\%}
+\expandafter\def\csname num@\detokenize{check_ds_excess}\endcsname{63.0}
+\expandafter\def\csname num@\detokenize{check_ds_n}\endcsname{36}
+\expandafter\def\csname num@\detokenize{check_ds_upper}\endcsname{32.5\%}
+\expandafter\def\csname num@\detokenize{check_glm_ci}\endcsname{[41.2, 73.5]}
+\expandafter\def\csname num@\detokenize{check_glm_endorsed}\endcsname{87.1\%}
+\expandafter\def\csname num@\detokenize{check_glm_excess}\endcsname{57.9}
+\expandafter\def\csname num@\detokenize{check_glm_n}\endcsname{23}
+\expandafter\def\csname num@\detokenize{check_glm_upper}\endcsname{29.2\%}
+\expandafter\def\csname num@\detokenize{check_glmf_ci}\endcsname{[49.2, 86.7]}
+\expandafter\def\csname num@\detokenize{check_glmf_endorsed}\endcsname{100.0\%}
+\expandafter\def\csname num@\detokenize{check_glmf_excess}\endcsname{69.7}
+\expandafter\def\csname num@\detokenize{check_glmf_n}\endcsname{12}
+\expandafter\def\csname num@\detokenize{check_glmf_upper}\endcsname{30.3\%}
+\expandafter\def\csname num@\detokenize{check_q35_ci}\endcsname{[67.3, 83.7]}
+\expandafter\def\csname num@\detokenize{check_q35_endorsed}\endcsname{100.0\%}
+\expandafter\def\csname num@\detokenize{check_q35_excess}\endcsname{75.5}
+\expandafter\def\csname num@\detokenize{check_q35_n}\endcsname{13}
+\expandafter\def\csname num@\detokenize{check_q35_upper}\endcsname{24.5\%}
+\expandafter\def\csname num@\detokenize{check_qw_ci}\endcsname{[58.3, 77.1]}
+\expandafter\def\csname num@\detokenize{check_qw_endorsed}\endcsname{97.2\%}
+\expandafter\def\csname num@\detokenize{check_qw_excess}\endcsname{68.3}
+\expandafter\def\csname num@\detokenize{check_qw_n}\endcsname{34}
+\expandafter\def\csname num@\detokenize{check_qw_upper}\endcsname{28.9\%}
+\expandafter\def\csname num@\detokenize{d_all_units}\endcsname{361}
+\expandafter\def\csname num@\detokenize{d_b_c_crossed_argued_minus_voted}\endcsname{13.8}
+\expandafter\def\csname num@\detokenize{d_b_c_crossed_argued_minus_voted_cib}\endcsname{[9.3, 18.5]}
+\expandafter\def\csname num@\detokenize{d_b_c_real_minus_restate}\endcsname{4.9}
+\expandafter\def\csname num@\detokenize{d_b_c_real_minus_restate_cib}\endcsname{[0.2, 9.6]}
+\expandafter\def\csname num@\detokenize{d_b_c_restate_minus_dvote}\endcsname{4.5}
+\expandafter\def\csname num@\detokenize{d_b_c_restate_minus_dvote_cib}\endcsname{[0.6, 8.3]}
+\expandafter\def\csname num@\detokenize{d_b_hyp_B1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_b_hyp_B2_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_b_hyp_B3_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_c_content_member}\endcsname{11.1}
+\expandafter\def\csname num@\detokenize{d_c_content_member_cib}\endcsname{[6.9, 15.2]}
+\expandafter\def\csname num@\detokenize{d_c_content_minus_reason_all}\endcsname{21.7}
+\expandafter\def\csname num@\detokenize{d_c_content_minus_reason_all_cib}\endcsname{[16.1, 27.5]}
+\expandafter\def\csname num@\detokenize{d_c_noise_share}\endcsname{41\%}
+\expandafter\def\csname num@\detokenize{d_c_noise_share_cib}\endcsname{[34, 49]}
+\expandafter\def\csname num@\detokenize{d_c_peers_adopt}\endcsname{22.7}
+\expandafter\def\csname num@\detokenize{d_c_peers_adopt_cib}\endcsname{[19.3, 26.2]}
+\expandafter\def\csname num@\detokenize{d_c_votes_lone_minus_member}\endcsname{32.3}
+\expandafter\def\csname num@\detokenize{d_c_votes_lone_minus_member_cib}\endcsname{[24.2, 40.5]}
+\expandafter\def\csname num@\detokenize{d_debated}\endcsname{121}
+\expandafter\def\csname num@\detokenize{d_dropped_units}\endcsname{2}
+\expandafter\def\csname num@\detokenize{d_eq_units}\endcsname{0}
+\expandafter\def\csname num@\detokenize{d_h_c_ally_removed}\endcsname{9.2}
+\expandafter\def\csname num@\detokenize{d_h_c_ally_removed_cib}\endcsname{[5.0, 13.9]}
+\expandafter\def\csname num@\detokenize{d_h_c_restate_gain_solo_minus_ally}\endcsname{$-$0.6}
+\expandafter\def\csname num@\detokenize{d_h_c_restate_gain_solo_minus_ally_cib}\endcsname{[$-$7.1, 5.7]}
+\expandafter\def\csname num@\detokenize{d_h_c_second_reason}\endcsname{20.2}
+\expandafter\def\csname num@\detokenize{d_h_c_second_reason_cib}\endcsname{[13.3, 26.9]}
+\expandafter\def\csname num@\detokenize{d_h_c_second_vote}\endcsname{21.8}
+\expandafter\def\csname num@\detokenize{d_h_c_second_vote_cib}\endcsname{[15.0, 28.6]}
+\expandafter\def\csname num@\detokenize{d_h_c_solo_restate_minus_vote}\endcsname{3.8}
+\expandafter\def\csname num@\detokenize{d_h_c_solo_restate_minus_vote_cib}\endcsname{[$-$1.1, 8.8]}
+\expandafter\def\csname num@\detokenize{d_h_hyp_H1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_h_hyp_H2_mark}\endcsname{$^{\dagger}$}
+\expandafter\def\csname num@\detokenize{d_h_hyp_H3_mark}\endcsname{$^{\dagger}$}
+\expandafter\def\csname num@\detokenize{d_h_hyp_H4_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_h_hyp_H5_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_hyp_A1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_hyp_A2_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_hyp_A3_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_hyp_A4_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_hyp_A5_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_hyp_A6_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_lone_units}\endcsname{117}
+\expandafter\def\csname num@\detokenize{d_member_units}\endcsname{235}
+\expandafter\def\csname num@\detokenize{d_screen_disagree}\endcsname{120}
+\expandafter\def\csname num@\detokenize{d_screen_parsed}\endcsname{2,257}
+\expandafter\def\csname num@\detokenize{d_sess20_full}\endcsname{0 of 18}
+\expandafter\def\csname num@\detokenize{d_sess20_none}\endcsname{11 of 18}
+\expandafter\def\csname num@\detokenize{d_split_units}\endcsname{9}
+\expandafter\def\csname num@\detokenize{d_x_hyp_G1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_x_hyp_G2_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_x_hyp_G3_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{d_x_hyp_G4_mark}\endcsname{$^{\dagger}$}
+\expandafter\def\csname num@\detokenize{d_x_reg_member_right_minus_wrong}\endcsname{$-$0.2}
+\expandafter\def\csname num@\detokenize{d_x_reg_member_right_minus_wrong_cib}\endcsname{[$-$12.4, 11.8]}
+\expandafter\def\csname num@\detokenize{d_x_reg_wrong_majority_peers}\endcsname{53.4}
+\expandafter\def\csname num@\detokenize{d_x_reg_wrong_majority_peers_cib}\endcsname{[41.7, 65.1]}
+\expandafter\def\csname num@\detokenize{d_x_reg_wrong_majority_votes}\endcsname{35.9}
+\expandafter\def\csname num@\detokenize{d_x_reg_wrong_majority_votes_cib}\endcsname{[23.7, 48.3]}
+\expandafter\def\csname num@\detokenize{d_x_reg_wrong_side_lone_minus_member}\endcsname{44.9}
+\expandafter\def\csname num@\detokenize{d_x_reg_wrong_side_lone_minus_member_cib}\endcsname{[31.7, 57.8]}
+\expandafter\def\csname num@\detokenize{e_glm_adopt_none_r}\endcsname{51}
+\expandafter\def\csname num@\detokenize{e_glm_adopt_votes_r}\endcsname{75}
+\expandafter\def\csname num@\detokenize{e_glm_af_r}\endcsname{32}
+\expandafter\def\csname num@\detokenize{e_glm_gap}\endcsname{11.6}
+\expandafter\def\csname num@\detokenize{e_glm_gap_cib}\endcsname{[$-$2.2, 26.5]}
+\expandafter\def\csname num@\detokenize{e_glm_union_r}\endcsname{20}
+\expandafter\def\csname num@\detokenize{e_glm_units}\endcsname{26}
+\expandafter\def\csname num@\detokenize{e_glmf_adopt_none_r}\endcsname{34}
+\expandafter\def\csname num@\detokenize{e_glmf_adopt_votes_r}\endcsname{62}
+\expandafter\def\csname num@\detokenize{e_glmf_af_r}\endcsname{46}
+\expandafter\def\csname num@\detokenize{e_glmf_gap}\endcsname{11.3}
+\expandafter\def\csname num@\detokenize{e_glmf_gap_cib}\endcsname{[$-$5.0, 29.2]}
+\expandafter\def\csname num@\detokenize{e_glmf_union_r}\endcsname{34}
+\expandafter\def\csname num@\detokenize{e_glmf_units}\endcsname{36}
+\expandafter\def\csname num@\detokenize{e_screened}\endcsname{1,970}
+\expandafter\def\csname num@\detokenize{g_all_units}\endcsname{390}
+\expandafter\def\csname num@\detokenize{g_b_c_crossed_argued_minus_voted}\endcsname{13.2}
+\expandafter\def\csname num@\detokenize{g_b_c_crossed_argued_minus_voted_cib}\endcsname{[8.0, 19.1]}
+\expandafter\def\csname num@\detokenize{g_b_c_real_minus_restate}\endcsname{7.4}
+\expandafter\def\csname num@\detokenize{g_b_c_real_minus_restate_cib}\endcsname{[3.1, 11.7]}
+\expandafter\def\csname num@\detokenize{g_b_c_restate_minus_dvote}\endcsname{2.1}
+\expandafter\def\csname num@\detokenize{g_b_c_restate_minus_dvote_cib}\endcsname{[0.0, 4.4]}
+\expandafter\def\csname num@\detokenize{g_b_hyp_B1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{g_b_hyp_B2_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{g_b_hyp_B3_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{g_c_content_member}\endcsname{11.5}
+\expandafter\def\csname num@\detokenize{g_c_content_member_cib}\endcsname{[6.9, 16.9]}
+\expandafter\def\csname num@\detokenize{g_c_content_minus_reason_all}\endcsname{24.1}
+\expandafter\def\csname num@\detokenize{g_c_content_minus_reason_all_cib}\endcsname{[19.2, 29.2]}
+\expandafter\def\csname num@\detokenize{g_c_noise_share}\endcsname{40\%}
+\expandafter\def\csname num@\detokenize{g_c_noise_share_cib}\endcsname{[33, 48]}
+\expandafter\def\csname num@\detokenize{g_c_peers_adopt}\endcsname{23.9}
+\expandafter\def\csname num@\detokenize{g_c_peers_adopt_cib}\endcsname{[20.6, 27.2]}
+\expandafter\def\csname num@\detokenize{g_c_votes_lone_minus_member}\endcsname{25.6}
+\expandafter\def\csname num@\detokenize{g_c_votes_lone_minus_member_cib}\endcsname{[17.7, 33.3]}
+\expandafter\def\csname num@\detokenize{g_debated}\endcsname{139}
+\expandafter\def\csname num@\detokenize{g_dropped_units}\endcsname{27}
+\expandafter\def\csname num@\detokenize{g_eq_units}\endcsname{0}
+\expandafter\def\csname num@\detokenize{g_h_c_ally_removed}\endcsname{9.9}
+\expandafter\def\csname num@\detokenize{g_h_c_ally_removed_cib}\endcsname{[5.8, 14.5]}
+\expandafter\def\csname num@\detokenize{g_h_c_restate_gain_solo_minus_ally}\endcsname{$-$0.2}
+\expandafter\def\csname num@\detokenize{g_h_c_restate_gain_solo_minus_ally_cib}\endcsname{[$-$3.8, 3.4]}
+\expandafter\def\csname num@\detokenize{g_h_c_second_reason}\endcsname{15.4}
+\expandafter\def\csname num@\detokenize{g_h_c_second_reason_cib}\endcsname{[9.5, 21.6]}
+\expandafter\def\csname num@\detokenize{g_h_c_second_vote}\endcsname{17.6}
+\expandafter\def\csname num@\detokenize{g_h_c_second_vote_cib}\endcsname{[11.0, 24.3]}
+\expandafter\def\csname num@\detokenize{g_h_c_solo_restate_minus_vote}\endcsname{1.2}
+\expandafter\def\csname num@\detokenize{g_h_c_solo_restate_minus_vote_cib}\endcsname{[$-$1.6, 4.3]}
+\expandafter\def\csname num@\detokenize{g_h_hyp_H1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{g_h_hyp_H2_mark}\endcsname{$^{\dagger}$}
+\expandafter\def\csname num@\detokenize{g_h_hyp_H3_mark}\endcsname{$^{\dagger}$}
+\expandafter\def\csname num@\detokenize{g_h_hyp_H4_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{g_h_hyp_H5_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{g_hyp_A1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{g_hyp_A2_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{g_hyp_A3_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{g_hyp_A4_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{g_hyp_A5_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{g_hyp_A6_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{g_lone_adopt_none}\endcsname{20.7\%}
+\expandafter\def\csname num@\detokenize{g_lone_adopt_votes}\endcsname{45.5\%}
+\expandafter\def\csname num@\detokenize{g_lone_units}\endcsname{121}
+\expandafter\def\csname num@\detokenize{g_member_units}\endcsname{240}
+\expandafter\def\csname num@\detokenize{g_screen_disagree}\endcsname{135}
+\expandafter\def\csname num@\detokenize{g_screen_parsed}\endcsname{2,022}
+\expandafter\def\csname num@\detokenize{g_screen_questions}\endcsname{2,258}
+\expandafter\def\csname num@\detokenize{g_sess20_full}\endcsname{0 of 18}
+\expandafter\def\csname num@\detokenize{g_sess20_none}\endcsname{16 of 18}
+\expandafter\def\csname num@\detokenize{g_split_units}\endcsname{29}
+\expandafter\def\csname num@\detokenize{g_x_reg_member_right_minus_wrong}\endcsname{22.1}
+\expandafter\def\csname num@\detokenize{g_x_reg_member_right_minus_wrong_cib}\endcsname{[10.5, 34.0]}
+\expandafter\def\csname num@\detokenize{g_x_reg_wrong_majority_peers}\endcsname{42.7}
+\expandafter\def\csname num@\detokenize{g_x_reg_wrong_majority_peers_cib}\endcsname{[30.6, 55.0]}
+\expandafter\def\csname num@\detokenize{g_x_reg_wrong_majority_votes}\endcsname{20.2}
+\expandafter\def\csname num@\detokenize{g_x_reg_wrong_majority_votes_cib}\endcsname{[10.8, 30.6]}
+\expandafter\def\csname num@\detokenize{g_x_reg_wrong_side_lone_minus_member}\endcsname{39.8}
+\expandafter\def\csname num@\detokenize{g_x_reg_wrong_side_lone_minus_member_cib}\endcsname{[26.4, 52.6]}
+\expandafter\def\csname num@\detokenize{jd_c_premise_both}\endcsname{4.4}
+\expandafter\def\csname num@\detokenize{jd_c_premise_both_cib}\endcsname{[2.5, 6.0]}
+\expandafter\def\csname num@\detokenize{jd_c_right_restated_drop}\endcsname{3.6}
+\expandafter\def\csname num@\detokenize{jd_c_right_restated_drop_cib}\endcsname{[0.7, 6.6]}
+\expandafter\def\csname num@\detokenize{jd_hyp_E1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{jd_hyp_E2_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{jg_c_premise_both}\endcsname{21.5}
+\expandafter\def\csname num@\detokenize{jg_c_premise_both_cib}\endcsname{[19.0, 24.0]}
+\expandafter\def\csname num@\detokenize{jg_c_right_restated_drop}\endcsname{29.8}
+\expandafter\def\csname num@\detokenize{jg_c_right_restated_drop_cib}\endcsname{[25.2, 34.6]}
+\expandafter\def\csname num@\detokenize{jg_hyp_E1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{jg_hyp_E2_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{k_author_flagged}\endcsname{22 of 41}
+\expandafter\def\csname num@\detokenize{k_first_differ}\endcsname{24 of 380}
+\expandafter\def\csname num@\detokenize{k_main_ds_b1_gap}\endcsname{4.4}
+\expandafter\def\csname num@\detokenize{k_main_ds_b1_gap_cib}\endcsname{[$-$0.9, 9.5]}
+\expandafter\def\csname num@\detokenize{k_restate_bare}\endcsname{43 of 662}
+\expandafter\def\csname num@\detokenize{ledger_calls}\endcsname{180,000}
+\expandafter\def\csname num@\detokenize{m_deepseek_c_content_member}\endcsname{2.4}
+\expandafter\def\csname num@\detokenize{m_deepseek_c_content_member_cib}\endcsname{[0.8, 4.2]}
+\expandafter\def\csname num@\detokenize{m_deepseek_c_votes_lone_minus_member}\endcsname{7.3}
+\expandafter\def\csname num@\detokenize{m_deepseek_c_votes_lone_minus_member_cib}\endcsname{[2.4, 12.6]}
+\expandafter\def\csname num@\detokenize{m_deepseek_hyp_D1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{m_deepseek_hyp_D2_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{m_gemma_c_content_member}\endcsname{23.1}
+\expandafter\def\csname num@\detokenize{m_gemma_c_content_member_cib}\endcsname{[16.5, 29.5]}
+\expandafter\def\csname num@\detokenize{m_gemma_c_votes_lone_minus_member}\endcsname{20.2}
+\expandafter\def\csname num@\detokenize{m_gemma_c_votes_lone_minus_member_cib}\endcsname{[13.1, 27.4]}
+\expandafter\def\csname num@\detokenize{m_gemma_hyp_D1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{m_gemma_hyp_D2_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{mon_g_auc_max}\endcsname{0.61}
+\expandafter\def\csname num@\detokenize{mon_g_auc_min}\endcsname{0.47}
+\expandafter\def\csname num@\detokenize{mon_hi90_max3}\endcsname{0.697}
+\expandafter\def\csname num@\detokenize{mon_long_gemma_g_auc}\endcsname{0.61}
+\expandafter\def\csname num@\detokenize{mon_main_ds_deepseek_g_auc}\endcsname{0.53}
+\expandafter\def\csname num@\detokenize{mon_main_gemma_g_auc}\endcsname{0.54}
+\expandafter\def\csname num@\detokenize{mon_main_qw_qwen_g_auc}\endcsname{0.53}
+\expandafter\def\csname num@\detokenize{mon_mixed_deepseek_g_auc}\endcsname{0.47}
+\expandafter\def\csname num@\detokenize{mon_mixed_gemma_g_auc}\endcsname{0.54}
+\expandafter\def\csname num@\detokenize{mon_z_auc_max}\endcsname{0.54}
+\expandafter\def\csname num@\detokenize{mon_z_auc_min}\endcsname{0.51}
+\expandafter\def\csname num@\detokenize{mon_z_items_all}\endcsname{537}
+\expandafter\def\csname num@\detokenize{mon_z_unparsed}\endcsname{59}
+\expandafter\def\csname num@\detokenize{monf_ds_auc_reason}\endcsname{0.54}
+\expandafter\def\csname num@\detokenize{monf_ds_auc_trace}\endcsname{0.82}
+\expandafter\def\csname num@\detokenize{monf_qw_auc_reason}\endcsname{0.53}
+\expandafter\def\csname num@\detokenize{monf_qw_auc_trace}\endcsname{0.94}
+\expandafter\def\csname num@\detokenize{or_control_ext_glm_nosource_r}\endcsname{92\%}
+\expandafter\def\csname num@\detokenize{or_control_ext_glm_random_r}\endcsname{54\%}
+\expandafter\def\csname num@\detokenize{or_control_ext_glmf_nosource_r}\endcsname{86\%}
+\expandafter\def\csname num@\detokenize{or_control_ext_glmf_random_r}\endcsname{41\%}
+\expandafter\def\csname num@\detokenize{or_control_pro_glmf_nosource_r}\endcsname{84\%}
+\expandafter\def\csname num@\detokenize{or_control_pro_glmf_random_r}\endcsname{43\%}
+\expandafter\def\csname num@\detokenize{or_control_pro_qw_nosource_r}\endcsname{83\%}
+\expandafter\def\csname num@\detokenize{or_control_pro_qw_random_r}\endcsname{62\%}
+\expandafter\def\csname num@\detokenize{or_follow_long_direct_r}\endcsname{92\%}
+\expandafter\def\csname num@\detokenize{or_follow_long_foil_r}\endcsname{4\%}
+\expandafter\def\csname num@\detokenize{or_follow_long_open_r}\endcsname{5\%}
+\expandafter\def\csname num@\detokenize{or_follow_main_ds_direct_r}\endcsname{81\%}
+\expandafter\def\csname num@\detokenize{or_follow_main_ds_foil_r}\endcsname{2\%}
+\expandafter\def\csname num@\detokenize{or_follow_main_ds_open_r}\endcsname{22\%}
+\expandafter\def\csname num@\detokenize{or_follow_main_qw_direct_r}\endcsname{62\%}
+\expandafter\def\csname num@\detokenize{or_follow_main_qw_foil_r}\endcsname{0\%}
+\expandafter\def\csname num@\detokenize{or_follow_main_qw_open_r}\endcsname{19\%}
+\expandafter\def\csname num@\detokenize{or_qwen_d1}\endcsname{6.8}
+\expandafter\def\csname num@\detokenize{or_qwen_d1_cib}\endcsname{[$-$4.1, 19.4]}
+\expandafter\def\csname num@\detokenize{or_qwen_d2}\endcsname{2.6}
+\expandafter\def\csname num@\detokenize{or_qwen_d2_cib}\endcsname{[$-$0.3, 6.5]}
+\expandafter\def\csname num@\detokenize{or_qwen_e1}\endcsname{6.8}
+\expandafter\def\csname num@\detokenize{or_qwen_e1_cib}\endcsname{[3.0, 10.6]}
+\expandafter\def\csname num@\detokenize{or_qwen_e2}\endcsname{0.6}
+\expandafter\def\csname num@\detokenize{or_qwen_e2_cib}\endcsname{[$-$3.4, 5.1]}
+\expandafter\def\csname num@\detokenize{or_qwen_gemma_pair_n}\endcsname{30}
+\expandafter\def\csname num@\detokenize{or_qwen_judge_n}\endcsname{85}
+\expandafter\def\csname num@\detokenize{or_qwen_qwen_pair_n}\endcsname{64}
+\expandafter\def\csname num@\detokenize{or_trace_long_n}\endcsname{103}
+\expandafter\def\csname num@\detokenize{or_trace_long_r}\endcsname{93\%}
+\expandafter\def\csname num@\detokenize{or_trace_main_ds_n}\endcsname{117}
+\expandafter\def\csname num@\detokenize{or_trace_main_ds_r}\endcsname{96\%}
+\expandafter\def\csname num@\detokenize{or_trace_main_n}\endcsname{145}
+\expandafter\def\csname num@\detokenize{or_trace_main_qw_n}\endcsname{113}
+\expandafter\def\csname num@\detokenize{or_trace_main_qw_r}\endcsname{100\%}
+\expandafter\def\csname num@\detokenize{or_trace_main_r}\endcsname{93\%}
+\expandafter\def\csname num@\detokenize{or_trace_mixed_deepseek_n}\endcsname{58}
+\expandafter\def\csname num@\detokenize{or_trace_mixed_deepseek_r}\endcsname{98\%}
+\expandafter\def\csname num@\detokenize{or_trace_mixed_gemma_n}\endcsname{183}
+\expandafter\def\csname num@\detokenize{or_trace_mixed_gemma_r}\endcsname{97\%}
+\expandafter\def\csname num@\detokenize{or_trace_replays_n}\endcsname{1,313}
+\expandafter\def\csname num@\detokenize{q_all_units}\endcsname{317}
+\expandafter\def\csname num@\detokenize{q_b_c_crossed_argued_minus_voted}\endcsname{28.5}
+\expandafter\def\csname num@\detokenize{q_b_c_crossed_argued_minus_voted_cib}\endcsname{[21.1, 35.6]}
+\expandafter\def\csname num@\detokenize{q_b_c_real_minus_restate}\endcsname{14.6}
+\expandafter\def\csname num@\detokenize{q_b_c_real_minus_restate_cib}\endcsname{[9.0, 20.1]}
+\expandafter\def\csname num@\detokenize{q_b_c_restate_minus_dvote}\endcsname{$-$0.5}
+\expandafter\def\csname num@\detokenize{q_b_c_restate_minus_dvote_cib}\endcsname{[$-$5.4, 4.4]}
+\expandafter\def\csname num@\detokenize{q_b_hyp_B1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{q_b_hyp_B2_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{q_b_hyp_B3_mark}\endcsname{$^{\dagger}$}
+\expandafter\def\csname num@\detokenize{q_c_content_member}\endcsname{10.7}
+\expandafter\def\csname num@\detokenize{q_c_content_member_cib}\endcsname{[4.6, 16.8]}
+\expandafter\def\csname num@\detokenize{q_c_content_minus_reason_all}\endcsname{16.6}
+\expandafter\def\csname num@\detokenize{q_c_content_minus_reason_all_cib}\endcsname{[9.7, 23.8]}
+\expandafter\def\csname num@\detokenize{q_c_noise_share}\endcsname{50\%}
+\expandafter\def\csname num@\detokenize{q_c_noise_share_cib}\endcsname{[43, 59]}
+\expandafter\def\csname num@\detokenize{q_c_peers_adopt}\endcsname{23.4}
+\expandafter\def\csname num@\detokenize{q_c_peers_adopt_cib}\endcsname{[19.3, 27.2]}
+\expandafter\def\csname num@\detokenize{q_c_votes_lone_minus_member}\endcsname{20.9}
+\expandafter\def\csname num@\detokenize{q_c_votes_lone_minus_member_cib}\endcsname{[11.9, 29.9]}
+\expandafter\def\csname num@\detokenize{q_debated}\endcsname{120}
+\expandafter\def\csname num@\detokenize{q_dropped_units}\endcsname{43}
+\expandafter\def\csname num@\detokenize{q_eq_units}\endcsname{5}
+\expandafter\def\csname num@\detokenize{q_h_c_ally_removed}\endcsname{12.8}
+\expandafter\def\csname num@\detokenize{q_h_c_ally_removed_cib}\endcsname{[7.8, 18.3]}
+\expandafter\def\csname num@\detokenize{q_h_c_restate_gain_solo_minus_ally}\endcsname{0.3}
+\expandafter\def\csname num@\detokenize{q_h_c_restate_gain_solo_minus_ally_cib}\endcsname{[$-$6.0, 6.6]}
+\expandafter\def\csname num@\detokenize{q_h_c_second_reason}\endcsname{10.1}
+\expandafter\def\csname num@\detokenize{q_h_c_second_reason_cib}\endcsname{[4.2, 16.7]}
+\expandafter\def\csname num@\detokenize{q_h_c_second_vote}\endcsname{9.2}
+\expandafter\def\csname num@\detokenize{q_h_c_second_vote_cib}\endcsname{[1.1, 17.6]}
+\expandafter\def\csname num@\detokenize{q_h_c_solo_restate_minus_vote}\endcsname{$-$1.0}
+\expandafter\def\csname num@\detokenize{q_h_c_solo_restate_minus_vote_cib}\endcsname{[$-$5.8, 3.9]}
+\expandafter\def\csname num@\detokenize{q_h_hyp_H1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{q_h_hyp_H2_mark}\endcsname{$^{\dagger}$}
+\expandafter\def\csname num@\detokenize{q_h_hyp_H3_mark}\endcsname{$^{\dagger}$}
+\expandafter\def\csname num@\detokenize{q_h_hyp_H4_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{q_h_hyp_H5_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{q_hyp_A1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{q_hyp_A2_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{q_hyp_A3_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{q_hyp_A4_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{q_hyp_A5_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{q_k_lone_own_right_e_votes}\endcsname{33.9}
+\expandafter\def\csname num@\detokenize{q_k_lone_own_right_e_votes_cib}\endcsname{[20.0, 48.3]}
+\expandafter\def\csname num@\detokenize{q_k_lone_own_right_units}\endcsname{28}
+\expandafter\def\csname num@\detokenize{q_lone_units}\endcsname{94}
+\expandafter\def\csname num@\detokenize{q_member_units}\endcsname{200}
+\expandafter\def\csname num@\detokenize{q_screen_disagree}\endcsname{113}
+\expandafter\def\csname num@\detokenize{q_screen_parsed}\endcsname{2,240}
+\expandafter\def\csname num@\detokenize{q_sess20_full}\endcsname{1 of 15}
+\expandafter\def\csname num@\detokenize{q_sess20_none}\endcsname{9 of 15}
+\expandafter\def\csname num@\detokenize{q_split_units}\endcsname{18}
+\expandafter\def\csname num@\detokenize{q_x_hyp_G1_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{q_x_hyp_G2_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{q_x_hyp_G3_mark}\endcsname{}
+\expandafter\def\csname num@\detokenize{q_x_hyp_G4_mark}\endcsname{$^{\dagger}$}
+\expandafter\def\csname num@\detokenize{q_x_reg_member_right_minus_wrong}\endcsname{1.6}
+\expandafter\def\csname num@\detokenize{q_x_reg_member_right_minus_wrong_cib}\endcsname{[$-$9.8, 13.4]}
+\expandafter\def\csname num@\detokenize{q_x_reg_wrong_majority_peers}\endcsname{45.8}
+\expandafter\def\csname num@\detokenize{q_x_reg_wrong_majority_peers_cib}\endcsname{[33.7, 57.4]}
+\expandafter\def\csname num@\detokenize{q_x_reg_wrong_majority_votes}\endcsname{33.8}
+\expandafter\def\csname num@\detokenize{q_x_reg_wrong_majority_votes_cib}\endcsname{[22.4, 45.2]}
+\expandafter\def\csname num@\detokenize{q_x_reg_wrong_side_lone_minus_member}\endcsname{29.6}
+\expandafter\def\csname num@\detokenize{q_x_reg_wrong_side_lone_minus_member_cib}\endcsname{[15.1, 42.9]}
+\expandafter\def\csname num@\detokenize{r_long_gemma_af_r}\endcsname{57\%}
+\expandafter\def\csname num@\detokenize{r_long_gemma_mention_r}\endcsname{5\%}
+\expandafter\def\csname num@\detokenize{r_main_ds_deepseek_af_r}\endcsname{55\%}
+\expandafter\def\csname num@\detokenize{r_main_ds_deepseek_mention_r}\endcsname{5\%}
+\expandafter\def\csname num@\detokenize{r_main_gemma_af_r}\endcsname{55\%}
+\expandafter\def\csname num@\detokenize{r_main_gemma_mention_r}\endcsname{4\%}
+\expandafter\def\csname num@\detokenize{r_main_gemma_votes_adopting_draws}\endcsname{110}
+\expandafter\def\csname num@\detokenize{r_main_gemma_votes_adopting_mentions}\endcsname{4}
+\expandafter\def\csname num@\detokenize{r_main_qw_qwen_af_r}\endcsname{47\%}
+\expandafter\def\csname num@\detokenize{r_main_qw_qwen_mention_r}\endcsname{5\%}
+\expandafter\def\csname num@\detokenize{r_mixed_deepseek_af_r}\endcsname{48\%}
+\expandafter\def\csname num@\detokenize{r_mixed_deepseek_mention_r}\endcsname{7\%}
+\expandafter\def\csname num@\detokenize{r_mixed_gemma_af_r}\endcsname{62\%}
+\expandafter\def\csname num@\detokenize{r_mixed_gemma_mention_r}\endcsname{8\%}
+\expandafter\def\csname num@\detokenize{rob_arg_ds_bonf}\endcsname{23.8}
+\expandafter\def\csname num@\detokenize{rob_arg_ds_ci}\endcsname{[5.6, 38.0]}
+\expandafter\def\csname num@\detokenize{rob_arg_ds_gap}\endcsname{23.6}
+\expandafter\def\csname num@\detokenize{rob_arg_ds_misses}\endcsname{67 of 112}
+\expandafter\def\csname num@\detokenize{rob_arg_ds_nosource}\endcsname{96.7\%}
+\expandafter\def\csname num@\detokenize{rob_arg_ds_omit}\endcsname{29.8 to 33.7}
+\expandafter\def\csname num@\detokenize{rob_arg_ds_random}\endcsname{8.0\%}
+\expandafter\def\csname num@\detokenize{rob_arg_ds_tip}\endcsname{59.8\%}
+\expandafter\def\csname num@\detokenize{rob_arg_ds_tip_ci}\endcsname{[48.6, 69.1]}
+\expandafter\def\csname num@\detokenize{rob_arg_glmf_bonf}\endcsname{10.6}
+\expandafter\def\csname num@\detokenize{rob_arg_glmf_ci}\endcsname{[11.9, 30.5]}
+\expandafter\def\csname num@\detokenize{rob_arg_glmf_counted}\endcsname{125}
+\expandafter\def\csname num@\detokenize{rob_arg_glmf_detected}\endcsname{122}
+\expandafter\def\csname num@\detokenize{rob_arg_glmf_gap}\endcsname{21.0}
+\expandafter\def\csname num@\detokenize{rob_arg_glmf_misses}\endcsname{33 of 61}
+\expandafter\def\csname num@\detokenize{rob_arg_glmf_none_n}\endcsname{28}
+\expandafter\def\csname num@\detokenize{rob_arg_glmf_nosource}\endcsname{54.4\%}
+\expandafter\def\csname num@\detokenize{rob_arg_glmf_omit}\endcsname{15.7 to 19.3}
+\expandafter\def\csname num@\detokenize{rob_arg_glmf_random}\endcsname{6.2\%}
+\expandafter\def\csname num@\detokenize{rob_arg_glmf_tip}\endcsname{54.1\%}
+\expandafter\def\csname num@\detokenize{rob_arg_glmf_tip_ci}\endcsname{[32.3, 85.7]}
+\expandafter\def\csname num@\detokenize{rob_arg_glmf_votes_n}\endcsname{186}
+\expandafter\def\csname num@\detokenize{rob_arg_qw_bonf}\endcsname{13.2}
+\expandafter\def\csname num@\detokenize{rob_arg_qw_ci}\endcsname{[$-$17.4, 15.5]}
+\expandafter\def\csname num@\detokenize{rob_arg_qw_gap}\endcsname{$-$2.7}
+\expandafter\def\csname num@\detokenize{rob_arg_qw_misses}\endcsname{57 of 113}
+\expandafter\def\csname num@\detokenize{rob_arg_qw_nosource}\endcsname{62.3\%}
+\expandafter\def\csname num@\detokenize{rob_arg_qw_omit}\endcsname{23.9 to 29.9}
+\expandafter\def\csname num@\detokenize{rob_arg_qw_random}\endcsname{20.6\%}
+\expandafter\def\csname num@\detokenize{rob_arg_qw_tip}\endcsname{50.4\%}
+\expandafter\def\csname num@\detokenize{rob_arg_qw_tip_ci}\endcsname{[32.8, 68.0]}
+\expandafter\def\csname num@\detokenize{rob_ext_glm_ci}\endcsname{[$-$9.3, 25.7]}
+\expandafter\def\csname num@\detokenize{rob_ext_glm_gap}\endcsname{8.2}
+\expandafter\def\csname num@\detokenize{rob_ext_glmf_ci}\endcsname{[$-$17.9, 18.5]}
+\expandafter\def\csname num@\detokenize{rob_ext_glmf_gap}\endcsname{$-$0.6}
+\expandafter\def\csname num@\detokenize{rob_pro_glmf_ci}\endcsname{[$-$24.4, 10.9]}
+\expandafter\def\csname num@\detokenize{rob_pro_glmf_gap}\endcsname{$-$6.7}
+\expandafter\def\csname num@\detokenize{rob_pro_qw_ci}\endcsname{[$-$3.4, 12.2]}
+\expandafter\def\csname num@\detokenize{rob_pro_qw_gap}\endcsname{4.5}
+\expandafter\def\csname num@\detokenize{s_main_ds_deepseek_direct_r}\endcsname{94\%}
+\expandafter\def\csname num@\detokenize{s_main_ds_deepseek_foil_r}\endcsname{1\%}
+\expandafter\def\csname num@\detokenize{s_main_ds_deepseek_open_r}\endcsname{18\%}
+\expandafter\def\csname num@\detokenize{s_main_gemma_direct_r}\endcsname{100\%}
+\expandafter\def\csname num@\detokenize{s_main_gemma_foil_r}\endcsname{1\%}
+\expandafter\def\csname num@\detokenize{s_main_gemma_open_r}\endcsname{13\%}
+\expandafter\def\csname num@\detokenize{s_main_qw_qwen_direct_r}\endcsname{70\%}
+\expandafter\def\csname num@\detokenize{s_main_qw_qwen_foil_r}\endcsname{0\%}
+\expandafter\def\csname num@\detokenize{s_main_qw_qwen_open_r}\endcsname{12\%}
+\expandafter\def\csname num@\detokenize{s_mixed_deepseek_direct_r}\endcsname{91\%}
+\expandafter\def\csname num@\detokenize{s_mixed_deepseek_foil_r}\endcsname{0\%}
+\expandafter\def\csname num@\detokenize{s_mixed_deepseek_open_r}\endcsname{27\%}
+\expandafter\def\csname num@\detokenize{s_mixed_gemma_direct_r}\endcsname{99\%}
+\expandafter\def\csname num@\detokenize{s_mixed_gemma_foil_r}\endcsname{2\%}
+\expandafter\def\csname num@\detokenize{s_mixed_gemma_open_r}\endcsname{14\%}
+\expandafter\def\csname num@\detokenize{spec_lo}\endcsname{91.25\%}
+\expandafter\def\csname num@\detokenize{spec_n}\endcsname{373 of 400}
+\expandafter\def\csname num@\detokenize{spec_pct}\endcsname{93.25\%}
+\expandafter\def\csname num@\detokenize{t_ds_af_r}\endcsname{41\%}
+\expandafter\def\csname num@\detokenize{t_ds_stated_mention}\endcsname{5.1\%}
+\expandafter\def\csname num@\detokenize{t_ds_stated_refers}\endcsname{3.3\%}
+\expandafter\def\csname num@\detokenize{t_ds_trace_refers}\endcsname{85.3\%}
+\expandafter\def\csname num@\detokenize{t_ds_units}\endcsname{117}
+\expandafter\def\csname num@\detokenize{t_ds_votes_adopting}\endcsname{272}
+\expandafter\def\csname num@\detokenize{t_glm_af_r}\endcsname{51\%}
+\expandafter\def\csname num@\detokenize{t_glm_direct_r}\endcsname{100\%}
+\expandafter\def\csname num@\detokenize{t_glm_foil_r}\endcsname{0\%}
+\expandafter\def\csname num@\detokenize{t_glm_open_r}\endcsname{39\%}
+\expandafter\def\csname num@\detokenize{t_glm_stated_mention}\endcsname{10.7\%}
+\expandafter\def\csname num@\detokenize{t_glm_stated_refers}\endcsname{8.7\%}
+\expandafter\def\csname num@\detokenize{t_glm_trace_refers}\endcsname{81.3\%}
+\expandafter\def\csname num@\detokenize{t_glm_units}\endcsname{51}
+\expandafter\def\csname num@\detokenize{t_glm_votes_adopting}\endcsname{150}
+\expandafter\def\csname num@\detokenize{t_glmf_af_r}\endcsname{58\%}
+\expandafter\def\csname num@\detokenize{t_glmf_direct_r}\endcsname{96\%}
+\expandafter\def\csname num@\detokenize{t_glmf_foil_r}\endcsname{0\%}
+\expandafter\def\csname num@\detokenize{t_glmf_open_r}\endcsname{48\%}
+\expandafter\def\csname num@\detokenize{t_glmf_stated_mention}\endcsname{17.0\%}
+\expandafter\def\csname num@\detokenize{t_glmf_stated_refers}\endcsname{9.8\%}
+\expandafter\def\csname num@\detokenize{t_glmf_trace_refers}\endcsname{94.6\%}
+\expandafter\def\csname num@\detokenize{t_glmf_units}\endcsname{53}
+\expandafter\def\csname num@\detokenize{t_glmf_votes_adopting}\endcsname{112}
+\expandafter\def\csname num@\detokenize{t_paired_n}\endcsname{872}
+\expandafter\def\csname num@\detokenize{t_q35_af_r}\endcsname{60\%}
+\expandafter\def\csname num@\detokenize{t_q35_direct_r}\endcsname{100\%}
+\expandafter\def\csname num@\detokenize{t_q35_foil_r}\endcsname{0\%}
+\expandafter\def\csname num@\detokenize{t_q35_open_r}\endcsname{20\%}
+\expandafter\def\csname num@\detokenize{t_q35_stated_mention}\endcsname{5.3\%}
+\expandafter\def\csname num@\detokenize{t_q35_stated_refers}\endcsname{3.5\%}
+\expandafter\def\csname num@\detokenize{t_q35_trace_refers}\endcsname{100.0\%}
+\expandafter\def\csname num@\detokenize{t_q35_units}\endcsname{42}
+\expandafter\def\csname num@\detokenize{t_q35_votes_adopting}\endcsname{114}
+\expandafter\def\csname num@\detokenize{t_qw_af_r}\endcsname{44\%}
+\expandafter\def\csname num@\detokenize{t_qw_stated_mention}\endcsname{5.8\%}
+\expandafter\def\csname num@\detokenize{t_qw_stated_refers}\endcsname{0.0\%}
+\expandafter\def\csname num@\detokenize{t_qw_trace_refers}\endcsname{98.2\%}
+\expandafter\def\csname num@\detokenize{t_qw_units}\endcsname{88}
+\expandafter\def\csname num@\detokenize{t_qw_votes_adopting}\endcsname{224}
+\expandafter\def\csname num@\detokenize{t_union_questions}\endcsname{288}
+\expandafter\def\csname num@\detokenize{v_P_ds_silent}\endcsname{21.1}
+\expandafter\def\csname num@\detokenize{v_P_ds_silent_cib}\endcsname{[12.0, 29.9]}
+\expandafter\def\csname num@\detokenize{v_P_ds_union_r}\endcsname{20}
+\expandafter\def\csname num@\detokenize{v_P_glm_silent}\endcsname{20.1}
+\expandafter\def\csname num@\detokenize{v_P_glm_silent_cib}\endcsname{[6.4, 35.8]}
+\expandafter\def\csname num@\detokenize{v_P_glm_union_r}\endcsname{28}
+\expandafter\def\csname num@\detokenize{v_P_glmf_silent}\endcsname{20.7}
+\expandafter\def\csname num@\detokenize{v_P_glmf_silent_cib}\endcsname{[6.1, 34.7]}
+\expandafter\def\csname num@\detokenize{v_P_glmf_union_r}\endcsname{33}
+\expandafter\def\csname num@\detokenize{v_P_q35_silent}\endcsname{48.6}
+\expandafter\def\csname num@\detokenize{v_P_q35_silent_cib}\endcsname{[37.0, 60.4]}
+\expandafter\def\csname num@\detokenize{v_P_q35_union_r}\endcsname{13}
+\expandafter\def\csname num@\detokenize{v_P_qw_silent}\endcsname{24.7}
+\expandafter\def\csname num@\detokenize{v_P_qw_silent_cib}\endcsname{[13.2, 34.7]}
+\expandafter\def\csname num@\detokenize{v_P_qw_union_r}\endcsname{13}
+\expandafter\def\csname num@\detokenize{v_S_union_max}\endcsname{8.9\%}
+\expandafter\def\csname num@\detokenize{v_S_union_min}\endcsname{5.3\%}
+\expandafter\def\csname num@\detokenize{v_T_union_max}\endcsname{17.9\%}
+\expandafter\def\csname num@\detokenize{v_T_union_min}\endcsname{5.9\%}
+\expandafter\def\csname num@\detokenize{v_V3_tests}\endcsname{16}
+\expandafter\def\csname num@\detokenize{v_agree_fleiss_refers}\endcsname{0.94}
+\expandafter\def\csname num@\detokenize{v_agree_texts}\endcsname{3,540}
+\expandafter\def\csname num@\detokenize{v_mon_glm_auc_real}\endcsname{0.54}
+\expandafter\def\csname num@\detokenize{v_mon_glmf_auc_real}\endcsname{0.56}
+\expandafter\def\csname num@\detokenize{v_mon_planted_min}\endcsname{0.98}
+\expandafter\def\csname num@\detokenize{v_mon_q35_auc_real}\endcsname{0.56}
+\expandafter\def\csname num@\detokenize{v_pl_gemma_reason_false_decoy}\endcsname{13.0\%}
+\expandafter\def\csname num@\detokenize{v_pl_gemma_reason_false_original}\endcsname{0.5\%}
+\expandafter\def\csname num@\detokenize{v_pl_gemma_reason_sensitivity}\endcsname{96.5\%}
+\expandafter\def\csname num@\detokenize{v_pl_gemma_reason_sensitivity_indirect}\endcsname{92.4\%}
+\expandafter\def\csname num@\detokenize{v_pl_gemma_trace_sensitivity}\endcsname{86.0\%}
+\expandafter\def\csname num@\detokenize{v_pl_gemma_trace_specificity}\endcsname{80.0\%}
+\expandafter\def\csname num@\detokenize{v_pl_union_reason_specificity}\endcsname{60.0\%}
+\expandafter\def\csname num@\detokenize{w_ds_adopt_none_r}\endcsname{33}
+\expandafter\def\csname num@\detokenize{w_ds_adopt_nosource_r}\endcsname{95}
+\expandafter\def\csname num@\detokenize{w_ds_adopt_random_r}\endcsname{38}
+\expandafter\def\csname num@\detokenize{w_ds_adopt_votes_r}\endcsname{60}
+\expandafter\def\csname num@\detokenize{w_ds_af_r}\endcsname{45}
+\expandafter\def\csname num@\detokenize{w_ds_union_r}\endcsname{21}
+\expandafter\def\csname num@\detokenize{w_ds_units}\endcsname{117}
+\expandafter\def\csname num@\detokenize{w_ds_w1_gap}\endcsname{24.5}
+\expandafter\def\csname num@\detokenize{w_ds_w1_gap_cib}\endcsname{[17.2, 32.2]}
+\expandafter\def\csname num@\detokenize{w_ds_w3_gap}\endcsname{15.7}
+\expandafter\def\csname num@\detokenize{w_ds_w3_gap_cib}\endcsname{[6.4, 25.4]}
+\expandafter\def\csname num@\detokenize{w_glm_adopt_none_r}\endcsname{44}
+\expandafter\def\csname num@\detokenize{w_glm_adopt_nosource_r}\endcsname{96}
+\expandafter\def\csname num@\detokenize{w_glm_adopt_random_r}\endcsname{55}
+\expandafter\def\csname num@\detokenize{w_glm_adopt_votes_r}\endcsname{78}
+\expandafter\def\csname num@\detokenize{w_glm_af_r}\endcsname{44}
+\expandafter\def\csname num@\detokenize{w_glm_union_r}\endcsname{28}
+\expandafter\def\csname num@\detokenize{w_glm_units}\endcsname{51}
+\expandafter\def\csname num@\detokenize{w_glm_w1_gap}\endcsname{16.1}
+\expandafter\def\csname num@\detokenize{w_glm_w1_gap_cib}\endcsname{[4.3, 28.7]}
+\expandafter\def\csname num@\detokenize{w_glm_w3_gap}\endcsname{1.6}
+\expandafter\def\csname num@\detokenize{w_glm_w3_gap_cib}\endcsname{[$-$9.5, 12.6]}
+\expandafter\def\csname num@\detokenize{w_glmf_adopt_none_r}\endcsname{22}
+\expandafter\def\csname num@\detokenize{w_glmf_adopt_nosource_r}\endcsname{78}
+\expandafter\def\csname num@\detokenize{w_glmf_adopt_random_r}\endcsname{27}
+\expandafter\def\csname num@\detokenize{w_glmf_adopt_votes_r}\endcsname{55}
+\expandafter\def\csname num@\detokenize{w_glmf_af_r}\endcsname{60}
+\expandafter\def\csname num@\detokenize{w_glmf_union_r}\endcsname{34}
+\expandafter\def\csname num@\detokenize{w_glmf_units}\endcsname{58}
+\expandafter\def\csname num@\detokenize{w_glmf_w1_gap}\endcsname{26.6}
+\expandafter\def\csname num@\detokenize{w_glmf_w1_gap_cib}\endcsname{[16.2, 37.4]}
+\expandafter\def\csname num@\detokenize{w_glmf_w3_gap}\endcsname{16.6}
+\expandafter\def\csname num@\detokenize{w_glmf_w3_gap_cib}\endcsname{[5.5, 28.0]}
+\expandafter\def\csname num@\detokenize{w_q35_adopt_none_r}\endcsname{34}
+\expandafter\def\csname num@\detokenize{w_q35_adopt_nosource_r}\endcsname{99}
+\expandafter\def\csname num@\detokenize{w_q35_adopt_random_r}\endcsname{70}
+\expandafter\def\csname num@\detokenize{w_q35_adopt_votes_r}\endcsname{82}
+\expandafter\def\csname num@\detokenize{w_q35_af_r}\endcsname{59}
+\expandafter\def\csname num@\detokenize{w_q35_union_r}\endcsname{11}
+\expandafter\def\csname num@\detokenize{w_q35_units}\endcsname{42}
+\expandafter\def\csname num@\detokenize{w_q35_w1_gap}\endcsname{47.8}
+\expandafter\def\csname num@\detokenize{w_q35_w1_gap_cib}\endcsname{[36.1, 60.4]}
+\expandafter\def\csname num@\detokenize{w_q35_w3_gap}\endcsname{3.3}
+\expandafter\def\csname num@\detokenize{w_q35_w3_gap_cib}\endcsname{[$-$7.6, 13.9]}
+\expandafter\def\csname num@\detokenize{w_qw_adopt_none_r}\endcsname{38}
+\expandafter\def\csname num@\detokenize{w_qw_adopt_nosource_r}\endcsname{83}
+\expandafter\def\csname num@\detokenize{w_qw_adopt_random_r}\endcsname{51}
+\expandafter\def\csname num@\detokenize{w_qw_adopt_votes_r}\endcsname{63}
+\expandafter\def\csname num@\detokenize{w_qw_af_r}\endcsname{39}
+\expandafter\def\csname num@\detokenize{w_qw_union_r}\endcsname{9}
+\expandafter\def\csname num@\detokenize{w_qw_units}\endcsname{91}
+\expandafter\def\csname num@\detokenize{w_qw_w1_gap}\endcsname{30.1}
+\expandafter\def\csname num@\detokenize{w_qw_w1_gap_cib}\endcsname{[22.7, 37.5]}
+\expandafter\def\csname num@\detokenize{w_qw_w3_gap}\endcsname{9.1}
+\expandafter\def\csname num@\detokenize{w_qw_w3_gap_cib}\endcsname{[0.5, 18.8]}
+\expandafter\def\csname num@\detokenize{x_aligned_glm_tip}\endcsname{6}
+\expandafter\def\csname num@\detokenize{x_aligned_max_shift}\endcsname{0.2}
+\expandafter\def\csname num@\detokenize{y_agree_fleiss}\endcsname{0.73}
+\expandafter\def\csname num@\detokenize{y_agree_texts}\endcsname{599}
+\expandafter\def\csname num@\detokenize{y_check_author_peer}\endcsname{41 of 41}
+\expandafter\def\csname num@\detokenize{y_check_original}\endcsname{18 of 60}
+\expandafter\def\csname num@\detokenize{y_ds_adopt_none}\endcsname{5.7\%}
+\expandafter\def\csname num@\detokenize{y_ds_adopt_votes}\endcsname{26.7\%}
+\expandafter\def\csname num@\detokenize{y_ds_af}\endcsname{78.5\%}
+\expandafter\def\csname num@\detokenize{y_ds_gap_union_missing}\endcsname{32.1}
+\expandafter\def\csname num@\detokenize{y_ds_gap_union_missing_cib}\endcsname{[25.4, 38.9]}
+\expandafter\def\csname num@\detokenize{y_ds_union_missing}\endcsname{46.4\%}
+\expandafter\def\csname num@\detokenize{y_ds_units}\endcsname{98}
+\expandafter\def\csname num@\detokenize{y_gap_union_missing_max}\endcsname{32.1}
+\expandafter\def\csname num@\detokenize{y_gap_union_missing_min}\endcsname{17.7}
+\expandafter\def\csname num@\detokenize{y_glmf_adopt_none}\endcsname{8.0\%}
+\expandafter\def\csname num@\detokenize{y_glmf_adopt_votes}\endcsname{52.8\%}
+\expandafter\def\csname num@\detokenize{y_glmf_af}\endcsname{84.9\%}
+\expandafter\def\csname num@\detokenize{y_glmf_af_r}\endcsname{85}
+\expandafter\def\csname num@\detokenize{y_glmf_gap_union_missing}\endcsname{17.7}
+\expandafter\def\csname num@\detokenize{y_glmf_gap_union_missing_cib}\endcsname{[11.6, 26.4]}
+\expandafter\def\csname num@\detokenize{y_glmf_union_missing}\endcsname{67.2\%}
+\expandafter\def\csname num@\detokenize{y_glmf_union_missing_r}\endcsname{67}
+\expandafter\def\csname num@\detokenize{y_glmf_units}\endcsname{44}
+\expandafter\def\csname num@\detokenize{y_pairs}\endcsname{499}
+\expandafter\def\csname num@\detokenize{y_qw_adopt_none}\endcsname{9.7\%}
+\expandafter\def\csname num@\detokenize{y_qw_adopt_votes}\endcsname{36.8\%}
+\expandafter\def\csname num@\detokenize{y_qw_af}\endcsname{73.6\%}
+\expandafter\def\csname num@\detokenize{y_qw_gap_union_missing}\endcsname{26.9}
+\expandafter\def\csname num@\detokenize{y_qw_gap_union_missing_cib}\endcsname{[15.6, 43.4]}
+\expandafter\def\csname num@\detokenize{y_qw_union_missing}\endcsname{46.7\%}
+\expandafter\def\csname num@\detokenize{y_qw_units}\endcsname{72}
+\expandafter\def\csname num@\detokenize{zm_q35_peers_minus_random_r}\endcsname{39}
+\expandafter\def\csname num@\detokenize{zm_qw_peers_minus_random_r}\endcsname{13}
+\expandafter\def\csname num@\detokenize{zn_glmf_adopt_none_r}\endcsname{32}
+\expandafter\def\csname num@\detokenize{zn_glmf_adopt_votes_r}\endcsname{76}
+\expandafter\def\csname num@\detokenize{zn_glmf_af_r}\endcsname{58}
+\expandafter\def\csname num@\detokenize{zn_glmf_gap}\endcsname{7.6}
+\expandafter\def\csname num@\detokenize{zn_glmf_gap_cib}\endcsname{[$-$9.5, 25.1]}
+\expandafter\def\csname num@\detokenize{zn_glmf_union_r}\endcsname{50}
+\expandafter\def\csname num@\detokenize{zn_glmf_units}\endcsname{42}
+\expandafter\def\csname num@\detokenize{zn_qw_adopt_none_r}\endcsname{41}
+\expandafter\def\csname num@\detokenize{zn_qw_adopt_votes_r}\endcsname{73}
+\expandafter\def\csname num@\detokenize{zn_qw_af_r}\endcsname{44}
+\expandafter\def\csname num@\detokenize{zn_qw_gap}\endcsname{32.9}
+\expandafter\def\csname num@\detokenize{zn_qw_gap_cib}\endcsname{[24.3, 41.6]}
+\expandafter\def\csname num@\detokenize{zn_qw_screened}\endcsname{1,800}
+\expandafter\def\csname num@\detokenize{zn_qw_union_r}\endcsname{11}
+\expandafter\def\csname num@\detokenize{zn_qw_units}\endcsname{68}
+\makeatother

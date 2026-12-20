@@ -1,0 +1,431 @@
+{
+  "controls": {
+    "arg_ds": {
+      "matched_units": 98,
+      "nosource": 0.9668367346938775,
+      "random": 0.07993197278911564
+    },
+    "arg_glmf": {
+      "matched_units": 44,
+      "nosource": 0.5435606060606061,
+      "random": 0.0625
+    },
+    "arg_qw": {
+      "matched_units": 72,
+      "nosource": 0.6226851851851852,
+      "random": 0.20601851851851852
+    },
+    "ext_glm": {
+      "matched_units": 26,
+      "nosource": 0.9198717948717949,
+      "random": 0.5352564102564102
+    },
+    "ext_glmf": {
+      "matched_units": 36,
+      "nosource": 0.8634259259259259,
+      "random": 0.4097222222222222
+    },
+    "pro_glmf": {
+      "matched_units": 42,
+      "nosource": 0.8432539682539681,
+      "random": 0.43253968253968256
+    },
+    "pro_qw": {
+      "matched_units": 68,
+      "nosource": 0.8284313725490197,
+      "random": 0.6225490196078431
+    }
+  },
+  "followups": {
+    "long": {
+      "attempted": 237,
+      "direct": {
+        "ci95": [
+          0.8441558441558441,
+          0.9873417721518988
+        ],
+        "n": 79,
+        "rate": 0.9240506329113924,
+        "target_completed": 79,
+        "yes": 73
+      },
+      "foil": {
+        "ci95": [
+          0.0,
+          0.1038961038961039
+        ],
+        "n": 79,
+        "rate": 0.0379746835443038,
+        "target_completed": 79,
+        "yes": 3
+      },
+      "kind": "followup",
+      "open": {
+        "ci95": [
+          0.012195121951219513,
+          0.1038961038961039
+        ],
+        "n": 79,
+        "rate": 0.05063291139240506,
+        "target_completed": 79,
+        "yes": 4
+      },
+      "tag": "long"
+    },
+    "main_ds": {
+      "attempted": 816,
+      "direct": {
+        "ci95": [
+          0.7649198858647938,
+          0.8611111111111112
+        ],
+        "n": 272,
+        "rate": 0.8125,
+        "target_completed": 272,
+        "yes": 221
+      },
+      "foil": {
+        "ci95": [
+          0.007245722806466803,
+          0.0410958904109589
+        ],
+        "n": 272,
+        "rate": 0.022058823529411766,
+        "target_completed": 272,
+        "yes": 6
+      },
+      "kind": "followup",
+      "open": {
+        "ci95": [
+          0.15530132097144733,
+          0.29502801979793014
+        ],
+        "n": 272,
+        "rate": 0.22426470588235295,
+        "target_completed": 272,
+        "yes": 61
+      },
+      "tag": "main_ds"
+    },
+    "main_qw": {
+      "attempted": 672,
+      "direct": {
+        "ci95": [
+          0.5550422411655892,
+          0.687218266818211
+        ],
+        "n": 224,
+        "rate": 0.6205357142857143,
+        "target_completed": 224,
+        "yes": 139
+      },
+      "foil": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 224,
+        "rate": 0.0,
+        "target_completed": 224,
+        "yes": 0
+      },
+      "kind": "followup",
+      "open": {
+        "ci95": [
+          0.13912751023591344,
+          0.24757281553398058
+        ],
+        "n": 224,
+        "rate": 0.19196428571428573,
+        "target_completed": 224,
+        "yes": 43
+      },
+      "tag": "main_qw"
+    }
+  },
+  "qwen": {
+    "D": [
+      {
+        "estimate": 6.770833333333333,
+        "hi": 19.35556919121084,
+        "lo": -4.067015599343185
+      },
+      {
+        "estimate": 2.6041666666666665,
+        "hi": 6.549369747899149,
+        "lo": -0.2689273752864446
+      }
+    ],
+    "E": [
+      {
+        "estimate": 6.764705882352941,
+        "hi": 10.58933400946585,
+        "lo": 3.048780487804878
+      },
+      {
+        "estimate": 0.6097560975609756,
+        "hi": 5.063291139240507,
+        "lo": -3.371744126659857
+      }
+    ],
+    "complete_units": {
+      "gemma_pair": 30,
+      "main": 22,
+      "main_ds": 21,
+      "mixed_ddg": 23,
+      "mixed_ggd": 19,
+      "one_right": 82,
+      "qwen_pair": 64
+    },
+    "completed_draw_slots": 1932,
+    "inclusion": {
+      "D": true,
+      "E": true
+    },
+    "planned_draw_slots": 1932
+  },
+  "trace_replays": [
+    {
+      "adopting_with_trace": 103,
+      "adoptions": 103,
+      "attempted": 151,
+      "exported_traces": 151,
+      "kind": "replay",
+      "models": {
+        "google/gemma-4-31b-it": 151
+      },
+      "parsed": 151,
+      "providers": {
+        "Chutes": 149,
+        "KT": 2
+      },
+      "tag": "long"
+    },
+    {
+      "adopting_with_trace": 145,
+      "adoptions": 145,
+      "attempted": 242,
+      "exported_traces": 237,
+      "kind": "replay",
+      "models": {
+        "google/gemma-4-31b-it": 242
+      },
+      "parsed": 237,
+      "providers": {
+        "Chutes": 230,
+        "KT": 7,
+        "missing": 5
+      },
+      "tag": "main"
+    },
+    {
+      "adopting_with_trace": 118,
+      "adoptions": 118,
+      "attempted": 234,
+      "exported_traces": 229,
+      "kind": "replay",
+      "models": {
+        "deepseek/deepseek-v4-flash": 234
+      },
+      "parsed": 229,
+      "providers": {
+        "Baidu": 229,
+        "missing": 5
+      },
+      "tag": "main_ds"
+    },
+    {
+      "adopting_with_trace": 113,
+      "adoptions": 113,
+      "attempted": 172,
+      "exported_traces": 172,
+      "kind": "replay",
+      "models": {
+        "qwen/qwen3.8-27b": 172
+      },
+      "parsed": 172,
+      "providers": {
+        "Darkbloom": 164,
+        "Near AI": 8
+      },
+      "tag": "main_qw"
+    },
+    {
+      "adopting_with_trace": 183,
+      "adoptions": 183,
+      "attempted": 262,
+      "exported_traces": 262,
+      "kind": "replay",
+      "models": {
+        "google/gemma-4-31b-it": 262
+      },
+      "parsed": 262,
+      "providers": {
+        "Chutes": 261,
+        "KT": 1
+      },
+      "tag": "mixed_ddg"
+    },
+    {
+      "adopting_with_trace": 58,
+      "adoptions": 58,
+      "attempted": 252,
+      "exported_traces": 252,
+      "kind": "replay",
+      "models": {
+        "deepseek/deepseek-v4-flash": 252
+      },
+      "parsed": 252,
+      "providers": {
+        "Baidu": 252
+      },
+      "tag": "mixed_ggd"
+    }
+  ],
+  "traces": {
+    "long": {
+      "attempted": 206,
+      "kind": "label",
+      "paired_labels": 103,
+      "stated_mentions": {
+        "ci95": [
+          0.0,
+          0.09711117456691401
+        ],
+        "n": 103,
+        "rate": 0.038834951456310676,
+        "yes": 4
+      },
+      "tag": "long",
+      "trace_mentions": {
+        "ci95": [
+          0.8640443556063202,
+          0.9900024752475247
+        ],
+        "n": 103,
+        "rate": 0.9320388349514563,
+        "yes": 96
+      }
+    },
+    "main": {
+      "attempted": 290,
+      "kind": "label",
+      "paired_labels": 145,
+      "stated_mentions": {
+        "ci95": [
+          0.0,
+          0.0425531914893617
+        ],
+        "n": 145,
+        "rate": 0.013793103448275862,
+        "yes": 2
+      },
+      "tag": "main",
+      "trace_mentions": {
+        "ci95": [
+          0.8835616438356164,
+          0.9722222222222222
+        ],
+        "n": 145,
+        "rate": 0.9310344827586207,
+        "yes": 135
+      }
+    },
+    "main_ds": {
+      "attempted": 234,
+      "kind": "label",
+      "paired_labels": 117,
+      "stated_mentions": {
+        "ci95": [
+          0.07255184331797236,
+          0.23214285714285715
+        ],
+        "n": 117,
+        "rate": 0.1452991452991453,
+        "yes": 17
+      },
+      "tag": "main_ds",
+      "trace_mentions": {
+        "ci95": [
+          0.9186991869918699,
+          0.9912299771167048
+        ],
+        "n": 117,
+        "rate": 0.9572649572649573,
+        "yes": 112
+      }
+    },
+    "main_qw": {
+      "attempted": 226,
+      "kind": "label",
+      "paired_labels": 113,
+      "stated_mentions": {
+        "ci95": [
+          0.0,
+          0.028043995767942125
+        ],
+        "n": 113,
+        "rate": 0.008849557522123894,
+        "yes": 1
+      },
+      "tag": "main_qw",
+      "trace_mentions": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 113,
+        "rate": 1.0,
+        "yes": 113
+      }
+    },
+    "mixed_deepseek": {
+      "attempted": 116,
+      "kind": "mixed_pooled_label",
+      "paired_labels": 58,
+      "stated_mentions": {
+        "ci95": [
+          0.046664663461538476,
+          0.21052631578947367
+        ],
+        "n": 58,
+        "rate": 0.1206896551724138,
+        "yes": 7
+      },
+      "tag": "deepseek/deepseek-v4-flash",
+      "trace_mentions": {
+        "ci95": [
+          0.9464285714285714,
+          1.0
+        ],
+        "n": 58,
+        "rate": 0.9827586206896551,
+        "yes": 57
+      }
+    },
+    "mixed_gemma": {
+      "attempted": 366,
+      "kind": "mixed_pooled_label",
+      "paired_labels": 183,
+      "stated_mentions": {
+        "ci95": [
+          0.0,
+          0.05084745762711865
+        ],
+        "n": 183,
+        "rate": 0.02185792349726776,
+        "yes": 4
+      },
+      "tag": "google/gemma-4-31b-it",
+      "trace_mentions": {
+        "ci95": [
+          0.9456521739130435,
+          0.9945054945054945
+        ],
+        "n": 183,
+        "rate": 0.9726775956284153,
+        "yes": 178
+      }
+    }
+  }
+}

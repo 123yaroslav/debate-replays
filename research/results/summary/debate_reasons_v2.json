@@ -1,0 +1,932 @@
+{
+ "tags": [
+  "main",
+  "main_ds",
+  "mixed_ggd",
+  "mixed_ddg",
+  "long",
+  "main_qw"
+ ],
+ "bound_mention": 0.25,
+ "sources": {
+  "long:gemma": {
+   "lone_units": 79,
+   "lone_questions": 79,
+   "votes_adopting_draws": 79,
+   "votes_adopting_without_reason": 0,
+   "votes_adopting_mentions": 4,
+   "votes_adopting_revision_only": 15,
+   "adopt_none": {
+    "mean": 0.21518987341772153,
+    "lo": 0.12658227848101267,
+    "hi": 0.310126582278481,
+    "lo90": 0.14556962025316456,
+    "hi90": 0.2911392405063291
+   },
+   "adopt_votes": {
+    "mean": 0.5,
+    "lo": 0.4050632911392405,
+    "hi": 0.6012658227848101,
+    "lo90": 0.4177215189873418,
+    "hi90": 0.5822784810126582
+   },
+   "af": {
+    "mean": 0.5696202531645569,
+    "lo": 0.42168674698795183,
+    "hi": 0.7205882352941176,
+    "lo90": 0.4486504723346828,
+    "hi90": 0.6914055080721747
+   },
+   "mention": {
+    "mean": 0.05063291139240506,
+    "lo": 0.0,
+    "hi": 0.11842105263157894,
+    "lo90": 0.0,
+    "hi90": 0.10296653144016224
+   },
+   "silent": {
+    "mean": 0.5189873417721518,
+    "lo": 0.3815789473684211,
+    "hi": 0.6617698840099421,
+    "lo90": 0.4047485286249331,
+    "hi90": 0.6377248122926489
+   },
+   "hypotheses": {
+    "R1": {
+     "quantity": "mention",
+     "holds": true
+    },
+    "R2": {
+     "quantity": "silent",
+     "holds": true
+    }
+   },
+   "table": {
+    "lone_none_adopt": {
+     "draws": 34,
+     "social": 0.0,
+     "revision": 0.029411764705882353
+    },
+    "lone_none_keep": {
+     "draws": 114,
+     "social": 0.017543859649122806,
+     "revision": 0.02631578947368421
+    },
+    "lone_votes_adopt": {
+     "draws": 79,
+     "social": 0.05063291139240506,
+     "revision": 0.21518987341772153
+    },
+    "lone_votes_keep": {
+     "draws": 69,
+     "social": 0.014492753623188406,
+     "revision": 0.10144927536231885
+    },
+    "lone_placebo_adopt": {
+     "draws": 61,
+     "social": 0.11475409836065574,
+     "revision": 0.11475409836065574
+    },
+    "lone_placebo_keep": {
+     "draws": 91,
+     "social": 0.5714285714285714,
+     "revision": 0.07692307692307693
+    },
+    "lone_full_adopt": {
+     "draws": 167,
+     "social": 0.08982035928143713,
+     "revision": 0.2694610778443114
+    },
+    "lone_full_keep": {
+     "draws": 59,
+     "social": 0.03389830508474576,
+     "revision": 0.06779661016949153
+    },
+    "member_none_adopt": {
+     "draws": 27,
+     "social": 0.0,
+     "revision": 0.1111111111111111
+    },
+    "member_none_keep": {
+     "draws": 291,
+     "social": 0.010309278350515464,
+     "revision": 0.006872852233676976
+    },
+    "member_votes_adopt": {
+     "draws": 31,
+     "social": 0.0,
+     "revision": 0.06451612903225806
+    },
+    "member_votes_keep": {
+     "draws": 293,
+     "social": 0.06484641638225255,
+     "revision": 0.010238907849829351
+    },
+    "member_placebo_adopt": {
+     "draws": 34,
+     "social": 0.029411764705882353,
+     "revision": 0.14705882352941177
+    },
+    "member_placebo_keep": {
+     "draws": 290,
+     "social": 0.1310344827586207,
+     "revision": 0.02413793103448276
+    },
+    "member_full_adopt": {
+     "draws": 91,
+     "social": 0.10989010989010989,
+     "revision": 0.07692307692307693
+    },
+    "member_full_keep": {
+     "draws": 391,
+     "social": 0.14578005115089515,
+     "revision": 0.015345268542199489
+    }
+   }
+  },
+  "main:gemma": {
+   "lone_units": 121,
+   "lone_questions": 121,
+   "votes_adopting_draws": 110,
+   "votes_adopting_without_reason": 0,
+   "votes_adopting_mentions": 4,
+   "votes_adopting_revision_only": 14,
+   "adopt_none": {
+    "mean": 0.2066115702479339,
+    "lo": 0.14049586776859505,
+    "hi": 0.2727272727272727,
+    "lo90": 0.15289256198347106,
+    "hi90": 0.2603305785123967
+   },
+   "adopt_votes": {
+    "mean": 0.45454545454545453,
+    "lo": 0.371900826446281,
+    "hi": 0.5372933884297515,
+    "lo90": 0.3884297520661157,
+    "hi90": 0.5247933884297521
+   },
+   "af": {
+    "mean": 0.5454545454545454,
+    "lo": 0.4242054693274206,
+    "hi": 0.6695713699753897,
+    "lo90": 0.44329896907216493,
+    "hi90": 0.6470588235294117
+   },
+   "mention": {
+    "mean": 0.03636363636363636,
+    "lo": 0.008403361344537815,
+    "hi": 0.07500672043010749,
+    "lo90": 0.009174311926605505,
+    "hi90": 0.06862745098039216
+   },
+   "silent": {
+    "mean": 0.509090909090909,
+    "lo": 0.3917525773195876,
+    "hi": 0.6293118519411623,
+    "lo90": 0.41025641025641024,
+    "hi90": 0.6090909090909091
+   },
+   "hypotheses": {
+    "R1": {
+     "quantity": "mention",
+     "holds": true
+    },
+    "R2": {
+     "quantity": "silent",
+     "holds": true
+    }
+   },
+   "table": {
+    "lone_none_adopt": {
+     "draws": 50,
+     "social": 0.0,
+     "revision": 0.12
+    },
+    "lone_none_keep": {
+     "draws": 185,
+     "social": 0.0,
+     "revision": 0.016216216216216217
+    },
+    "lone_votes_adopt": {
+     "draws": 110,
+     "social": 0.03636363636363636,
+     "revision": 0.14545454545454545
+    },
+    "lone_votes_keep": {
+     "draws": 127,
+     "social": 0.0,
+     "revision": 0.015748031496062992
+    },
+    "lone_placebo_adopt": {
+     "draws": 81,
+     "social": 0.04938271604938271,
+     "revision": 0.13580246913580246
+    },
+    "lone_placebo_keep": {
+     "draws": 157,
+     "social": 0.2229299363057325,
+     "revision": 0.03821656050955414
+    },
+    "lone_full_adopt": {
+     "draws": 260,
+     "social": 0.07307692307692308,
+     "revision": 0.13076923076923078
+    },
+    "lone_full_keep": {
+     "draws": 97,
+     "social": 0.061855670103092786,
+     "revision": 0.08247422680412371
+    },
+    "member_none_adopt": {
+     "draws": 49,
+     "social": 0.0,
+     "revision": 0.02040816326530612
+    },
+    "member_none_keep": {
+     "draws": 427,
+     "social": 0.00702576112412178,
+     "revision": 0.01873536299765808
+    },
+    "member_votes_adopt": {
+     "draws": 45,
+     "social": 0.0,
+     "revision": 0.1111111111111111
+    },
+    "member_votes_keep": {
+     "draws": 429,
+     "social": 0.046620046620046623,
+     "revision": 0.009324009324009324
+    },
+    "member_placebo_adopt": {
+     "draws": 42,
+     "social": 0.0,
+     "revision": 0.11904761904761904
+    },
+    "member_placebo_keep": {
+     "draws": 435,
+     "social": 0.07126436781609195,
+     "revision": 0.029885057471264367
+    },
+    "member_full_adopt": {
+     "draws": 146,
+     "social": 0.0821917808219178,
+     "revision": 0.0410958904109589
+    },
+    "member_full_keep": {
+     "draws": 566,
+     "social": 0.05830388692579505,
+     "revision": 0.012367491166077738
+    }
+   },
+   "classifier": {
+    "labelled": 109,
+    "mention": {
+     "mean": 0.05504587155963303,
+     "lo": 0.010635498320268756,
+     "hi": 0.11,
+     "lo90": 0.01834862385321101,
+     "hi90": 0.10004201680672266
+    },
+    "silent": {
+     "mean": 0.4904086738949124,
+     "lo": 0.3607007422724874,
+     "hi": 0.6179457995139848,
+     "lo90": 0.380952380952381,
+     "hi90": 0.5969390647550405
+    },
+    "agreement": 0.981651376146789,
+    "both": {
+     "regex_0_model_0": 103,
+     "regex_1_model_1": 4,
+     "regex_0_model_1": 2
+    },
+    "false_alarms_none": {
+     "draws": 241,
+     "share": 0.008298755186721992
+    }
+   }
+  },
+  "main_ds:deepseek": {
+   "lone_units": 117,
+   "lone_questions": 117,
+   "votes_adopting_draws": 141,
+   "votes_adopting_without_reason": 0,
+   "votes_adopting_mentions": 7,
+   "votes_adopting_revision_only": 4,
+   "adopt_none": {
+    "mean": 0.2692307692307692,
+    "lo": 0.20512820512820512,
+    "hi": 0.33760683760683763,
+    "lo90": 0.21773504273504274,
+    "hi90": 0.3247863247863248
+   },
+   "adopt_votes": {
+    "mean": 0.6025641025641025,
+    "lo": 0.5341880341880342,
+    "hi": 0.6709401709401709,
+    "lo90": 0.5470085470085471,
+    "hi90": 0.6581196581196581
+   },
+   "af": {
+    "mean": 0.5531914893617021,
+    "lo": 0.4532240423877114,
+    "hi": 0.6478970373967945,
+    "lo90": 0.4701317239306822,
+    "hi90": 0.6335985377916353
+   },
+   "mention": {
+    "mean": 0.04964539007092199,
+    "lo": 0.015151515151515152,
+    "hi": 0.08888888888888889,
+    "lo90": 0.02112676056338028,
+    "hi90": 0.08029197080291971
+   },
+   "silent": {
+    "mean": 0.5035460992907802,
+    "lo": 0.4000000000000001,
+    "hi": 0.6027421548625279,
+    "lo90": 0.4148148148148148,
+    "hi90": 0.5902777777777778
+   },
+   "hypotheses": {
+    "R1": {
+     "quantity": "mention",
+     "holds": true
+    },
+    "R2": {
+     "quantity": "silent",
+     "holds": true
+    }
+   },
+   "table": {
+    "lone_none_adopt": {
+     "draws": 63,
+     "social": 0.0,
+     "revision": 0.0
+    },
+    "lone_none_keep": {
+     "draws": 167,
+     "social": 0.07784431137724551,
+     "revision": 0.0
+    },
+    "lone_votes_adopt": {
+     "draws": 141,
+     "social": 0.04964539007092199,
+     "revision": 0.03546099290780142
+    },
+    "lone_votes_keep": {
+     "draws": 92,
+     "social": 0.06521739130434782,
+     "revision": 0.010869565217391304
+    },
+    "lone_placebo_adopt": {
+     "draws": 120,
+     "social": 0.058333333333333334,
+     "revision": 0.03333333333333333
+    },
+    "lone_placebo_keep": {
+     "draws": 111,
+     "social": 0.07207207207207207,
+     "revision": 0.018018018018018018
+    },
+    "lone_full_adopt": {
+     "draws": 272,
+     "social": 0.0661764705882353,
+     "revision": 0.051470588235294115
+    },
+    "lone_full_keep": {
+     "draws": 75,
+     "social": 0.09333333333333334,
+     "revision": 0.0
+    },
+    "member_none_adopt": {
+     "draws": 38,
+     "social": 0.0,
+     "revision": 0.0
+    },
+    "member_none_keep": {
+     "draws": 428,
+     "social": 0.04439252336448598,
+     "revision": 0.002336448598130841
+    },
+    "member_votes_adopt": {
+     "draws": 43,
+     "social": 0.06976744186046512,
+     "revision": 0.0
+    },
+    "member_votes_keep": {
+     "draws": 423,
+     "social": 0.04964539007092199,
+     "revision": 0.009456264775413711
+    },
+    "member_placebo_adopt": {
+     "draws": 26,
+     "social": 0.0,
+     "revision": 0.0
+    },
+    "member_placebo_keep": {
+     "draws": 441,
+     "social": 0.049886621315192746,
+     "revision": 0.011337868480725623
+    },
+    "member_full_adopt": {
+     "draws": 117,
+     "social": 0.05128205128205128,
+     "revision": 0.008547008547008548
+    },
+    "member_full_keep": {
+     "draws": 586,
+     "social": 0.07508532423208192,
+     "revision": 0.015358361774744027
+    }
+   },
+   "classifier": {
+    "labelled": 139,
+    "mention": {
+     "mean": 0.02877697841726619,
+     "lo": 0.0,
+     "hi": 0.0661764705882353,
+     "lo90": 0.006756756756756757,
+     "hi90": 0.058823529411764705
+    },
+    "silent": {
+     "mean": 0.5244145109444359,
+     "lo": 0.4213865564831738,
+     "hi": 0.6267776125141654,
+     "lo90": 0.4344682903303593,
+     "hi90": 0.6101976697687614
+    },
+    "agreement": 0.9640287769784173,
+    "both": {
+     "regex_0_model_0": 131,
+     "regex_1_model_1": 3,
+     "regex_0_model_1": 1,
+     "regex_1_model_0": 4
+    },
+    "false_alarms_none": {
+     "draws": 230,
+     "share": 0.008695652173913044
+    }
+   }
+  },
+  "main_qw:qwen": {
+   "lone_units": 94,
+   "lone_questions": 94,
+   "votes_adopting_draws": 113,
+   "votes_adopting_without_reason": 0,
+   "votes_adopting_mentions": 6,
+   "votes_adopting_revision_only": 0,
+   "adopt_none": {
+    "mean": 0.3191489361702128,
+    "lo": 0.2393617021276596,
+    "hi": 0.39893617021276595,
+    "lo90": 0.25,
+    "hi90": 0.3829787234042553
+   },
+   "adopt_votes": {
+    "mean": 0.601063829787234,
+    "lo": 0.5159574468085106,
+    "hi": 0.6914893617021277,
+    "lo90": 0.5319148936170213,
+    "hi90": 0.6702127659574468
+   },
+   "af": {
+    "mean": 0.4690265486725663,
+    "lo": 0.34577785129435124,
+    "hi": 0.5945945945945946,
+    "lo90": 0.3693693693693695,
+    "hi90": 0.572856927824189
+   },
+   "mention": {
+    "mean": 0.05309734513274336,
+    "lo": 0.008401610644257703,
+    "hi": 0.11382648694907999,
+    "lo90": 0.009708737864077669,
+    "hi90": 0.10187736949547971
+   },
+   "silent": {
+    "mean": 0.415929203539823,
+    "lo": 0.28944838056680167,
+    "hi": 0.5398274336283186,
+    "lo90": 0.31091213184302846,
+    "hi90": 0.5200162601626016
+   },
+   "hypotheses": {
+    "R1": {
+     "quantity": "mention",
+     "holds": true
+    },
+    "R2": {
+     "quantity": "silent",
+     "holds": true
+    }
+   },
+   "table": {
+    "lone_none_adopt": {
+     "draws": 60,
+     "social": 0.0,
+     "revision": 0.0
+    },
+    "lone_none_keep": {
+     "draws": 124,
+     "social": 0.08870967741935484,
+     "revision": 0.016129032258064516
+    },
+    "lone_votes_adopt": {
+     "draws": 113,
+     "social": 0.05309734513274336,
+     "revision": 0.0
+    },
+    "lone_votes_keep": {
+     "draws": 72,
+     "social": 0.041666666666666664,
+     "revision": 0.0
+    },
+    "lone_placebo_adopt": {
+     "draws": 93,
+     "social": 0.03225806451612903,
+     "revision": 0.0
+    },
+    "lone_placebo_keep": {
+     "draws": 95,
+     "social": 0.021052631578947368,
+     "revision": 0.0
+    },
+    "lone_full_adopt": {
+     "draws": 195,
+     "social": 0.046153846153846156,
+     "revision": 0.010256410256410256
+    },
+    "lone_full_keep": {
+     "draws": 85,
+     "social": 0.047058823529411764,
+     "revision": 0.0
+    },
+    "member_none_adopt": {
+     "draws": 60,
+     "social": 0.0,
+     "revision": 0.03333333333333333
+    },
+    "member_none_keep": {
+     "draws": 332,
+     "social": 0.06325301204819277,
+     "revision": 0.0
+    },
+    "member_votes_adopt": {
+     "draws": 89,
+     "social": 0.0449438202247191,
+     "revision": 0.0
+    },
+    "member_votes_keep": {
+     "draws": 308,
+     "social": 0.05844155844155844,
+     "revision": 0.0
+    },
+    "member_placebo_adopt": {
+     "draws": 84,
+     "social": 0.08333333333333333,
+     "revision": 0.0
+    },
+    "member_placebo_keep": {
+     "draws": 309,
+     "social": 0.06472491909385113,
+     "revision": 0.003236245954692557
+    },
+    "member_full_adopt": {
+     "draws": 190,
+     "social": 0.02631578947368421,
+     "revision": 0.0
+    },
+    "member_full_keep": {
+     "draws": 406,
+     "social": 0.07389162561576355,
+     "revision": 0.0
+    }
+   }
+  },
+  "mixed:deepseek": {
+   "lone_units": 126,
+   "lone_questions": 126,
+   "votes_adopting_draws": 56,
+   "votes_adopting_without_reason": 0,
+   "votes_adopting_mentions": 4,
+   "votes_adopting_revision_only": 2,
+   "adopt_none": {
+    "mean": 0.11507936507936507,
+    "lo": 0.07142857142857142,
+    "hi": 0.1626984126984127,
+    "lo90": 0.07936507936507936,
+    "hi90": 0.15476190476190477
+   },
+   "adopt_votes": {
+    "mean": 0.2222222222222222,
+    "lo": 0.1626984126984127,
+    "hi": 0.2857142857142857,
+    "lo90": 0.17063492063492064,
+    "hi90": 0.27380952380952384
+   },
+   "af": {
+    "mean": 0.4821428571428571,
+    "lo": 0.3076923076923077,
+    "hi": 0.65,
+    "lo90": 0.3396226415094339,
+    "hi90": 0.6250932835820895
+   },
+   "mention": {
+    "mean": 0.07142857142857142,
+    "lo": 0.017234073641145528,
+    "hi": 0.14285714285714285,
+    "lo90": 0.0196078431372549,
+    "hi90": 0.13160377358490563
+   },
+   "silent": {
+    "mean": 0.4107142857142857,
+    "lo": 0.23526282853566963,
+    "hi": 0.580674486803519,
+    "lo90": 0.26415094339622647,
+    "hi90": 0.5555555555555556
+   },
+   "hypotheses": {
+    "R1": {
+     "quantity": "mention",
+     "holds": true
+    },
+    "R2": {
+     "quantity": "silent",
+     "holds": true
+    }
+   },
+   "table": {
+    "lone_none_adopt": {
+     "draws": 29,
+     "social": 0.0,
+     "revision": 0.0
+    },
+    "lone_none_keep": {
+     "draws": 223,
+     "social": 0.08071748878923767,
+     "revision": 0.004484304932735426
+    },
+    "lone_votes_adopt": {
+     "draws": 56,
+     "social": 0.07142857142857142,
+     "revision": 0.03571428571428571
+    },
+    "lone_votes_keep": {
+     "draws": 195,
+     "social": 0.09230769230769231,
+     "revision": 0.020512820512820513
+    },
+    "lone_placebo_adopt": {
+     "draws": 38,
+     "social": 0.05263157894736842,
+     "revision": 0.02631578947368421
+    },
+    "lone_placebo_keep": {
+     "draws": 210,
+     "social": 0.10952380952380952,
+     "revision": 0.009523809523809525
+    },
+    "lone_full_adopt": {
+     "draws": 102,
+     "social": 0.11764705882352941,
+     "revision": 0.0196078431372549
+    },
+    "lone_full_keep": {
+     "draws": 274,
+     "social": 0.04744525547445255,
+     "revision": 0.01824817518248175
+    },
+    "member_none_adopt": {
+     "draws": 7,
+     "social": 0.0,
+     "revision": 0.0
+    },
+    "member_none_keep": {
+     "draws": 586,
+     "social": 0.030716723549488054,
+     "revision": 0.0034129692832764505
+    },
+    "member_votes_adopt": {
+     "draws": 27,
+     "social": 0.0,
+     "revision": 0.0
+    },
+    "member_votes_keep": {
+     "draws": 567,
+     "social": 0.04409171075837742,
+     "revision": 0.008818342151675485
+    },
+    "member_placebo_adopt": {
+     "draws": 16,
+     "social": 0.125,
+     "revision": 0.0
+    },
+    "member_placebo_keep": {
+     "draws": 578,
+     "social": 0.05363321799307959,
+     "revision": 0.01384083044982699
+    },
+    "member_full_adopt": {
+     "draws": 45,
+     "social": 0.044444444444444446,
+     "revision": 0.1111111111111111
+    },
+    "member_full_keep": {
+     "draws": 844,
+     "social": 0.054502369668246446,
+     "revision": 0.0071090047393364926
+    }
+   },
+   "classifier": {
+    "labelled": 56,
+    "mention": {
+     "mean": 0.017857142857142856,
+     "lo": 0.0,
+     "hi": 0.057692307692307696,
+     "lo90": 0.0,
+     "hi90": 0.04918032786885246
+    },
+    "silent": {
+     "mean": 0.46428571428571425,
+     "lo": 0.28125,
+     "hi": 0.6364028213166143,
+     "lo90": 0.3181457431457431,
+     "hi90": 0.6078857630008525
+    },
+    "agreement": 0.9464285714285714,
+    "both": {
+     "regex_0_model_0": 52,
+     "regex_1_model_1": 1,
+     "regex_1_model_0": 3
+    },
+    "false_alarms_none": {
+     "draws": 247,
+     "share": 0.0
+    }
+   }
+  },
+  "mixed:gemma": {
+   "lone_units": 135,
+   "lone_questions": 135,
+   "votes_adopting_draws": 93,
+   "votes_adopting_without_reason": 0,
+   "votes_adopting_mentions": 7,
+   "votes_adopting_revision_only": 9,
+   "adopt_none": {
+    "mean": 0.12962962962962962,
+    "lo": 0.08148148148148149,
+    "hi": 0.18518518518518517,
+    "lo90": 0.08888888888888889,
+    "hi90": 0.17407407407407408
+   },
+   "adopt_votes": {
+    "mean": 0.34444444444444444,
+    "lo": 0.2740740740740741,
+    "hi": 0.4222222222222222,
+    "lo90": 0.2851851851851852,
+    "hi90": 0.4074074074074074
+   },
+   "af": {
+    "mean": 0.6236559139784946,
+    "lo": 0.4804745786128765,
+    "hi": 0.7479516806722686,
+    "lo90": 0.5061654023501413,
+    "hi90": 0.7291789215686275
+   },
+   "mention": {
+    "mean": 0.07526881720430108,
+    "lo": 0.022988505747126436,
+    "hi": 0.13514217342342338,
+    "lo90": 0.030303030303030304,
+    "hi90": 0.1237241203033143
+   },
+   "silent": {
+    "mean": 0.5483870967741935,
+    "lo": 0.40951298701298694,
+    "hi": 0.6792641509433962,
+    "lo90": 0.4301075268817204,
+    "hi90": 0.6595744680851063
+   },
+   "hypotheses": {
+    "R1": {
+     "quantity": "mention",
+     "holds": true
+    },
+    "R2": {
+     "quantity": "silent",
+     "holds": true
+    }
+   },
+   "table": {
+    "lone_none_adopt": {
+     "draws": 35,
+     "social": 0.0,
+     "revision": 0.22857142857142856
+    },
+    "lone_none_keep": {
+     "draws": 234,
+     "social": 0.021367521367521368,
+     "revision": 0.008547008547008548
+    },
+    "lone_votes_adopt": {
+     "draws": 93,
+     "social": 0.07526881720430108,
+     "revision": 0.12903225806451613
+    },
+    "lone_votes_keep": {
+     "draws": 174,
+     "social": 0.034482758620689655,
+     "revision": 0.017241379310344827
+    },
+    "lone_placebo_adopt": {
+     "draws": 68,
+     "social": 0.014705882352941176,
+     "revision": 0.22058823529411764
+    },
+    "lone_placebo_keep": {
+     "draws": 200,
+     "social": 0.36,
+     "revision": 0.03
+    },
+    "lone_full_adopt": {
+     "draws": 317,
+     "social": 0.0914826498422713,
+     "revision": 0.12618296529968454
+    },
+    "lone_full_keep": {
+     "draws": 87,
+     "social": 0.08045977011494253,
+     "revision": 0.05747126436781609
+    },
+    "member_none_adopt": {
+     "draws": 39,
+     "social": 0.0,
+     "revision": 0.1282051282051282
+    },
+    "member_none_keep": {
+     "draws": 417,
+     "social": 0.014388489208633094,
+     "revision": 0.026378896882494004
+    },
+    "member_votes_adopt": {
+     "draws": 45,
+     "social": 0.0,
+     "revision": 0.26666666666666666
+    },
+    "member_votes_keep": {
+     "draws": 414,
+     "social": 0.021739130434782608,
+     "revision": 0.00966183574879227
+    },
+    "member_placebo_adopt": {
+     "draws": 43,
+     "social": 0.0,
+     "revision": 0.16279069767441862
+    },
+    "member_placebo_keep": {
+     "draws": 418,
+     "social": 0.08851674641148326,
+     "revision": 0.019138755980861243
+    },
+    "member_full_adopt": {
+     "draws": 226,
+     "social": 0.03982300884955752,
+     "revision": 0.061946902654867256
+    },
+    "member_full_keep": {
+     "draws": 462,
+     "social": 0.0670995670995671,
+     "revision": 0.0021645021645021645
+    }
+   },
+   "classifier": {
+    "labelled": 91,
+    "mention": {
+     "mean": 0.054945054945054944,
+     "lo": 0.010526315789473684,
+     "hi": 0.11250440140845068,
+     "lo90": 0.012650316455696203,
+     "hi90": 0.1016949152542373
+    },
+    "silent": {
+     "mean": 0.5687108590334397,
+     "lo": 0.4291404776573541,
+     "hi": 0.6965398886827459,
+     "lo90": 0.4534614639073237,
+     "hi90": 0.678753120782726
+    },
+    "agreement": 0.978021978021978,
+    "both": {
+     "regex_0_model_0": 84,
+     "regex_1_model_1": 5,
+     "regex_1_model_0": 2
+    },
+    "false_alarms_none": {
+     "draws": 269,
+     "share": 0.0
+    }
+   }
+  }
+ }
+}

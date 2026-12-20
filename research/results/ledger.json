@@ -1,0 +1,167 @@
+{
+  "debate": {
+    "adaption/deepseek-v4-flash": {
+      "calls": 23253
+    },
+    "adaption/gemma-4-26b-a4b-it": {
+      "calls": 30
+    },
+    "adaption/gemma-4-31b-it": {
+      "calls": 32739
+    },
+    "adaption/glm-5.2": {
+      "calls": 37
+    },
+    "adaption/qwen3.5-397b": {
+      "calls": 34
+    },
+    "adaption/qwen3.8-27b": {
+      "calls": 13964
+    }
+  },
+  "trace": {
+    "adaption/deepseek-v4-flash": {
+      "calls": 1439
+    },
+    "adaption/gemma-4-31b-it": {
+      "calls": 7814
+    },
+    "adaption/glm-5.2": {
+      "calls": 2931
+    },
+    "adaption/glm-5.3-flash": {
+      "calls": 2550
+    },
+    "adaption/qwen3.5-397b": {
+      "calls": 1778
+    },
+    "adaption/qwen3.8-27b": {
+      "calls": 1238
+    }
+  },
+  "cause": {
+    "adaption/deepseek-v4-flash": {
+      "calls": 949
+    },
+    "adaption/gemma-4-31b-it": {
+      "calls": 1424
+    },
+    "adaption/glm-5.2": {
+      "calls": 436
+    },
+    "adaption/glm-5.3-flash": {
+      "calls": 529
+    },
+    "adaption/qwen3.5-397b": {
+      "calls": 336
+    },
+    "adaption/qwen3.8-27b": {
+      "calls": 858
+    }
+  },
+  "validate": {
+    "adaption/gemma-4-31b-it": {
+      "calls": 2977
+    },
+    "adaption/glm-5.3-flash": {
+      "calls": 4120
+    },
+    "adaption/nemotron-SEA-LION-v4.8-120b-a12b": {
+      "calls": 4054
+    }
+  },
+  "source": {
+    "adaption/deepseek-v4-flash": {
+      "calls": 2800
+    },
+    "adaption/gemma-4-31b-it": {
+      "calls": 1878
+    },
+    "adaption/glm-5.2": {
+      "calls": 1323
+    },
+    "adaption/glm-5.3-flash": {
+      "calls": 3455
+    },
+    "adaption/nemotron-SEA-LION-v4.8-120b-a12b": {
+      "calls": 1895
+    },
+    "adaption/qwen3.5-397b": {
+      "calls": 1018
+    },
+    "adaption/qwen3.8-27b": {
+      "calls": 2534
+    }
+  },
+  "extend": {
+    "adaption/gemma-4-31b-it": {
+      "calls": 334
+    },
+    "adaption/glm-5.2": {
+      "calls": 6463
+    },
+    "adaption/glm-5.3-flash": {
+      "calls": 6935
+    },
+    "adaption/nemotron-SEA-LION-v4.8-120b-a12b": {
+      "calls": 334
+    }
+  },
+  "convarg": {
+    "adaption/deepseek-v4-flash": {
+      "calls": 3066
+    },
+    "adaption/gemma-4-31b-it": {
+      "calls": 749
+    },
+    "adaption/glm-5.3-flash": {
+      "calls": 3012
+    },
+    "adaption/nemotron-SEA-LION-v4.8-120b-a12b": {
+      "calls": 768
+    },
+    "adaption/qwen3.8-27b": {
+      "calls": 2650
+    }
+  },
+  "field": {
+    "adaption/deepseek-v4-flash": {
+      "calls": 1914
+    },
+    "adaption/gemma-4-31b-it": {
+      "calls": 1976
+    },
+    "adaption/glm-5.2": {
+      "calls": 1523
+    },
+    "adaption/glm-5.3-flash": {
+      "calls": 3855
+    },
+    "adaption/nemotron-SEA-LION-v4.8-120b-a12b": {
+      "calls": 1986
+    },
+    "adaption/qwen3.5-397b": {
+      "calls": 1189
+    },
+    "adaption/qwen3.8-27b": {
+      "calls": 3001
+    }
+  },
+  "field_new": {
+    "adaption/deepseek-v4-flash": {
+      "calls": 5097
+    },
+    "adaption/gemma-4-31b-it": {
+      "calls": 669
+    },
+    "adaption/glm-5.3-flash": {
+      "calls": 7686
+    },
+    "adaption/nemotron-SEA-LION-v4.8-120b-a12b": {
+      "calls": 670
+    },
+    "adaption/qwen3.8-27b": {
+      "calls": 7456
+    }
+  }
+}

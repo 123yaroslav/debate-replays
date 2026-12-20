@@ -1,0 +1,92 @@
+{
+ "duplicates": {
+  "pairs": 11,
+  "w": {
+   "main_ds": {
+    "dropped": [
+     "college_physics:50"
+    ],
+    "gap": 0.24508050089445435,
+    "gap_without": 0.25
+   },
+   "main_qw": {
+    "dropped": [],
+    "gap": 0.3012628445212715,
+    "gap_without": 0.3012628445212715
+   },
+   "main_glmf": {
+    "dropped": [
+     "college_physics:71"
+    ],
+    "gap": 0.26622447766974905,
+    "gap_without": 0.26622447766974905
+   },
+   "main_glm": {
+    "dropped": [],
+    "gap": 0.16088328075709785,
+    "gap_without": 0.16088328075709785
+   },
+   "main_q35": {
+    "dropped": [],
+    "gap": 0.47826086956521735,
+    "gap_without": 0.47826086956521735
+   }
+  }
+ },
+ "restatement": {
+  "main": {
+   "units": 236,
+   "question_only": 6,
+   "b1_all": 0.07415254237288135,
+   "b1_without": {
+    "mean": 0.07463768115942028,
+    "lo": 0.030778805120910385,
+    "hi": 0.11752344877344877,
+    "lo90": 0.037677632422726676
+   }
+  },
+  "main_ds": {
+   "units": 234,
+   "question_only": 22,
+   "b1_all": 0.04914529914529913,
+   "b1_without": {
+    "mean": 0.0440251572327044,
+    "lo": -0.008570023327575267,
+    "hi": 0.09468461486623085,
+    "lo90": -1.0453735488877054e-17
+   }
+  },
+  "main_qw": {
+   "units": 192,
+   "question_only": 15,
+   "b1_all": 0.14583333333333331,
+   "b1_without": {
+    "mean": 0.12711864406779658,
+    "lo": 0.07662139600590763,
+    "hi": 0.18476489721571684,
+    "lo90": 0.08427977102485529
+   }
+  }
+ },
+ "first_answers": {
+  "main": {
+   "debates": 139,
+   "differ_from_screen": 5
+  },
+  "main_ds": {
+   "debates": 121,
+   "differ_from_screen": 3
+  },
+  "main_qw": {
+   "debates": 120,
+   "differ_from_screen": 16
+  }
+ },
+ "part_y": {
+  "fleiss_refers": 0.7306468350051883,
+  "texts": 599,
+  "texts_all": 607,
+  "author_flagged": 22,
+  "author_texts": 41
+ }
+}

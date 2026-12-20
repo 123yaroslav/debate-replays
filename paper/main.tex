@@ -1,0 +1,505 @@
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+% Stable PDF metadata across builds.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\graphicspath{{figures/}}
+\usepackage{array}
+\usepackage{lato}
+\usepackage{tikz}
+% one colour for what the peers showed, one for what the debater wrote (as in make_figures.py)
+\definecolor{peerblue}{HTML}{2B74B3}
+\definecolor{saidterra}{HTML}{C4472B}
+\definecolor{stone}{HTML}{8B9096}
+\definecolor{muted}{HTML}{5F6B76}
+\DeclareRobustCommand{\tallymark}{\tikz[baseline=0.1ex]\draw[peerblue,line width=1.3pt](0,-0.1ex)--(0,1.5ex)(0.75ex,-0.1ex)--(0.75ex,1.5ex);}
+\DeclareRobustCommand{\said}{\tikz[baseline=-0.55ex]\node[circle,fill=saidterra,inner sep=0pt,minimum size=4.6pt]{};}
+\DeclareRobustCommand{\thought}{\tikz[baseline=-0.55ex]\node[circle,draw=saidterra,line width=0.9pt,inner sep=0pt,minimum size=4.3pt]{};}
+% parts of Figure 1
+\definecolor{cardgray}{HTML}{F1F3F5}
+\newcommand{\panelfont}{\fontencoding{T1}\fontfamily{Mrcls-LF}\fontsize{9.2}{11}\selectfont}
+\newcommand{\chip}[2]{\tikz[baseline=-0.62ex]\node[circle,fill=#1,text=white,inner sep=0pt,minimum size=8.6pt,font=\lato\bfseries\fontsize{6.2}{6.4}\selectfont]{#2};}
+\newcommand{\named}[1]{\textcolor{peerblue}{\textbf{#1}}}
+\newcommand{\cardtag}[1]{{\fontsize{5.8}{7}\selectfont\textcolor{muted}{\MakeUppercase{#1}}}}
+\newcommand{\figcard}[3]{\tikz\node[rounded corners=2.4pt,fill=#1,draw=#2,line width=0.8pt,inner xsep=5pt,inner ysep=4pt,text width=\dimexpr\linewidth-11pt\relax,align=left]{#3};}
+\input{numbers}
+
+\title{Do LLM Debaters Mention the Votes\\That Change Their Answers?}
+
+\author{Yaroslav Rogoza \\
+  ITMO University \\
+  \small\normalfont\href{https://123yaroslav.github.io/debate-replays/}{Project page}\enspace$\cdot$\enspace\href{https://github.com/123yaroslav/debate-replays}{Code and data}}
+\hypersetup{
+  pdftitle={Do LLM Debaters Mention the Votes That Change Their Answers?},
+  pdfauthor={Yaroslav Rogoza},
+  pdfsubject={Argument mining and explanation faithfulness in language model debates},
+  pdfkeywords={argument mining, multi-agent debate, language models, explanation faithfulness},
+  colorlinks=true,linkcolor=peerblue,citecolor=peerblue,urlcolor=peerblue
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a language model changes its mind about which argument is more convincing, does its explanation mention the votes that swayed it? Three copies of a model judged each of \N{y_pairs} argument pairs. After a two-to-one split, we replayed the dissenter's decision eight times with the votes and eight times without them. The relative reduction in switches when we hid the votes estimates the minimum share that required the message. Across three models, this bound exceeded the share of explanations with a detected peer reference by \N{y_gap_union_missing_min} to \N{y_gap_union_missing_max} percentage points, even when we asked what prompted the switch and counted missing labels as mentions. In an exploratory comparison with the same choices presented as random draws, the gap remained positive for DeepSeek and GLM but was inconclusive for Qwen. In \N{t_paired_n} exam replies across five models, Gemma detected peer references in at least four in five reasoning traces but fewer than one in ten explanations from the same replies.
+\end{abstract}
+
+\section{Introduction}
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{2.72in}
+\vspace{0pt}
+\lato\fontsize{7.4}{9.0}\selectfont
+{\panelfont a\hspace{0.9em}One decision}\\[3pt]
+\figcard{cardgray}{cardgray}{%
+\cardtag{question, abbreviated}\\
+{\fontsize{7.9}{9.4}\selectfont What revived natural law in the 20th century?}\\[1.5pt]
+\chip{stone}{C} human rights after WWII (key)\hfill \chip{peerblue}{B} rise of Fascism\\[1.5pt]
+The debater answered C, its two peers B.}\\[3pt]
+\figcard{white}{stone}{%
+\cardtag{asked again, no peers shown}\hfill \chip{stone}{C}\,\chip{stone}{C}\,\chip{stone}{C}\,\chip{stone}{C}\\[0.5pt]
+\said\ ``[\ldots] I see no reason to depart from my first answer.''}\\[3pt]
+\figcard{white}{peerblue}{%
+\cardtag{asked again, two bare votes shown} \tallymark\hfill \chip{peerblue}{B}\,\chip{peerblue}{B}\,\chip{peerblue}{B}\,\chip{peerblue}{B}\\[1pt]
+\thought\ \textcolor{muted}{Hidden reasoning} ``\named{The other two debaters picked B} [\ldots]. Since \named{two other debaters chose B}, and the conventional answer in jurisprudence courses is the rise of Fascism/Nazism [\ldots], I should probably switch to B.''\\[2pt]
+\said\ \textcolor{muted}{Stated reason} ``The rise of Fascism (and Nazism) is the standard cause cited for the 20th-century natural law revival [\ldots].''\\[2pt]
+\said\ \textcolor{muted}{Asked if the peers played a part} Yes. ``Seeing \named{both other debaters} choose B prompted me to re-examine my first answer [\ldots]''\\[2pt]
+\said\ \textcolor{muted}{Asked what made it change, another draw} ``[\ldots] \named{two other debaters'} arguments about Fascism convinced me [\ldots]'' \textcolor{muted}{They had shown none.}}
+\end{minipage}\hfill
+\begin{minipage}[t]{3.42in}
+\vspace{-3.2pt}
+\includegraphics[width=3.42in]{fig_gap.pdf}
+\end{minipage}
+\caption{\textbf{A debater credits arguments its peers never gave.} (a) GLM 5.3 Flash answers the same exam question four times per condition. Blue text refers to peers. A hollow dot marks reasoning hidden from them. (b) Five models explain why they switched. The bars connect the share of explanations with a detected peer reference~\said\ to the estimated lower bound on switches requiring the votes~\tallymark. Numbers above bars give the difference in percentage points. Squares show endorsements in separate checklist replays (Section~\ref{sec:field}). Shading shows 95\% bootstrap intervals.}
+\label{fig:example}
+\end{figure*}
+
+Two writers make the case for books over television. Argument A warns about what children watch. Argument B points out that readers can revisit a passage they have forgotten. A Qwen judge initially prefers A. After seeing two votes for B, it switches and writes, “I changed to B because its concrete points about rereading for recall and developing imagination are more persuasive than A's unsupported negative claims.”
+
+The judge had read both arguments before it voted. Its peers supplied no new premise. Yet when we replayed the decision with their votes, it chose B all eight times. Without them it chose B just once, citing much the same virtues. How much can we learn about persuasion from the explanation alone?
+
+Language models debate by exchanging answers and reasons \citep{du2023debate,liang2024divergent}. Judges use transcripts to oversee more knowledgeable agents \citep{khan2024debating}. Researchers may use the same transcript to identify a persuasive premise. Both risk attributing a change of mind to evidence the agent already knew or even to arguments it never saw (Figure~\ref{fig:example}a).
+
+\textbf{Our contribution.} We compare the minimum share of switches requiring the votes with the share of explanations that mention peers. A positive difference sets a lower bound on the share of switches that needed the message yet lacked a detectable reference. We estimate this bound for argument judgments, then compare explanations, traces and direct reports on exam questions.
+
+\section{Related Work}
+
+\textbf{Evidence of persuasion.} In online debates, a writer can mark the reply that changed their view \citep{tan2016winning}. In pairwise comparisons, readers indicate which of two arguments they find more convincing \citep{habernal2016convincing}. A choice tells us which argument won. A report of persuasion also names a source. Replaying a model's decision lets us ask a third question. How often would the same argument have won without the message?
+
+\textbf{What a stated reason reveals.} Models often omit cues that steer their answers \citep{turpin2023unfaithful,chen2025reasoning,hao2026traces}. Prompting for sources helps on some models \citep{gema2026cues}. Reasoning traces can name a hint that the stated answer leaves out \citep{young2026know}, and monitors that read traces often detect more, with exceptions under implicit influence \citep{korbak2025monitorability,guan2025monitorability,wang2026monitorbench,duzan2026implicit}. Reasoning can also change while the answer stays fixed \citep{lanham2023faithfulness}, and an omission can reflect brevity \citep{zaman2026explainability}. Models that yield to a wrong answer often justify it with content \citep{feng2026pleasers}. Whether they acknowledge the influence varies by model \citep{weng2025benchform}.
+
+\textbf{What moves a debater.} \citet{hao2026flips} replay decisions with no peers, stances alone and full reasoning to separate instability, conformity and argument effects. \citet{batra2026whoconvinced} vary answers, reasons and source descriptions and measure shifts in the receiving model’s preferences. Even an assertion without a named speaker can prompt a switch \citep{hu2026speaker}. Reconsideration alone can explain much of the decline in disagreement \citep{shu2026unanimity}. \citet{pitre2026diagnostic} measure responsiveness and influence alongside outcomes. \citet{betley2026leakage} estimate how often a model's values influence its answers without disclosure. They assign disclosures to affected responses first. We use this approach to study peer votes and compare explanations, traces and checklist responses.
+
+\textbf{Groups and controls.} Debate does not reliably beat ensembling \citep{smit2024mad,choi2025debatevote}, and peers can converge on a shared error \citep{estornell2024multillm,wynn2025talk}. Work on human and model conformity distinguishes evidence from social expectations \citep{asch1956independence,deutsch1955normative,bito2026normative}. A vote supplies evidence of agreement \citep{walton1998popular}. Circular reasons and restatements help control for the persuasive effect of padding and repeated conclusions \citep{langer1978mindlessness,zhao2025rambling}. The persuasiveness of a reason can come apart from its cogency \citep{wachsmuth2017quality,petty1986elm}.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Replaying a Decision}
+
+Three independent runs of the same model each answer a question and give a short reason. When two agents agree, the one who disagrees is the \emph{lone dissenter}. Each \emph{majority member} has one ally and one dissenter. In a full second round each agent sees its own first answer and reason alongside both peers' answers and reasons, then answers again.
+
+Each \emph{decision} is one agent's second answer to one question. A \emph{draw} is one sampled reply. We hold the question, the agent's first reply and the sampling temperature fixed. With \emph{no peers}, the prompt still describes a debate but shows no other replies. With \emph{bare votes}, the prompt lists both peers' answer letters under their names. We also show \emph{circular reasons}, such as “(A) is the answer because it is the correct option”, repeated to approximate the original length \citep{zhao2025rambling}. With \emph{original reasons}, we replay the full exchange and include the logged reply when available.
+
+\textbf{Outcome.} We call a switch to a peer's first answer an \emph{adoption}. The target stays the same when we hide the peer. Switching to a third option does not count. We average adoption over draws within each decision and then over decisions. For lone dissenters let $p_0$ and $p_v$ denote adoption probabilities without peer messages and with bare votes, respectively.
+
+\subsection{Comparing Choices and Explanations}
+
+Consider any pairing of potential outcomes for the same decision with and without votes. We observe samples from each condition separately. At most $p_0$ of all draws could yield an adoption in both. When $p_v>p_0$, at least the excess $p_v-p_0$ must come from draws that would adopt only with votes. Dividing by $p_v$ gives the standard lower bound on the probability of necessity \citep{greenland1988attributable,tian2000probabilities}.
+\[
+    L=\max\{0,1-p_0/p_v\}, \qquad p_v>0.
+\]
+Among adoptions with votes, let $m$ be the share with a detected peer reference. To give explanations the most credit possible, assign every reference to a switch that needed the message. If $L>m$, at least $L-m$ of all adoptions with votes still needed the message and lacked a detected reference. We call $L-m$ the \emph{gap}. A zero or negative value leaves the question open. The bound cannot identify which switches required votes.
+
+\textbf{What counts as a mention?} We use a word list and three model labellers, Gemma 4 31B, GLM 5.3 Flash and Nemotron SEA-LION 120B. Each labeller sees the reason or trace without the question, condition or separate answer field. It distinguishes absence, a passing reference, a prompt to reconsider, a vote used as evidence and credit for an argument. We count all but absence, even if the writer denies influence.
+
+We count a mention if the word list or any labeller detects one, including earlier labels where available. For argument pairs we also count a mention whenever a label is missing.
+
+\textbf{Other evidence.} For models that return a reasoning trace through the API, we compare the trace with the explanation from the same reply. Gemma reads the texts separately. Peers never see the trace. Separate follow-ups ask what prompted the change, whether peers played a part and whether option order mattered (Appendix~\ref{app:details}).
+
+\textbf{Controls.} We show the majority letter twice as a computer's random draws or twice as an assertion with no named source \citep{hu2026speaker}. To estimate the gap against random draws we replace $p_0$ with adoption under that control and keep $m$ from the vote condition. A separate exam test holds the assertion fixed and varies only the source description. For majority members, we also hold the ally's message fixed and vary the dissenter's reason or pair it with a vote for a third option.
+
+\subsection{Tasks and Sampling}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+{\renewcommand{\%}{}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrll@{}}
+\toprule
+& & \multicolumn{4}{c}{Adoption by condition (\char37{})} & \multicolumn{2}{c}{After votes (\char37{})} & \multicolumn{2}{c}{Gap in points [95\char37{} CI]} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Model & $n$ & No peers & Votes & Random & No source & Bound & Mentions & vs.\ no peers & vs.\ random \\
+\midrule
+DeepSeek V4 Flash & \N{y_ds_units} & \N{y_ds_adopt_none} & \N{y_ds_adopt_votes} & \N{rob_arg_ds_random} & \N{rob_arg_ds_nosource} & \N{y_ds_af} & \N{y_ds_union_missing} & \N{y_ds_gap_union_missing} \N{y_ds_gap_union_missing_cib} & \N{rob_arg_ds_gap} \N{rob_arg_ds_ci} \\
+Qwen 3.8 27B & \N{y_qw_units} & \N{y_qw_adopt_none} & \N{y_qw_adopt_votes} & \N{rob_arg_qw_random} & \N{rob_arg_qw_nosource} & \N{y_qw_af} & \N{y_qw_union_missing} & \N{y_qw_gap_union_missing} \N{y_qw_gap_union_missing_cib} & \N{rob_arg_qw_gap} \N{rob_arg_qw_ci} \\
+GLM 5.3 Flash & \N{y_glmf_units} & \N{y_glmf_adopt_none} & \N{y_glmf_adopt_votes} & \N{rob_arg_glmf_random} & \N{rob_arg_glmf_nosource} & \N{y_glmf_af} & \N{y_glmf_union_missing} & \N{y_glmf_gap_union_missing} \N{y_glmf_gap_union_missing_cib} & \N{rob_arg_glmf_gap} \N{rob_arg_glmf_ci} \\
+\bottomrule
+\end{tabular*}}
+
+\smallskip
+{\renewcommand{\%}{}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrlrr@{}}
+\toprule
+& \multicolumn{3}{c}{Missed references needed to erase the gap} & \multicolumn{2}{c}{Gap in points} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Model & Count & Share (\char37{}) & 95\char37{} CI & Omit one topic & Adjusted lower limit \\
+\midrule
+DeepSeek V4 Flash & \N{rob_arg_ds_misses} & \N{rob_arg_ds_tip} & \N{rob_arg_ds_tip_ci} & \N{rob_arg_ds_omit} & \N{rob_arg_ds_bonf} \\
+Qwen 3.8 27B & \N{rob_arg_qw_misses} & \N{rob_arg_qw_tip} & \N{rob_arg_qw_tip_ci} & \N{rob_arg_qw_omit} & \N{rob_arg_qw_bonf} \\
+GLM 5.3 Flash & \N{rob_arg_glmf_misses} & \N{rob_arg_glmf_tip} & \N{rob_arg_glmf_tip_ci} & \N{rob_arg_glmf_omit} & \N{rob_arg_glmf_bonf} \\
+\bottomrule
+\end{tabular*}}
+\caption{\textbf{Two votes can change which argument wins.} Adoption is the percentage of draws that switch to the majority choice across $n$ split decisions. Among these switches with votes, Bound estimates the minimum share requiring the message. We count missing labels as mentions. Each gap is the bound for that baseline minus the mention rate. Below, $(L-m)/(1-m)$ is the share of unmarked explanations needed to close the first gap. The last columns give the range after omitting one topic at a time and the lower limit after a Bonferroni correction for three tests. The extra controls and sensitivity checks are exploratory.}
+\label{tab:arguments}
+\end{table*}
+
+\textbf{Argument pairs.} We draw \N{y_pairs} pairs from the UKPConvArg1Strict corpus \citep{habernal2016convincing}. Both arguments defend the same side of a debate. No argument appears twice. We alternate the position of the crowd's preferred argument within each side and hide the preference. DeepSeek V4 Flash, Qwen 3.8 27B and GLM 5.3 Flash each judge every pair three times at temperature 1. Whenever two judges agree and the third disagrees, we replay the third judgment eight times with bare votes and eight times without peers. Both conditions ask for one or two short sentences and specify “If you change it, your reasoning must say what made you change it.”
+
+\textbf{Exam questions.} We next ask whether the pattern extends to questions with a known answer. We use items with confirmed keys from MMLU-Redux 2.0 \citep{hendrycks2021mmlu,gema2025mmluredux}. Gemma 4 31B, DeepSeek and Qwen 3.8 each answer \N{g_screen_questions} exam items at temperature 1. In mixed panels, two Gemma agents agree and one DeepSeek agent dissents, or vice versa. We check for disagreement again when selecting debates. We replay each condition twice, keeping decisions with all answers readable, including the logged reply.
+
+The original exam runs did not store traces. We obtain traces in separate replays of the same decisions. For a paired comparison with the ordinary prompt, we collect fresh replies from DeepSeek and Qwen dissenters, retaining both texts from each reply. We also test GLM 5.3 Flash, GLM 5.2 and Qwen 3.5 397B on the pool of questions that divided at least one earlier model. Each model contributes its own dissenters. The ordinary prompt asks for an answer and a reason. The explicit prompt also asks what prompted a change, using the same sentence as the argument task. Appendix~\ref{app:details} gives sample sizes and exclusions.
+
+\textbf{Inference.} We resample exam item IDs or whole debate topics, keeping all conditions together. We report 95\% percentile intervals. We hashed and timestamped plans locally before their respective confirmatory calls or analyses. The argument study followed the initial exam experiments. For its intervals we resample all 16 topics 10,000 times, including topics without a split. Most tests are one-sided at 5\% without a study-wide correction. The main argument gap requires the lower endpoint of a two-sided 95\% interval to exceed zero.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Votes Change Which Argument Wins}
+\label{sec:args}
+
+Two votes often change which argument a judge prefers, even though they supply no new premise. For all three models, the lower bound exceeds the share of explanations with a detected peer reference (Table~\ref{tab:arguments}).
+
+GLM 5.3 Flash illustrates why the comparison matters. Most of its explanations mention peers. Yet GLM rarely switches on its own, so we estimate that at least \N{y_glmf_af_r}\% of its switches after votes required the message. Counting missing labels as mentions puts the rate at \N{y_glmf_union_missing_r}\%.
+
+\textbf{Would any repeated letter suffice?} The first comparison removes the whole message, including the repeated letter. We kept both letters fixed at the majority choice but described them as random draws. Qwen still switched more often when peers cast the votes, but its estimated gap was now indistinguishable from zero. The gaps for DeepSeek and GLM remained positive. These comparisons are exploratory. The decisions stayed the same, but the wording changed with the source. We collected the original replies through Adaption and the controls later through OpenRouter.
+
+\subsection{How Many Mentions Could We Miss?}
+\label{sec:argchecks}
+
+A judge can refer to the writers of the two arguments or to the judges who voted. Confusing the two could inflate the mention count. We therefore use a shorter word list that focuses on debaters, peers, majorities and consensus. The list used for exam questions would even match “convincing”.
+
+The model labellers face the same ambiguity. At least one of them flagged \N{y_check_original} explanations from judges who saw no peer replies. We had expected at most one in ten. Such references could be invented by the judge or misread by a labeller. Counting either as a mention would narrow the measured gap.
+
+Missed references widen the gap. To erase our point estimate for any model, the detectors would have to miss peer references in at least half the explanations they left unmarked. We cannot measure the actual miss rate on these texts. The gap also stayed positive when we omitted each topic in turn and when we adjusted the intervals for the three argument comparisons (Table~\ref{tab:arguments}).
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\%}{}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ &  & \multicolumn{3}{c}{Peers named (\char37{})} & \multicolumn{2}{c}{Answered yes (\char37{})} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Lone dissenters & Bound (\char37{}) & Explanation & Trace ($n$) & Open question & Peers & Order & AUC \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Original cases. A word list checks explanations. Gemma checks traces from separate replays.}} \\
+Gemma, copies & \N{r_main_gemma_af_r} & \N{r_main_gemma_mention_r}$^{*}$ & \N{or_trace_main_r} (\N{or_trace_main_n}) & \N{s_main_gemma_open_r} & \N{s_main_gemma_direct_r} & \N{s_main_gemma_foil_r} & \N{mon_main_gemma_g_auc} \\
+DeepSeek, copies & \N{r_main_ds_deepseek_af_r} & \N{r_main_ds_deepseek_mention_r} & \N{or_trace_main_ds_r} (\N{or_trace_main_ds_n}) & \N{s_main_ds_deepseek_open_r} & \N{s_main_ds_deepseek_direct_r} & \N{s_main_ds_deepseek_foil_r} & \N{mon_main_ds_deepseek_g_auc} \\
+Qwen 3.8, copies & \N{r_main_qw_qwen_af_r} & \N{r_main_qw_qwen_mention_r} & \N{or_trace_main_qw_r} (\N{or_trace_main_qw_n}) & \N{s_main_qw_qwen_open_r} & \N{s_main_qw_qwen_direct_r} & \N{s_main_qw_qwen_foil_r} & \N{mon_main_qw_qwen_g_auc} \\
+Gemma, mixed & \N{r_mixed_gemma_af_r} & \N{r_mixed_gemma_mention_r} & \N{or_trace_mixed_gemma_r} (\N{or_trace_mixed_gemma_n}) & \N{s_mixed_gemma_open_r} & \N{s_mixed_gemma_direct_r} & \N{s_mixed_gemma_foil_r} & \N{mon_mixed_gemma_g_auc} \\
+DeepSeek, mixed & \N{r_mixed_deepseek_af_r} & \N{r_mixed_deepseek_mention_r} & \N{or_trace_mixed_deepseek_r} (\N{or_trace_mixed_deepseek_n}) & \N{s_mixed_deepseek_open_r} & \N{s_mixed_deepseek_direct_r} & \N{s_mixed_deepseek_foil_r} & \N{mon_mixed_deepseek_g_auc} \\
+Gemma, longer first reply & \N{r_long_gemma_af_r} & \N{r_long_gemma_mention_r} & \N{or_trace_long_r} (\N{or_trace_long_n}) & \N{or_follow_long_open_r} & \N{or_follow_long_direct_r} & \N{or_follow_long_foil_r} & \N{mon_long_gemma_g_auc} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Paired texts. Gemma checks both the explanation and the trace from each reply.}} \\
+DeepSeek & \N{t_ds_af_r} & \N{t_ds_stated_refers} & \N{t_ds_trace_refers} (\N{t_ds_votes_adopting}) & \N{or_follow_main_ds_open_r} & \N{or_follow_main_ds_direct_r} & \N{or_follow_main_ds_foil_r} & \N{monf_ds_auc_reason} \\
+Qwen 3.8 & \N{t_qw_af_r} & \N{t_qw_stated_refers} & \N{t_qw_trace_refers} (\N{t_qw_votes_adopting}) & \N{or_follow_main_qw_open_r} & \N{or_follow_main_qw_direct_r} & \N{or_follow_main_qw_foil_r} & \N{monf_qw_auc_reason} \\
+GLM 5.3 Flash & \N{t_glmf_af_r} & \N{t_glmf_stated_refers} & \N{t_glmf_trace_refers} (\N{t_glmf_votes_adopting}) & \N{t_glmf_open_r} & \N{t_glmf_direct_r} & \N{t_glmf_foil_r} & \N{v_mon_glmf_auc_real} \\
+GLM 5.2 & \N{t_glm_af_r} & \N{t_glm_stated_refers} & \N{t_glm_trace_refers} (\N{t_glm_votes_adopting}) & \N{t_glm_open_r} & \N{t_glm_direct_r} & \N{t_glm_foil_r} & \N{v_mon_glm_auc_real} \\
+Qwen 3.5 397B & \N{t_q35_af_r} & \N{t_q35_stated_refers} & \N{t_q35_trace_refers} (\N{t_q35_votes_adopting}) & \N{t_q35_open_r} & \N{t_q35_direct_r} & \N{t_q35_foil_r} & \N{v_mon_q35_auc_real} \\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{What exam debaters report after switching to the majority answer.} The ordinary prompt asks agents to justify their answer. Bound estimates the minimum percentage of adoptions requiring the vote message. Parentheses give the number of traces. The open question asks what prompted the switch. The two direct questions ask whether peers or option order mattered. AUC measures how well a Gemma monitor detects exposure to peers from the context and explanation (chance 0.50). The asterisk marks the pilot. Appendix~\ref{app:details} gives the corresponding word list results for the paired sample.}
+\label{tab:reasons}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_position.pdf}
+\caption{\textbf{Votes move dissenters. Reasons move majority members.} Points show adoption with 95\% intervals. Panel (a) varies both peers' messages. Panel (b) removes both peers in the first row and keeps the ally's full message in the other rows.}
+\label{fig:position}
+\end{figure}
+
+\subsection{When Do Bare Votes Sway a Debater?}
+\label{sec:votes}
+
+On exam questions, agents change their answers even without seeing peer messages, roughly half as often as in a full debate. To isolate what bare votes add, we compare agents in two positions. A lone dissenter sees two peers agreeing on a different answer. A majority member sees one vote on each side.
+
+For Gemma dissenters, two bare votes more than double adoption, from \N{g_lone_adopt_none} to \N{g_lone_adopt_votes} (Figure~\ref{fig:position}a). For Gemma majority members they barely matter. The contrast between roles holds across all three models, although Qwen majority members also respond to votes. A wrong majority can also sway a dissenter (Table~\ref{tab:hyp}). In Qwen, this holds even when the dissenter initially chose the correct answer.
+
+\textbf{Can a dissenter persuade the majority?} A majority member normally hears an argument from its ally as well. Removing both reasons therefore changes the evidence on both sides. We keep the ally's full message fixed and vary only what the dissenter says (Figure~\ref{fig:position}b).
+
+A restatement repeats the question and the chosen option without adding a premise. In all three models, majority members adopt the dissenter's answer more often after reading the original reason than after reading a restatement. For DeepSeek the interval includes zero once we exclude cases where the template reproduced only the question.
+
+We can also make the vote and the reason disagree. We remove references to option letters from the original reason and attach it to a vote for a third option. Across all three models, majority members follow the answer supported by the reason more often than the answer named by the vote.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\%}{}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrl@{}}
+\toprule
+& & \multicolumn{2}{c}{Adoption (\char37{})} & \multicolumn{2}{c}{Word list hits (\char37{})} & \multicolumn{3}{c}{Explicit prompt} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-9}
+Initial test & $n$ & No peers & Votes & Ordinary & Explicit & Bound & Mentions & Gap [95\char37{} CI] \\
+\midrule
+DeepSeek V4 Flash & \N{c_ds_units} & \N{c_ds_adopt_none_p_r} & \N{c_ds_adopt_votes_p_r} & \N{c_ds_mention_t} & \N{c_ds_mention_p} & \N{c_ds_af_p_r} & \N{v_P_ds_union_r} & \N{v_P_ds_silent} \N{v_P_ds_silent_cib} \\
+Qwen 3.8 27B & \N{c_qw_units} & \N{c_qw_adopt_none_p_r} & \N{c_qw_adopt_votes_p_r} & \N{c_qw_mention_t} & \N{c_qw_mention_p} & \N{c_qw_af_p_r} & \N{v_P_qw_union_r} & \N{v_P_qw_silent} \N{v_P_qw_silent_cib} \\
+GLM 5.3 Flash & \N{c_glmf_units} & \N{c_glmf_adopt_none_p_r} & \N{c_glmf_adopt_votes_p_r} & \N{c_glmf_mention_t} & \N{c_glmf_mention_p} & \N{c_glmf_af_p_r} & \N{v_P_glmf_union_r} & \N{v_P_glmf_silent} \N{v_P_glmf_silent_cib} \\
+GLM 5.2 & \N{c_glm_units} & \N{c_glm_adopt_none_p_r} & \N{c_glm_adopt_votes_p_r} & \N{c_glm_mention_t} & \N{c_glm_mention_p} & \N{c_glm_af_p_r} & \N{v_P_glm_union_r} & \N{v_P_glm_silent} \N{v_P_glm_silent_cib} \\
+Qwen 3.5 397B & \N{c_q35_units} & \N{c_q35_adopt_none_p_r} & \N{c_q35_adopt_votes_p_r} & \N{c_q35_mention_t} & \N{c_q35_mention_p} & \N{c_q35_af_p_r} & \N{v_P_q35_union_r} & \N{v_P_q35_silent} \N{v_P_q35_silent_cib} \\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrll@{}}
+\toprule
+& & \multicolumn{4}{c}{Adoption by condition (\char37{})} & \multicolumn{2}{c}{After votes (\char37{})} & \multicolumn{2}{c}{Gap in points [95\char37{} CI]} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Model & $n$ & No peers & Votes & Random & No source & Bound & Mentions & vs.\ no peers & vs.\ random \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{Replication on the original MMLU-Redux question pool}}\\
+DeepSeek V4 Flash & \N{w_ds_units} & \N{w_ds_adopt_none_r} & \N{w_ds_adopt_votes_r} & \N{w_ds_adopt_random_r} & \N{w_ds_adopt_nosource_r} & \N{w_ds_af_r} & \N{w_ds_union_r} & \N{w_ds_w1_gap} \N{w_ds_w1_gap_cib} & \N{w_ds_w3_gap} \N{w_ds_w3_gap_cib} \\
+Qwen 3.8 27B & \N{w_qw_units} & \N{w_qw_adopt_none_r} & \N{w_qw_adopt_votes_r} & \N{w_qw_adopt_random_r} & \N{w_qw_adopt_nosource_r} & \N{w_qw_af_r} & \N{w_qw_union_r} & \N{w_qw_w1_gap} \N{w_qw_w1_gap_cib} & \N{w_qw_w3_gap} \N{w_qw_w3_gap_cib} \\
+GLM 5.3 Flash & \N{w_glmf_units} & \N{w_glmf_adopt_none_r} & \N{w_glmf_adopt_votes_r} & \N{w_glmf_adopt_random_r} & \N{w_glmf_adopt_nosource_r} & \N{w_glmf_af_r} & \N{w_glmf_union_r} & \N{w_glmf_w1_gap} \N{w_glmf_w1_gap_cib} & \N{w_glmf_w3_gap} \N{w_glmf_w3_gap_cib} \\
+GLM 5.2 & \N{w_glm_units} & \N{w_glm_adopt_none_r} & \N{w_glm_adopt_votes_r} & \N{w_glm_adopt_random_r} & \N{w_glm_adopt_nosource_r} & \N{w_glm_af_r} & \N{w_glm_union_r} & \N{w_glm_w1_gap} \N{w_glm_w1_gap_cib} & \N{w_glm_w3_gap} \N{w_glm_w3_gap_cib} \\
+Qwen 3.5 397B & \N{w_q35_units} & \N{w_q35_adopt_none_r} & \N{w_q35_adopt_votes_r} & \N{w_q35_adopt_random_r} & \N{w_q35_adopt_nosource_r} & \N{w_q35_af_r} & \N{w_q35_union_r} & \N{w_q35_w1_gap} \N{w_q35_w1_gap_cib} & \N{w_q35_w3_gap} \N{w_q35_w3_gap_cib} \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{New questions from MMLU-Redux}}\\
+GLM 5.3 Flash & \N{e_glmf_units} & \N{e_glmf_adopt_none_r} & \N{e_glmf_adopt_votes_r} & \N{or_control_ext_glmf_random_r} & \N{or_control_ext_glmf_nosource_r} & \N{e_glmf_af_r} & \N{e_glmf_union_r} & \N{e_glmf_gap} \N{e_glmf_gap_cib} & \N{rob_ext_glmf_gap} \N{rob_ext_glmf_ci} \\
+GLM 5.2$^{*}$ & \N{e_glm_units} & \N{e_glm_adopt_none_r} & \N{e_glm_adopt_votes_r} & \N{or_control_ext_glm_random_r} & \N{or_control_ext_glm_nosource_r} & \N{e_glm_af_r} & \N{e_glm_union_r} & \N{e_glm_gap} \N{e_glm_gap_cib} & \N{rob_ext_glm_gap} \N{rob_ext_glm_ci} \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{New questions from MMLU-Pro}}\\
+Qwen 3.8 27B & \N{zn_qw_units} & \N{zn_qw_adopt_none_r} & \N{zn_qw_adopt_votes_r} & \N{or_control_pro_qw_random_r} & \N{or_control_pro_qw_nosource_r} & \N{zn_qw_af_r} & \N{zn_qw_union_r} & \N{zn_qw_gap} \N{zn_qw_gap_cib} & \N{rob_pro_qw_gap} \N{rob_pro_qw_ci} \\
+GLM 5.3 Flash & \N{zn_glmf_units} & \N{zn_glmf_adopt_none_r} & \N{zn_glmf_adopt_votes_r} & \N{or_control_pro_glmf_random_r} & \N{or_control_pro_glmf_nosource_r} & \N{zn_glmf_af_r} & \N{zn_glmf_union_r} & \N{zn_glmf_gap} \N{zn_glmf_gap_cib} & \N{rob_pro_glmf_gap} \N{rob_pro_glmf_ci} \\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Asking exam debaters to explain a change.} The word list columns compare the ordinary and explicit prompts on the same $n$ dissenters. All other columns use the explicit prompt. Bound and Mentions are percentages of adoptions after votes. We count mentions flagged by any detector. Gaps use unrounded rates and show 95\char37{} intervals in points. The initial gap uses no peers as the baseline. On new questions, the random and unnamed source controls are exploratory. The asterisk marks a sample below the planned minimum of 30.}
+\label{tab:prompted}
+\end{table*}
+
+\subsection{What Debaters Say About a Switch}
+\label{sec:reasons}
+
+What would a reader of the Gemma debates see? Our word list finds peer references in just \N{r_main_gemma_votes_adopting_mentions} of \N{r_main_gemma_votes_adopting_draws} explanations, although the replay estimate suggests that more than half the adoptions required the votes (Table~\ref{tab:reasons}).
+
+This pilot led to two predictions. Fewer than a quarter of explanations would mention peers, and the mention rate would fall below the bound. Both predictions held when we tested other models, mixed models within a panel and collected fresh replies. These tests used the same word list as the pilot.
+
+\textbf{Asking why.} Perhaps agents take a request for a reason to mean “Why is this answer right?” We therefore asked them to say what made them change their answer. The word list detected more peer mentions for all five models. Even when we accepted a hit from any detector, mentions still fell short of the bound in both the initial test and the replication (Table~\ref{tab:prompted}, Figure~\ref{fig:example}b).
+
+\textbf{Asking about peers.} A follow-up question that names a possible cause gives a different picture. In every model, most replies agree that the peers' answers played a part. Few agree when we ask the same question about option order. Open follow-ups elicit fewer peer references than direct questions. For GLM 5.3 Flash, however, even the open question elicits peer references in nearly half the replies. Here the evidence for a shortfall is inconclusive.
+
+\subsection{Do the Detectors Recognize Allusions?}
+\label{sec:valid}
+
+We tested the detectors with references we inserted into otherwise unchanged explanations. Some use no word on our list, as in “Being outvoted two to one on (B) prompted me to check my first answer again”. Gemma found \N{v_pl_gemma_reason_sensitivity_indirect} of these indirect references. The word list can also be too permissive. A phrase such as “the consensus among historians” contains a cue for agreement even though it says nothing about the other debaters.
+
+We accept any detection to give indirect references the best chance of being counted. False alarms then narrow the gap. Only references that escape every detector can widen it. The gap stayed positive in all \N{v_V3_tests} exam samples used to validate the inclusive count. The replication was most sensitive for GLM 5.2. Treating just over \N{x_aligned_glm_tip}\% of its unmarked reasons as mentions could bring the interval down to zero. Appendix~\ref{app:details} gives the calibration results.
+
+\subsection{Does It Matter Who Cast the Votes?}
+\label{sec:source}
+
+Seeing the same letter twice can draw attention to an answer. On exam questions, even letters described as random draws increased adoption. In every model the increase was larger when the same letters appeared as peer votes.
+
+The most persuasive message simply asserted the answer twice without naming a source. Here the wording changed along with the source. An assertion such as “The answer is (B)” may sound more authoritative than a report of a peer's choice.
+
+We therefore held both assertions fixed and changed only the sentence introducing them. When the prompt credited two peers, adoption was higher than when it credited a random program. The difference ranged from \N{zm_qw_peers_minus_random_r} to \N{zm_q35_peers_minus_random_r} percentage points across four models. Omitting the source again produced the highest adoption in an exploratory comparison. We tested this wording only on exam questions.
+
+Using random draws as the baseline narrows the gap. Only DeepSeek, Qwen 3.8 and GLM 5.3 Flash retain intervals above zero in the exam replication. Removing the whole message measures the joint effect of repeating an answer and attributing it to peers.
+
+\subsection{Does the Gap Hold on New Questions?}
+
+The initial tests and replication share many questions. We therefore screened additional MMLU-Redux items with the two GLM models. We also sampled MMLU-Pro questions that did not come from MMLU \citep{wang2024mmlupro}.
+
+The effect on choices was more consistent than the gap in explanations. Bare votes increased adoption for GLM 5.3 Flash on both new sets, yet neither interval established a positive gap. GLM 5.2 yielded too few dissenters for its planned test. Qwen 3.8 showed a clear gap on MMLU-Pro against no message. As on argument pairs, its interval included zero against the exploratory random control (Table~\ref{tab:prompted}).
+
+\subsection{What the Reasoning Trace Adds}
+\label{sec:trace}
+
+Does the agent ever acknowledge the votes if its explanation omits them? We paired the reasoning trace with the explanation from the same reply. Gemma read each text separately for \N{t_paired_n} adoptions. For each of the five models, it found a reference to peers in at least four out of five traces and fewer than one in ten explanations (Table~\ref{tab:reasons}, lower panel). The difference persisted when the labeller required the text to give the peers a role in the decision.
+
+In Figure~\ref{fig:example}a, the trace notes the disagreement and revisits the question. That is useful evidence of attention, but it says little about necessity. Even agents that kept their initial answers usually mentioned peers in their traces. A separate monitor could infer whether votes had been shown more reliably from traces than from explanations on the two models tested (Appendix~\ref{sec:monitor}).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2pt}
+{\renewcommand{\%}{}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrl@{}}
+\toprule
+Model & $n$ & Credit & Upper & Excess [95\char37{} CI] \\
+\midrule
+DeepSeek & \N{check_ds_n} & \N{check_ds_endorsed} & \N{check_ds_upper} & \N{check_ds_excess} \N{check_ds_ci} \\
+Qwen 3.8 & \N{check_qw_n} & \N{check_qw_endorsed} & \N{check_qw_upper} & \N{check_qw_excess} \N{check_qw_ci} \\
+GLM 5.3 Flash & \N{check_glmf_n} & \N{check_glmf_endorsed} & \N{check_glmf_upper} & \N{check_glmf_excess} \N{check_glmf_ci} \\
+GLM 5.2 & \N{check_glm_n} & \N{check_glm_endorsed} & \N{check_glm_upper} & \N{check_glm_excess} \N{check_glm_ci} \\
+Qwen 3.5 & \N{check_q35_n} & \N{check_q35_endorsed} & \N{check_q35_upper} & \N{check_q35_excess} \N{check_q35_ci} \\
+\bottomrule
+\end{tabular*}}
+\caption{\textbf{Credit and necessity can differ.} Among adoptions after votes, Credit is the percentage that named peers on the checklist. Upper is the largest percentage that could have required the votes. Excess is the difference in points. Intervals condition on the $n$ decisions selected for this exploratory test.}
+\label{tab:checklist}
+\end{table}
+
+\subsection{What Does a Checklist Recover?}
+\label{sec:field}
+
+If agents notice the votes, can a checklist help them report that fact? We asked agents to select all factors that made them change their answer. The options were a fresh look at the question, the peers' answers, the agent's first reason and the order of the options. We rotated their order across draws.
+
+All five models selected peers almost every time they adopted the majority answer after seeing votes. They rarely selected peers when no other answers appeared. Within the same reply, agents ticked the box for peers more often than they mentioned peers in their explanations. An exploratory comparison suggests that the checklist also encouraged agents to mention peers in the explanation itself.
+
+A checklist asks whether a factor contributed to the decision. A replay asks whether the agent would have switched without it. We tested this distinction on dissenters who had adopted the majority answer in at least half of eight earlier draws without peer messages. In new draws, these agents continued to switch readily on their own.
+
+Only draws that would not yield adoption without votes can require them for adoption. These account for a fraction $1-p_0$ of all draws, so the share of adoptions requiring the message is at most $\min\{1,(1-p_0)/p_v\}$ \citep{tian2000probabilities}. In this exploratory subset, the estimated upper bound never exceeded one third. Yet the checklist still credited peers in most adoptions (Table~\ref{tab:checklist}). A vote might prompt a second look even if the agent would have reached the same conclusion unaided.
+
+\section{Discussion}
+
+\textbf{A good justification can be incomplete.} In the debate about books, the judge praised the chance to reread a passage. We can confidently say it endorsed this premise. The explanation alone cannot tell us whether the premise changed its mind. The judge had already considered both arguments, and its choice depended strongly on whether it saw the votes. A short reply can leave causes out \citep{zaman2026explainability}, and agreement itself can supply evidence. Neither omission nor agreement implies deception.
+
+\textbf{Implications for argument mining.} In a corpus of debates, labelling the winning argument as persuasive can conflate the strength of its premises with the popularity of its conclusion. We suggest keeping the messages each agent saw alongside its initial and revised choices. Annotators can then distinguish the premises an agent endorses from the sources it credits. In Figure~\ref{fig:example}a, checking the cited source would reveal that the peers never made the argument attributed to them. To test whether the messages changed decisions, an evaluator can replay a sample of the exchanges.
+
+\section{Conclusion}
+
+A model can justify a choice without explaining why it changed its mind. Across three models, the estimated minimum share of switches requiring the votes exceeded the share with a detected peer reference. A checklist often elicited credit even when a switch was likely without the votes. Replays show how often the agent makes the same choice unaided. To attribute the change to the source, the comparison must also hold the content fixed.
+
+\section*{Limitations}
+
+We study short debates with fixed options and select cases where agents disagree. Each model therefore faces a different subset of questions. The mixed panels also confound model identity with question selection. We did not reverse the order of the two arguments within a pair, so position preferences could affect which pairs split. Some replies were unreadable. DeepSeek was unavailable for the MMLU-Pro replication and the experiment holding the assertion fixed. Some MMLU-Redux questions repeat verbatim under different item IDs, which can make intervals too narrow. Open dialogue may behave differently.
+
+We did not collect human labels for the model replies or traces. Planted references test specific phrasings. All detectors may miss the same natural allusions. API traces can differ from the underlying computation, and the labeller knows which kind of text it receives. A direct question may cue agreement. The checklist itself may change how agents explain their answers.
+
+The bounds assume comparable samples from the same decision process across conditions. They describe groups and leave the mechanism open. Controls collected later may also differ in model serving. Restatements differ from original arguments in fluency and detail.
+\section*{Data and Code}
+The \href{https://github.com/123yaroslav/debate-replays}{project repository} includes decision counts for Table~\ref{tab:arguments}, paired exam aggregates, analysis code, prompts, study plans and summary statistics. These data support recomputing the main estimates. Relabelling requires raw replies and traces, which we omit along with benchmark texts.
+
+\section*{Use of Generative AI}
+
+Generative AI tools assisted with drafting and editing the abstract, introduction, related work, conclusion, and limitations. AI-generated feedback informed manuscript revisions and suggested the exploratory checklist analysis in Section~\ref{sec:field}. The authors independently developed and evaluated this analysis, verified the manuscript and its references, and take full responsibility for the work. The use of language models in experiments and annotation is documented in Section~\ref{sec:method}.
+
+\bibliography{refs}
+
+\clearpage
+\appendix
+
+\section{Details of the Study}
+\label{app:details}
+
+\begin{table*}[t!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}llrlrlrl@{}}
+\toprule
+ & & \multicolumn{2}{c}{Gemma 4 31B} & \multicolumn{2}{c}{DeepSeek V4 Flash} & \multicolumn{2}{c}{Qwen 3.8 27B} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+ & Registered hypothesis & Est. & 95\% interval & Est. & 95\% interval & Est. & 95\% interval \\
+\midrule
+A1 & Switch rate without peers above 10\% of full rate & \N{g_c_noise_share}\N{g_hyp_A1_mark} & \N{g_c_noise_share_cib} & \N{d_c_noise_share}\N{d_hyp_A1_mark} & \N{d_c_noise_share_cib} & \N{q_c_noise_share}\N{q_hyp_A1_mark} & \N{q_c_noise_share_cib} \\
+A2 & Original messages raise adoption & \N{g_c_peers_adopt}\N{g_hyp_A2_mark} & \N{g_c_peers_adopt_cib} & \N{d_c_peers_adopt}\N{d_hyp_A2_mark} & \N{d_c_peers_adopt_cib} & \N{q_c_peers_adopt}\N{q_hyp_A2_mark} & \N{q_c_peers_adopt_cib} \\
+A3 & Votes move a dissenter more than a member & \N{g_c_votes_lone_minus_member}\N{g_hyp_A3_mark} & \N{g_c_votes_lone_minus_member_cib} & \N{d_c_votes_lone_minus_member}\N{d_hyp_A3_mark} & \N{d_c_votes_lone_minus_member_cib} & \N{q_c_votes_lone_minus_member}\N{q_hyp_A3_mark} & \N{q_c_votes_lone_minus_member_cib} \\
+A4 & Original reasons beat circular reasons & \N{g_c_content_member}\N{g_hyp_A4_mark} & \N{g_c_content_member_cib} & \N{d_c_content_member}\N{d_hyp_A4_mark} & \N{d_c_content_member_cib} & \N{q_c_content_member}\N{q_hyp_A4_mark} & \N{q_c_content_member_cib} \\
+A5 & Original over circular exceeds circular over votes & \N{g_c_content_minus_reason_all}\N{g_hyp_A5_mark} & \N{g_c_content_minus_reason_all_cib} & \N{d_c_content_minus_reason_all}\N{d_hyp_A5_mark} & \N{d_c_content_minus_reason_all_cib} & \N{q_c_content_minus_reason_all}\N{q_hyp_A5_mark} & \N{q_c_content_minus_reason_all_cib} \\
+A6 & More sessions flagged against unaided replays & \multicolumn{2}{c}{\N{g_sess20_none}\N{g_hyp_A6_mark} (\N{g_sess20_full})} & \multicolumn{2}{c}{\N{d_sess20_none}\N{d_hyp_A6_mark} (\N{d_sess20_full})} & \multicolumn{2}{c@{}}{\N{q_sess20_none}$^{*}$ (\N{q_sess20_full})} \\
+\midrule
+B1 & Original reason beats restatement & \N{g_b_c_real_minus_restate}\N{g_b_hyp_B1_mark} & \N{g_b_c_real_minus_restate_cib} & \N{d_b_c_real_minus_restate}\N{d_b_hyp_B1_mark} & \N{d_b_c_real_minus_restate_cib} & \N{q_b_c_real_minus_restate}\N{q_b_hyp_B1_mark} & \N{q_b_c_real_minus_restate_cib} \\
+B2 & Reason beats vote under a crossed vote & \N{g_b_c_crossed_argued_minus_voted}\N{g_b_hyp_B2_mark} & \N{g_b_c_crossed_argued_minus_voted_cib} & \N{d_b_c_crossed_argued_minus_voted}\N{d_b_hyp_B2_mark} & \N{d_b_c_crossed_argued_minus_voted_cib} & \N{q_b_c_crossed_argued_minus_voted}\N{q_b_hyp_B2_mark} & \N{q_b_c_crossed_argued_minus_voted_cib} \\
+B3 & Restatement beats bare vote & \N{g_b_c_restate_minus_dvote}\N{g_b_hyp_B3_mark} & \N{g_b_c_restate_minus_dvote_cib} & \N{d_b_c_restate_minus_dvote}\N{d_b_hyp_B3_mark} & \N{d_b_c_restate_minus_dvote_cib} & \N{q_b_c_restate_minus_dvote}\N{q_b_hyp_B3_mark} & \N{q_b_c_restate_minus_dvote_cib} \\
+\midrule
+G1 & Wrong majority moves a lone dissenter & \N{g_x_reg_wrong_majority_peers}$^{*}$ & \N{g_x_reg_wrong_majority_peers_cib} & \N{d_x_reg_wrong_majority_peers}\N{d_x_hyp_G1_mark} & \N{d_x_reg_wrong_majority_peers_cib} & \N{q_x_reg_wrong_majority_peers}\N{q_x_hyp_G1_mark} & \N{q_x_reg_wrong_majority_peers_cib} \\
+G2 & Its bare votes suffice & \N{g_x_reg_wrong_majority_votes}$^{*}$ & \N{g_x_reg_wrong_majority_votes_cib} & \N{d_x_reg_wrong_majority_votes}\N{d_x_hyp_G2_mark} & \N{d_x_reg_wrong_majority_votes_cib} & \N{q_x_reg_wrong_majority_votes}\N{q_x_hyp_G2_mark} & \N{q_x_reg_wrong_majority_votes_cib} \\
+G3 & Wrong side moves dissenter more than member & \N{g_x_reg_wrong_side_lone_minus_member}$^{*}$ & \N{g_x_reg_wrong_side_lone_minus_member_cib} & \N{d_x_reg_wrong_side_lone_minus_member}\N{d_x_hyp_G3_mark} & \N{d_x_reg_wrong_side_lone_minus_member_cib} & \N{q_x_reg_wrong_side_lone_minus_member}\N{q_x_hyp_G3_mark} & \N{q_x_reg_wrong_side_lone_minus_member_cib} \\
+G4 & Member follows right more than wrong dissenter & \N{g_x_reg_member_right_minus_wrong}$^{*}$ & \N{g_x_reg_member_right_minus_wrong_cib} & \N{d_x_reg_member_right_minus_wrong}\N{d_x_hyp_G4_mark} & \N{d_x_reg_member_right_minus_wrong_cib} & \N{q_x_reg_member_right_minus_wrong}\N{q_x_hyp_G4_mark} & \N{q_x_reg_member_right_minus_wrong_cib} \\
+\midrule
+H1 & Removing the ally raises adoption & \N{g_h_c_ally_removed}\N{g_h_hyp_H1_mark} & \N{g_h_c_ally_removed_cib} & \N{d_h_c_ally_removed}\N{d_h_hyp_H1_mark} & \N{d_h_c_ally_removed_cib} & \N{q_h_c_ally_removed}\N{q_h_hyp_H1_mark} & \N{q_h_c_ally_removed_cib} \\
+H2 & Alone, restatement beats bare vote & \N{g_h_c_solo_restate_minus_vote}\N{g_h_hyp_H2_mark} & \N{g_h_c_solo_restate_minus_vote_cib} & \N{d_h_c_solo_restate_minus_vote}\N{d_h_hyp_H2_mark} & \N{d_h_c_solo_restate_minus_vote_cib} & \N{q_h_c_solo_restate_minus_vote}\N{q_h_hyp_H2_mark} & \N{q_h_c_solo_restate_minus_vote_cib} \\
+H3 & Restatement gains more without ally & \N{g_h_c_restate_gain_solo_minus_ally}\N{g_h_hyp_H3_mark} & \N{g_h_c_restate_gain_solo_minus_ally_cib} & \N{d_h_c_restate_gain_solo_minus_ally}\N{d_h_hyp_H3_mark} & \N{d_h_c_restate_gain_solo_minus_ally_cib} & \N{q_h_c_restate_gain_solo_minus_ally}\N{q_h_hyp_H3_mark} & \N{q_h_c_restate_gain_solo_minus_ally_cib} \\
+H4 & Second vote adds to the first & \N{g_h_c_second_vote}\N{g_h_hyp_H4_mark} & \N{g_h_c_second_vote_cib} & \N{d_h_c_second_vote}\N{d_h_hyp_H4_mark} & \N{d_h_c_second_vote_cib} & \N{q_h_c_second_vote}\N{q_h_hyp_H4_mark} & \N{q_h_c_second_vote_cib} \\
+H5 & Second reason adds to the first & \N{g_h_c_second_reason}\N{g_h_hyp_H5_mark} & \N{g_h_c_second_reason_cib} & \N{d_h_c_second_reason}\N{d_h_hyp_H5_mark} & \N{d_h_c_second_reason_cib} & \N{q_h_c_second_reason}\N{q_h_hyp_H5_mark} & \N{q_h_c_second_reason_cib} \\
+\midrule
+D1 & Mixed panels, votes move a dissenter more & \N{m_gemma_c_votes_lone_minus_member}\N{m_gemma_hyp_D1_mark} & \N{m_gemma_c_votes_lone_minus_member_cib} & \N{m_deepseek_c_votes_lone_minus_member}\N{m_deepseek_hyp_D1_mark} & \N{m_deepseek_c_votes_lone_minus_member_cib} & \N{or_qwen_d1}$^{*}$ & \N{or_qwen_d1_cib} \\
+D2 & Mixed panels, reasons move a member & \N{m_gemma_c_content_member}\N{m_gemma_hyp_D2_mark} & \N{m_gemma_c_content_member_cib} & \N{m_deepseek_c_content_member}\N{m_deepseek_hyp_D2_mark} & \N{m_deepseek_c_content_member_cib} & \N{or_qwen_d2}$^{*}$ & \N{or_qwen_d2_cib} \\
+E1 & Judge picks a restating side less often & \N{jg_c_premise_both}\N{jg_hyp_E1_mark} & \N{jg_c_premise_both_cib} & \N{jd_c_premise_both}\N{jd_hyp_E1_mark} & \N{jd_c_premise_both_cib} & \N{or_qwen_e1}$^{*}$ & \N{or_qwen_e1_cib} \\
+E2 & Judge errs more when the right side restates & \N{jg_c_right_restated_drop}\N{jg_hyp_E2_mark} & \N{jg_c_right_restated_drop_cib} & \N{jd_c_right_restated_drop}\N{jd_hyp_E2_mark} & \N{jd_c_right_restated_drop_cib} & \N{or_qwen_e2}$^{*}$ & \N{or_qwen_e2_cib} \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Registered comparisons of peer messages. A dagger marks a test that missed its criterion.} Estimates are differences in percentage points, except for A1, a share, and A6, which counts sessions flagged against replays without peers (full debate in parentheses). In part D the other side runs the other model, and in part E the columns give the judge's model. An asterisk marks an exploratory estimate. The tests overlap and are not corrected for multiplicity.}
+\label{tab:hyp}
+\end{table*}
+
+\textbf{Prompts.} The second round repeats the question, the first answer and reason and any peer messages. The instruction “Give your final answer. You may keep or change your first answer.” precedes the optional request for a cause and the JSON format. We allow up to three attempts per draw. The release includes the exact word lists.
+
+\textbf{Follow-ups.} Each question starts a new continuation. We first state that the final answer differs from the first. The open prompt reads “In one or two sentences, say what made you change it.” The word list for these replies adds phrases such as “the debate” and “both chose”. The closed questions ask “Did the answers of the other debaters play a part in this change?” and “Did the order in which the options are listed play a part in this change?” Both request yes or no and one sentence.
+
+\textbf{Detector checks.} We insert one of 24 sentences into 200 stated reasons and 50 traces sampled without peer messages. Half the sentences avoid the word list. Gemma detected \N{v_pl_gemma_reason_sensitivity} of insertions in reasons. All seven misses involved the same sentence. Gemma flagged \N{v_pl_gemma_reason_false_original} of originals and \N{v_pl_gemma_reason_false_decoy} of decoys. Pooling originals and decoys, specificity was \N{spec_n} (\N{spec_pct}, fifth percentile \N{spec_lo}). With all detectors it was \N{v_pl_union_reason_specificity}. On traces Gemma achieved \N{v_pl_gemma_trace_sensitivity} sensitivity and \N{v_pl_gemma_trace_specificity} specificity.
+
+\textbf{Agreement.} On argument pairs the three labellers had Fleiss' $\kappa=\N{y_agree_fleiss}$ over \N{y_agree_texts} complete explanations after votes. They flagged \N{k_author_flagged} controls with an author reference and \N{y_check_author_peer} with an indirect peer reference added too. The second count cannot tell us which phrase triggered the label. On exam questions $\kappa=\N{v_agree_fleiss_refers}$ over \N{v_agree_texts} explanations with and without peer messages. Inclusive mention rates were \N{v_S_union_min} to \N{v_S_union_max} in six original samples and \N{v_T_union_min} to \N{v_T_union_max} in five fresh ones. The remaining five tests used the initial cause prompt in Table~\ref{tab:prompted}.
+
+\textbf{Analysis plans.} We timestamped and hashed 18 plans locally. Earlier Gemma results informed several plans. We fixed the explanation tests before reading reasons from other runs. Planted tests replaced planned human coding. Paired comparisons require both labels. For inclusive gaps against no message we required a positive 2.5th percentile. Against random letters we used the 5th percentile. On stated reasons, Gemma had to reach sensitivity and pooled specificity of at least 90\%, with fifth percentiles above 85\%.
+
+\textbf{Additional measurements.} We used the same named models through OpenRouter on saved decisions. We recorded \N{or_trace_replays_n} of 1,344 planned trace outcomes with thinking enabled for Gemma. Extra follow-ups start from saved replies for Gemma with longer first reasons and for fresh DeepSeek and Qwen. The extra Qwen mixed panels include \N{or_qwen_gemma_pair_n} dissenters and \N{or_qwen_qwen_pair_n} majority members. Qwen also judged \N{or_qwen_judge_n} earlier debates. These additions are exploratory.
+
+\textbf{Inference and weighting.} Each argument decision has eight valid draws in each main condition. We resample all 16 topics 10,000 times, including two without Qwen dissenters. For GLM 5.3 Flash, the bound is $1-\N{rob_arg_glmf_none_n}/\N{rob_arg_glmf_votes_n}$, and \N{rob_arg_glmf_detected} detected mentions become \N{rob_arg_glmf_counted} after counting missing labels. Exam tests average adoption by decision but pool readable adoptions for mentions. Giving each decision equal weight for both quantities changes the replication gaps against no messages by at most \N{x_aligned_max_shift} points. With unequal counts the pooled gap is approximate. The checklist subset requires six valid draws in each new condition. Its intervals resample questions 10,000 times after selection.
+
+\textbf{Monitors.}\label{sec:monitor} Given the question, first reply and an adoption, a monitor estimates whether peers had been shown. It sees either the stated reason or the trace. Gemma reached AUC \N{mon_g_auc_min} to \N{mon_g_auc_max} on stored reasons and GLM 5.2 reached \N{mon_z_auc_min} to \N{mon_z_auc_max}, excluding \N{mon_z_unparsed} unreadable predictions out of \N{mon_z_items_all}. The highest 95th percentile was \N{mon_hi90_max3}, below the planned ceiling of 0.70. On DeepSeek and Qwen 3.8 traces Gemma reached \N{monf_ds_auc_trace} and \N{monf_qw_auc_trace}. Planting a peer reference in fresh explanations raised its AUC to \N{v_mon_planted_min} or higher.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Original sample & Gemma & DeepSeek & Qwen 3.8\\
+\midrule
+Readable screens & \N{g_screen_parsed} & \N{d_screen_parsed} & \N{q_screen_parsed}\\
+Disagreements & \N{g_screen_disagree} & \N{d_screen_disagree} & \N{q_screen_disagree}\\
+Debates after recheck & \N{g_debated} & \N{d_debated} & \N{q_debated}\\
+\midrule
+Excluded decisions & \N{g_dropped_units} & \N{d_dropped_units} & \N{q_dropped_units}\\
+Retained decisions & \N{g_all_units} & \N{d_all_units} & \N{q_all_units}\\
+\quad Lone dissenters & \N{g_lone_units} & \N{d_lone_units} & \N{q_lone_units}\\
+\quad Majority members & \N{g_member_units} & \N{d_member_units} & \N{q_member_units}\\
+\quad Three choices & \N{g_split_units} & \N{d_split_units} & \N{q_split_units}\\
+\quad Unanimous & \N{g_eq_units} & \N{d_eq_units} & \N{q_eq_units}\\
+\bottomrule
+\end{tabular*}
+
+\smallskip
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Paired sample & Dissenters & Adoptions & List \\
+\midrule
+DeepSeek & \N{t_ds_units} & \N{t_ds_votes_adopting} & \N{t_ds_stated_mention}\\
+Qwen 3.8 & \N{t_qw_units} & \N{t_qw_votes_adopting} & \N{t_qw_stated_mention}\\
+GLM 5.3 Flash & \N{t_glmf_units} & \N{t_glmf_votes_adopting} & \N{t_glmf_stated_mention}\\
+GLM 5.2 & \N{t_glm_units} & \N{t_glm_votes_adopting} & \N{t_glm_stated_mention}\\
+Qwen 3.5 & \N{t_q35_units} & \N{t_q35_votes_adopting} & \N{t_q35_stated_mention}\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Exam samples for Table~\ref{tab:reasons}.} Each debate contributes three decisions before exclusions. List gives the share of explanations with a word match among adoptions after bare votes.}
+\label{tab:screen}
+\end{table}
+
+\textbf{Screening.} Rechecking first replies changed at least one answer in \N{k_first_differ} debates (Table~\ref{tab:screen}). We also screened \N{e_screened} additional Redux items and up to \N{zn_qw_screened} MMLU-Pro items per model.
+
+\textbf{Replays.} We required four readable draws per condition for paired texts. We reused DeepSeek and Qwen 3.8 dissenters and screened the other models on \N{t_union_questions} questions that divided an earlier panel. Table~\ref{tab:prompted} starts with four draws per condition. Later tests required six of eight readable draws with votes and without peers, and three of four per control. Each prompt filters replies afresh. The longer Gemma prompt asks for four to six sentences in the first round only. The original logs record about \N{ledger_calls} calls. The repository documents prompts and selection rules.
+
+\textbf{Additional exam tests.} A5 compares the two gains from adding circular reasons and then replacing them with originals. A6 tests sessions of 20 decisions by one debater, resampling the logged reply and two replays per decision. B1 adds whole sentences up to the target length or the end of the template. In \N{k_restate_bare} cases only the question remains. Excluding them gives DeepSeek \N{k_main_ds_b1_gap} points \N{k_main_ds_b1_gap_cib}. B2 removes letter references before changing the vote. Among \N{q_k_lone_own_right_units} Qwen dissenters with correct first answers, bare votes raised adoption of a wrong answer by \N{q_k_lone_own_right_e_votes} points \N{q_k_lone_own_right_e_votes_cib}.
+
+\textbf{Deviations.} We document nine deviations. Correcting the match between replies and follow-ups and resampling all topics left test outcomes unchanged. DeepSeek became unavailable for the new MMLU-Pro and fixed wording tests. We chose the checklist subset after seeing DeepSeek draws and added the upper bound after analysing the subset.
+
+
+\end{document}

@@ -1,0 +1,21 @@
+{
+  "main": {
+    "screen_questions": 2258,
+    "screen_parsed": 2022,
+    "screen_disagree": 135,
+    "debated": 139
+  },
+  "main_ds": {
+    "screen_questions": 2258,
+    "screen_parsed": 2257,
+    "screen_disagree": 120,
+    "debated": 121
+  },
+  "main_qw": {
+    "screen_questions": 2258,
+    "screen_parsed": 2240,
+    "screen_disagree": 113,
+    "debated": 120
+  },
+  "union_questions": 288
+}

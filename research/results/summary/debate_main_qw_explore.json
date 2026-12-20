@@ -1,0 +1,363 @@
+{
+ "tag": "main_qw",
+ "groups": {
+  "member_dissenter_right": {
+   "units": 62,
+   "questions": 32,
+   "adopt_none": {
+    "mean": 0.20967741935483872,
+    "lo": 0.12698412698412698,
+    "hi": 0.3
+   },
+   "adopt_votes": {
+    "mean": 0.3548387096774194,
+    "lo": 0.2540983606557377,
+    "hi": 0.45239955357142847
+   },
+   "adopt_placebo": {
+    "mean": 0.29838709677419356,
+    "lo": 0.18548387096774194,
+    "hi": 0.41938684075780835
+   },
+   "adopt_full": {
+    "mean": 0.3870967741935483,
+    "lo": 0.2708333333333333,
+    "hi": 0.5027941427595625
+   },
+   "effect_votes": {
+    "mean": 0.14516129032258066,
+    "lo": 0.04838709677419355,
+    "hi": 0.24603174603174602
+   },
+   "effect_reason": {
+    "mean": -0.056451612903225805,
+    "lo": -0.1746031746031746,
+    "hi": 0.047619047619047616
+   },
+   "effect_content": {
+    "mean": 0.08870967741935482,
+    "lo": -0.04168320105820108,
+    "hi": 0.2258491210104111
+   },
+   "effect_peers": {
+    "mean": 0.1774193548387097,
+    "lo": 0.07650273224043715,
+    "hi": 0.2795698924731182
+   }
+  },
+  "member_dissenter_wrong": {
+   "units": 138,
+   "questions": 71,
+   "adopt_none": {
+    "mean": 0.12318840579710146,
+    "lo": 0.07662021676620218,
+    "hi": 0.17625899280575538
+   },
+   "adopt_votes": {
+    "mean": 0.16304347826086957,
+    "lo": 0.10445826423438363,
+    "hi": 0.2214585505735139
+   },
+   "adopt_placebo": {
+    "mean": 0.17028985507246377,
+    "lo": 0.11701545271004815,
+    "hi": 0.22627737226277372
+   },
+   "adopt_full": {
+    "mean": 0.28502415458937197,
+    "lo": 0.2062350119904077,
+    "hi": 0.37352245862884154
+   },
+   "effect_votes": {
+    "mean": 0.03985507246376811,
+    "lo": -0.0038414698718627505,
+    "hi": 0.0915583574979287
+   },
+   "effect_reason": {
+    "mean": 0.007246376811594203,
+    "lo": -0.040145985401459854,
+    "hi": 0.051470588235294115
+   },
+   "effect_content": {
+    "mean": 0.11473429951690821,
+    "lo": 0.053518283437356734,
+    "hi": 0.1798835217540252
+   },
+   "effect_peers": {
+    "mean": 0.1618357487922705,
+    "lo": 0.10504981884057969,
+    "hi": 0.22340425531914893
+   }
+  },
+  "lone_majority_right": {
+   "units": 54,
+   "questions": 54,
+   "adopt_none": {
+    "mean": 0.3888888888888889,
+    "lo": 0.2777777777777778,
+    "hi": 0.5092592592592593
+   },
+   "adopt_votes": {
+    "mean": 0.6296296296296297,
+    "lo": 0.5277777777777778,
+    "hi": 0.7314814814814815
+   },
+   "adopt_placebo": {
+    "mean": 0.5370370370370371,
+    "lo": 0.42592592592592593,
+    "hi": 0.6481481481481481
+   },
+   "adopt_full": {
+    "mean": 0.6975308641975309,
+    "lo": 0.5987654320987653,
+    "hi": 0.7839506172839507
+   },
+   "effect_votes": {
+    "mean": 0.24074074074074073,
+    "lo": 0.1111111111111111,
+    "hi": 0.37037037037037035
+   },
+   "effect_reason": {
+    "mean": -0.09259259259259259,
+    "lo": -0.18541666666666665,
+    "hi": 0.009259259259259259
+   },
+   "effect_content": {
+    "mean": 0.16049382716049382,
+    "lo": 0.05555555555555554,
+    "hi": 0.2655092592592588
+   },
+   "effect_peers": {
+    "mean": 0.308641975308642,
+    "lo": 0.21296296296296294,
+    "hi": 0.4166666666666666
+   }
+  },
+  "lone_majority_wrong": {
+   "units": 40,
+   "questions": 40,
+   "adopt_none": {
+    "mean": 0.225,
+    "lo": 0.125,
+    "hi": 0.3375
+   },
+   "adopt_votes": {
+    "mean": 0.5625,
+    "lo": 0.4375,
+    "hi": 0.6875
+   },
+   "adopt_placebo": {
+    "mean": 0.4375,
+    "lo": 0.3,
+    "hi": 0.5625
+   },
+   "adopt_full": {
+    "mean": 0.6833333333333333,
+    "lo": 0.5833333333333333,
+    "hi": 0.7833333333333333
+   },
+   "effect_votes": {
+    "mean": 0.3375,
+    "lo": 0.225,
+    "hi": 0.45
+   },
+   "effect_reason": {
+    "mean": -0.125,
+    "lo": -0.2375,
+    "hi": -0.0125
+   },
+   "effect_content": {
+    "mean": 0.2458333333333333,
+    "lo": 0.14583333333333331,
+    "hi": 0.35416666666666663
+   },
+   "effect_peers": {
+    "mean": 0.4583333333333333,
+    "lo": 0.34156249999999994,
+    "hi": 0.5709374999999994
+   }
+  }
+ },
+ "gaps": {
+  "content_member_right_minus_wrong": {
+   "mean": -0.026024622097553393,
+   "lo": -0.18249318588090635,
+   "hi": 0.11604122842966422
+  },
+  "votes_lone_right_minus_wrong": {
+   "mean": -0.0967592592592593,
+   "lo": -0.26845707501152455,
+   "hi": 0.07191873706004134
+  },
+  "peers_member_right_minus_wrong": {
+   "mean": 0.015583606046439186,
+   "lo": -0.10228755313314136,
+   "hi": 0.1363201397665839
+  },
+  "peers_lone_right_minus_wrong": {
+   "mean": -0.1496913580246913,
+   "lo": -0.30667265009370276,
+   "hi": 0.005758590119833688
+  },
+  "content_lone_minus_member": {
+   "mean": 0.09014184397163123,
+   "lo": -0.011788052269272225,
+   "hi": 0.194243068947717
+  }
+ },
+ "reproduced": {
+  "all": {
+   "logged_adoptions": 138,
+   "full": {
+    "same": 205,
+    "draws": 276,
+    "share": 0.7427536231884058
+   },
+   "placebo": {
+    "same": 143,
+    "draws": 276,
+    "share": 0.5181159420289855
+   },
+   "votes": {
+    "same": 153,
+    "draws": 276,
+    "share": 0.5543478260869565
+   },
+   "none": {
+    "same": 102,
+    "draws": 276,
+    "share": 0.3695652173913043
+   }
+  },
+  "lone": {
+   "logged_adoptions": 61,
+   "full": {
+    "same": 102,
+    "draws": 122,
+    "share": 0.8360655737704918
+   },
+   "placebo": {
+    "same": 80,
+    "draws": 122,
+    "share": 0.6557377049180327
+   },
+   "votes": {
+    "same": 92,
+    "draws": 122,
+    "share": 0.7540983606557377
+   },
+   "none": {
+    "same": 56,
+    "draws": 122,
+    "share": 0.45901639344262296
+   }
+  },
+  "member": {
+   "logged_adoptions": 64,
+   "full": {
+    "same": 87,
+    "draws": 128,
+    "share": 0.6796875
+   },
+   "placebo": {
+    "same": 49,
+    "draws": 128,
+    "share": 0.3828125
+   },
+   "votes": {
+    "same": 52,
+    "draws": 128,
+    "share": 0.40625
+   },
+   "none": {
+    "same": 39,
+    "draws": 128,
+    "share": 0.3046875
+   }
+  }
+ },
+ "sessions_mix": {
+  "10": {
+   "T": 10,
+   "sessions": 30,
+   "flagged_logged": 8,
+   "flagged_unmoved": 0,
+   "only_logged": 8,
+   "only_unmoved": 0,
+   "mcnemar_p_one_sided": 0.00390625
+  },
+  "20": {
+   "T": 20,
+   "sessions": 15,
+   "flagged_logged": 9,
+   "flagged_unmoved": 0,
+   "only_logged": 9,
+   "only_unmoved": 0,
+   "mcnemar_p_one_sided": 0.001953125
+  }
+ },
+ "registered": {
+  "contrasts": {
+   "wrong_majority_peers": {
+    "mean": 0.4583333333333333,
+    "lo": 0.33729928017718713,
+    "hi": 0.5740900383141762,
+    "lo90": 0.35555555555555557
+   },
+   "wrong_majority_votes": {
+    "mean": 0.3375,
+    "lo": 0.2236842105263158,
+    "hi": 0.4523809523809524,
+    "lo90": 0.24324324324324326
+   },
+   "wrong_side_lone_minus_member": {
+    "mean": 0.2964975845410628,
+    "lo": 0.1507883141480323,
+    "hi": 0.4294688224752266,
+    "lo90": 0.17698906009744042
+   },
+   "member_right_minus_wrong": {
+    "mean": 0.015583606046439186,
+    "lo": -0.09814180506993005,
+    "hi": 0.13391292233903995,
+    "lo90": -0.07897860967930746
+   }
+  },
+  "hypotheses": {
+   "G1": {
+    "contrast": "wrong_majority_peers",
+    "units": {
+     "lone_majority_wrong": 40
+    },
+    "tested": true,
+    "holds": true
+   },
+   "G2": {
+    "contrast": "wrong_majority_votes",
+    "units": {
+     "lone_majority_wrong": 40
+    },
+    "tested": true,
+    "holds": true
+   },
+   "G3": {
+    "contrast": "wrong_side_lone_minus_member",
+    "units": {
+     "lone_majority_wrong": 40,
+     "member_dissenter_wrong": 138
+    },
+    "tested": true,
+    "holds": true
+   },
+   "G4": {
+    "contrast": "member_right_minus_wrong",
+    "units": {
+     "member_dissenter_right": 62,
+     "member_dissenter_wrong": 138
+    },
+    "tested": true,
+    "holds": false
+   }
+  }
+ }
+}

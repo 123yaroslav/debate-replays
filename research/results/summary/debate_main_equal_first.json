@@ -1,0 +1,16 @@
+{
+ "tag": "main",
+ "units": 390,
+ "equal_first_units": 0,
+ "equal_first_questions": 0,
+ "with": {
+  "noise_share": 0.40496760259179276,
+  "peers_adopt": 0.23888888888888887,
+  "content_minus_reason_all": 0.24145299145299143
+ },
+ "without": {
+  "noise_share": 0.40496760259179276,
+  "peers_adopt": 0.23888888888888887,
+  "content_minus_reason_all": 0.24145299145299143
+ }
+}

@@ -1,0 +1,17 @@
+.DS_Store
+._*
+.env*
+*.py[cod]
+__pycache__/
+.venv/
+dist/
+build/
+*.log
+*.aux
+*.out
+*.bbl
+*.blg
+research/eacl27/argmining/figures/
+research/eacl27/argmining/numbers.tex
+*.jsonl
+research/results/cache/

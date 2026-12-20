@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using these results."
+type: dataset
+title: "Debate Replays"
+version: 1.0.0
+date-released: "2026-12-20"
+authors:
+  - family-names: Rogoza
+    given-names: Yaroslav
+    affiliation: ITMO University
+repository-code: "https://github.com/123yaroslav/debate-replays"
+url: "https://123yaroslav.github.io/debate-replays/"
+preferred-citation:
+  type: generic
+  title: "Do LLM Debaters Mention the Votes That Change Their Answers?"
+  authors:
+    - family-names: Rogoza
+      given-names: Yaroslav
+      affiliation: ITMO University
+  year: 2026
+  notes: Preprint
+  url: "https://123yaroslav.github.io/debate-replays/"

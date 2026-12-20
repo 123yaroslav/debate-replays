@@ -1,0 +1,16 @@
+{
+ "tag": "main_ds",
+ "units": 361,
+ "equal_first_units": 0,
+ "equal_first_questions": 0,
+ "with": {
+  "noise_share": 0.4100985221674877,
+  "peers_adopt": 0.22668513388734995,
+  "content_minus_reason_all": 0.21698984302862417
+ },
+ "without": {
+  "noise_share": 0.4100985221674877,
+  "peers_adopt": 0.22668513388734995,
+  "content_minus_reason_all": 0.21698984302862417
+ }
+}

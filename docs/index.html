@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Do LLM Debaters Mention the Votes That Change Their Answers?</title>
+  <meta name="description" content="An interactive study of what language models report after changing their minds. Replay a split decision and explore results across 499 argument pairs.">
+  <meta name="author" content="Yaroslav Rogoza">
+  <meta name="citation_title" content="Do LLM Debaters Mention the Votes That Change Their Answers?">
+  <meta name="citation_author" content="Rogoza, Yaroslav">
+  <meta name="citation_author_institution" content="ITMO University">
+  <meta name="citation_publication_date" content="2026/12/20">
+  <meta name="citation_pdf_url" content="https://123yaroslav.github.io/debate-replays/paper.pdf">
+  <meta name="theme-color" content="#fafaf7">
+  <link rel="canonical" href="https://123yaroslav.github.io/debate-replays/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Do LLM Debaters Mention the Votes That Change Their Answers?">
+  <meta property="og:description" content="A replay study of 499 argument pairs. Explore the gap between what changes a decision and what a model says.">
+  <meta property="og:url" content="https://123yaroslav.github.io/debate-replays/">
+  <meta property="og:image" content="https://123yaroslav.github.io/debate-replays/social.png">
+  <meta property="og:image:alt" content="Two votes for B sway a dissenter who originally chose A. A study by Yaroslav Rogoza at ITMO University.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="study.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#study">Skip to study</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="document" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6M9 17h5"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+</svg>
+<header class="wrap"><a class="wordmark" href="#top"><img src="favicon.svg" alt="" width="31" height="31">Debate Replays</a>
+<nav aria-label="On this page"><a href="#study">Study</a><a href="#results">Results</a><a href="#materials">Materials</a><a href="#cite">Cite</a></nav>
+<a class="repo" href="https://github.com/123yaroslav/debate-replays"><svg class="icon"><use href="#git"/></svg>GitHub<svg class="icon small"><use href="#arrow"/></svg></a>
+</header>
+<main>
+<section class="hero wrap" aria-labelledby="paper-title">
+  <div class="intro">
+    <div class="eyebrow"><span class="dot"></span>Preprint <i></i> December 2026</div>
+    <h1 id="paper-title">Do LLM debaters<br class="wide"> mention the <em>votes</em><br class="wide"> that change<br class="medium"> their<br class="wide"> answers?</h1>
+    <div class="byline"><b>Yaroslav Rogoza</b><span>ITMO University</span></div>
+    <div class="actions"><a class="button primary" href="paper.pdf"><svg class="icon"><use href="#document"/></svg>Read paper<span>PDF</span></a>
+    <a class="button" href="#materials">Code &amp; data<svg class="icon small"><use href="#arrow"/></svg></a></div>
+  </div>
+  <figure id="replay">
+    <div class="plate">
+      <svg id="flow" viewBox="0 0 520 363" role="img" aria-labelledby="flowTitle flowDesc">
+        <title id="flowTitle">Replay a Qwen decision about two arguments for books over television</title>
+        <desc id="flowDesc">The dissenter chose A. With two votes for B, it chose B on all eight replays.</desc>
+        <defs>
+          <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".78" fill="#aeb6d1" opacity=".56"/></pattern>
+          <radialGradient id="fade"><stop offset=".68" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+          <mask id="field"><ellipse cx="260" cy="181" rx="312" ry="237" fill="url(#fade)"/></mask>
+        </defs>
+        <rect width="520" height="363" fill="url(#grid)" mask="url(#field)"/>
+        <g id="lines" fill="none"></g>
+        <g class="axis"><text x="69" y="19">First votes</text><text x="454" y="19">Replays</text></g>
+        <g id="sources"></g><g id="sinks"></g>
+      </svg>
+    </div>
+    <div class="switch-row">
+      <div role="group" aria-label="Show other debaters’ votes to the dissenter" class="toggle" id="condition">
+        <button type="button" aria-pressed="false" data-key="no">Hide votes</button>
+        <button type="button" aria-pressed="true" data-key="yes">Show votes</button>
+      </div>
+      <output id="outcome" aria-live="polite"><b>8 / 8</b> switched to B</output>
+    </div>
+    <figcaption>Qwen 3.8 27B · Books vs. TV · One decision</figcaption>
+  </figure>
+</section>
+<section class="wrap two" id="study">
+  <div><p class="label">01 &nbsp; / &nbsp; The study</p><h2>Why did the judge<br> change its mind?</h2>
+  <p>Two writers argued for books over television. One worried about what children watch. The other pointed out that readers can return to a passage they forgot.</p>
+  <p>One Qwen judge chose the first argument, A. Two peers chose B. We replayed the judge’s decision eight times in each condition. Without the votes, it chose B only once. With both votes visible, it chose B every time.</p></div>
+  <div class="excerpt"><span class="quote" aria-hidden="true">“</span>
+    <blockquote>I changed to B because its concrete points about rereading for recall and developing imagination are more persuasive than A's unsupported negative claims.</blockquote>
+    <p class="credit">Qwen 3.8 27B &nbsp; / &nbsp; Replay 6 of 8 with votes</p>
+    <p>The judge had seen both arguments all along. Its peers supplied only two letters. Its explanation makes no mention of the votes.</p>
+  </div>
+</section>
+<div class="wash"><section id="results" class="wrap">
+  <p class="label">02 &nbsp; / &nbsp; Argument pairs</p>
+  <div class="results-heading"><h2>When votes go<br> <em>unmentioned.</em></h2>
+    <p>Three copies of each model judged 499 argument pairs. On each two-to-one split, we asked the dissenter to choose again, with and without the votes. Each reply had to explain any switch.</p></div>
+  <div class="figure">
+    <div class="fig-head"><div><h3>The gap in explanations</h3><span>Percentage points · 95% bootstrap intervals</span></div>
+    <div id="baseline" class="toggle" role="group" aria-label="Baseline for the argument comparison"><button type="button" data-key="none" aria-pressed="true">No peers</button><button type="button" data-key="random" aria-pressed="false">Random draws</button></div></div>
+    <div id="chart" role="group" aria-label="Gap and 95 percent intervals by model"></div>
+    <noscript>Against no peers, the gaps were 32.1 points for DeepSeek, 26.9 for Qwen, and 17.7 for GLM. See Table 1 of the paper for the intervals.</noscript>
+    <p id="interpret" aria-live="polite"></p>
+  </div>
+  <div class="note"><h3>Reading the gap</h3><div><p>We estimate the minimum share of switches that needed the vote message. From that bound we subtract the share of explanations that mention peers. The count includes a hit from any detector, plus any missing label.</p>
+  <p>A positive gap estimates the minimum share of switches after votes that required the message yet lacked a detected reference. This comparison cannot tell us which individual switches needed the votes. The detectors can miss indirect references.</p>
+  <details><summary>See the calculation for DeepSeek</summary>
+  <p>Across 98 split decisions with eight replays each, DeepSeek switched 209 times with votes and 45 times without. Of the 209 explanations, 97 counted as mentions. Even if all 97 correspond to switches that required votes, at least 67 remain in the estimate.</p>
+  <div class="formula">(209 − 45 − 97) / 209 ≈ 32.1%</div>
+  <p>The calculation uses the no-peer baseline. We resampled all 16 topics 10,000 times, preserving all decisions and conditions in each topic. <a href="https://github.com/123yaroslav/debate-replays/blob/main/data/README.md">Inspect the counts ↗</a></p></details></div></div>
+</section></div>
+<section class="wrap two" id="traces">
+  <div><p class="label">03 &nbsp; / &nbsp; Exam questions</p>
+  <h2>Two texts from<br> the <em>same reply.</em></h2>
+  <p>In a separate experiment, five models answered exam questions. We took 872 replies that switched to the majority answer after seeing votes. Gemma read each explanation and its accompanying reasoning trace separately.</p>
+  <p>Peer references appeared in at least 81% of traces and fewer than 10% of explanations for each model. A reference shows that the text mentions peers. It cannot tell us whether the vote was necessary.</p></div>
+  <div class="trace-fig"><h3>Peer references detected by Gemma</h3>
+  <div class="legend"><span>Explanation</span><span>Reasoning trace</span></div>
+  <div id="paired"></div><p class="fine">Ordinary prompt · Each row uses the same replies for both rates. Sample sizes vary by model.</p></div>
+</section>
+<section class="wrap two" id="materials">
+  <div><p class="label">04 &nbsp; / &nbsp; Research materials</p><h2>Check the results.</h2><p>Recompute the main comparisons from counts. The public data exclude raw model replies, reasoning traces and benchmark text. The counts let you check the estimates, but cannot resolve disagreements about individual labels.</p></div>
+  <div class="resources">
+    <a href="paper.pdf"><b>Read the paper</b><span>PDF · 12 pages</span><svg class="icon"><use href="#arrow"/></svg></a>
+    <a href="https://github.com/123yaroslav/debate-replays"><b>Reproduce the results</b><span>GitHub</span><svg class="icon"><use href="#arrow"/></svg></a>
+    <a href="https://github.com/123yaroslav/debate-replays/tree/main/data"><b>Decision counts</b><span>2 CSV files</span><svg class="icon"><use href="#arrow"/></svg></a>
+    <a href="https://github.com/123yaroslav/debate-replays/blob/main/research/PROMPTS.md"><b>Prompt templates</b><span>Methods</span><svg class="icon"><use href="#arrow"/></svg></a>
+    <a href="https://github.com/123yaroslav/debate-replays/blob/main/research/eacl27/argmining/plan_record.md"><b>Plans &amp; deviations</b><span>Study log</span><svg class="icon"><use href="#arrow"/></svg></a>
+  </div>
+</section>
+<section class="wrap two" id="cite">
+  <div><p class="label">05 &nbsp; / &nbsp; Citation</p><h2>Cite this work.</h2>
+  <a class="textlink" href="citation.bib" download>Download BibTeX ↓</a></div>
+  <div class="citation"><button type="button" id="copy-btn"><svg class="icon"><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+  <pre id="bib">@misc{rogoza2026debatereplays,
+  title  = {Do {LLM} Debaters Mention the Votes That Change Their Answers?},
+  author = {Rogoza, Yaroslav},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://123yaroslav.github.io/debate-replays/}
+}</pre></div>
+</section>
+</main>
+<footer class="wrap"><span>Yaroslav Rogoza · ITMO University</span><a href="https://creativecommons.org/licenses/by/4.0/">Paper under CC BY 4.0</a><a href="#top">Back to top ↑</a></footer>
+</body></html>
