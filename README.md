@@ -1,6 +1,4 @@
-# Do LLM Debaters Mention the Votes That Change Their Answers?
-
-Yaroslav Rogoza · ITMO University
+[![Do LLM Debaters Mention the Votes That Change Their Answers? A preprint by Yaroslav Rogoza, ITMO University. All three models switched to the majority more often when shown the votes.](docs/social.png)](https://123yaroslav.github.io/debate-replays/)
 
 [Paper](https://123yaroslav.github.io/debate-replays/paper.pdf) · [Interactive results](https://123yaroslav.github.io/debate-replays/) · [Data](data/) · [Prompts](research/PROMPTS.md) · [BibTeX](docs/citation.bib)
 
