@@ -1,0 +1,1947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>Do LLM Debaters Mention the Votes That Change Their Answers?</title>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="stylesheet" href="reader.css"><link rel="canonical" href="https://arxiv.org/abs/2612.37633"><link rel="icon" href="favicon.svg"><meta name="description" content="DeepSeek, Qwen and GLM all switched more often when they saw how their peers voted. Their explanations often left those votes out.">
+  <meta name="author" content="Yaroslav Rogoza">
+  <meta name="citation_title" content="Do LLM Debaters Mention the Votes That Change Their Answers?">
+  <meta name="citation_author" content="Rogoza, Yaroslav">
+  <meta name="citation_author_institution" content="ITMO University">
+  <meta name="citation_publication_date" content="2026/12/22">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.37633">
+  <meta name="citation_arxiv_id" content="2612.37633">
+  <meta name="citation_doi" content="10.48550/arXiv.2612.37633">
+  <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2612.37633">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Do LLM Debaters Mention the Votes That Change Their Answers?">
+  <meta property="og:description" content="DeepSeek, Qwen and GLM all switched more often when they saw how their peers voted. Their explanations often left those votes out.">
+  <meta property="og:url" content="https://123yaroslav.github.io/debate-replays/paper.html">
+  <meta property="og:image" content="https://123yaroslav.github.io/debate-replays/social.png">
+  <meta property="og:image:alt" content="Debate Replays. Switch rates rose in all three models. Yaroslav Rogoza, ITMO University.">
+  <meta name="twitter:card" content="summary_large_image">
+  </head>
+<body>
+<div class="ltx_page_main">
+<div class="ltx_page_content">
+<nav aria-label="Sections"><a class="name" href="./">Debate Replays</a><a href="#S3">Method</a><a href="#S4">Results</a><a href="#bib">References</a></nav><article class="ltx_document ltx_authors_1line" id="top">
+<h1 class="ltx_title ltx_title_document">Do LLM Debaters Mention the Votes
+<br class="ltx_break">That Change Their Answers?</h1>
+<div class="ltx_authors">
+<span class="ltx_creator ltx_role_author">
+<span class="ltx_personname">Yaroslav Rogoza
+<br class="ltx_break">ITMO University
+<br class="ltx_break"><a href="https://123yaroslav.github.io/debate-replays/" title="" class="ltx_ref ltx_href" style="font-size:90%;">Project page</a><span class="ltx_text" style="font-size:90%;"> <math id="m1" class="ltx_Math" alttext="\cdot" display="inline"><mo>⋅</mo></math> <a href="https://github.com/123yaroslav/debate-replays" title="" class="ltx_ref ltx_href">Code and data</a></span>
+</span></span>
+</div>
+
+<div class="sources"><a href="https://arxiv.org/abs/2612.37633">arXiv:2612.37633</a><a href="https://arxiv.org/pdf/2612.37633">PDF</a><a href="citation.bib" download>BibTeX</a></div><div class="ltx_abstract">
+<h6 class="ltx_title ltx_title_abstract">Abstract</h6>
+
+<p class="ltx_p">When a language model changes its mind about which argument is more convincing, does its explanation mention the votes that swayed it? Three copies of a model judged each of 499 argument pairs. After a two-to-one split, we replayed the dissenter’s decision eight times with the votes and eight times without them. The relative reduction in switches when we hid the votes estimates the minimum share that required the message. Across three models, this bound exceeded the share of explanations with a detected peer reference by 17.7 to 32.1 percentage points, even when we asked what prompted the switch and counted missing labels as mentions. In an exploratory comparison with the same choices presented as random draws, the gap remained positive for DeepSeek and GLM but was inconclusive for Qwen. In 872 exam replies across five models, Gemma detected peer references in at least four in five reasoning traces but fewer than one in ten explanations from the same replies.</p>
+
+</div>
+<section id="S1" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">1 </span>Introduction</h2>
+
+<figure id="S1.F1" class="ltx_figure">
+<div class="panels"><div class="scroll"><details><summary title="Enlarge or shrink the figure"><img src="figures/example.png" id="S1.F1.g1" class="ltx_graphics ltx_centering ltx_figure_panel ltx_img_square" width="1010" height="1170" alt="GLM chose C four times with votes hidden and B four times when both peers voted B. A separate reply credited arguments that the peers never gave."><span class="enlarge">Tap to enlarge</span></summary><span class="hint">Select the figure again to shrink it.</span></details></div><div class="scroll"><details><summary title="Enlarge or shrink the figure"><img src="figures/fig_gap.png" id="S1.F1.g2" class="ltx_graphics ltx_centering ltx_figure_panel ltx_img_square" width="1232" height="1037" alt="Across five models, reported mentions fall below the estimated share requiring votes by 16 to 48 percentage points. A separate checklist yields much higher rates."><span class="enlarge">Tap to enlarge</span></summary><span class="hint">Select the figure again to shrink it.</span></details></div></div><figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure">Figure 1: </span><span class="ltx_text ltx_font_bold">A debater credits arguments its peers never gave.</span> (a) GLM 5.3 Flash answers the same exam question four times per condition. Blue text refers to peers. A hollow dot marks reasoning hidden from them. (b) Five models explain why they switched. The bars connect the share of explanations with a detected peer reference (circle) to the estimated lower bound on switches requiring the votes (double bar). Numbers above bars give the difference in percentage points. Squares show endorsements in separate checklist replays (Section <a href="#S4.SS9" title="4.9 What Does a Checklist Recover? ‣ 4 Results ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.9</span></a>). Shading shows 95% bootstrap intervals.</figcaption>
+</figure>
+<div id="S1.p1" class="ltx_para">
+<p class="ltx_p">Two writers make the case for books over television. Argument A warns about what children watch. Argument B points out that readers can revisit a passage they have forgotten. A Qwen judge initially prefers A. After seeing two votes for B, it switches and writes, “I changed to B because its concrete points about rereading for recall and developing imagination are more persuasive than A’s unsupported negative claims.”</p>
+</div>
+<div id="S1.p2" class="ltx_para">
+<p class="ltx_p">The judge had read both arguments before it voted. Its peers supplied no new premise. Yet when we replayed the decision with their votes, it chose B all eight times. Without them it chose B just once, citing much the same virtues. How much can we learn about persuasion from the explanation alone?</p>
+</div>
+<div id="S1.p3" class="ltx_para">
+<p class="ltx_p">Language models debate by exchanging answers and reasons <cite class="ltx_cite ltx_citemacro_citep">(Du et al., <a href="#bib.bib8" title="" class="ltx_ref">2024</a>; Liang et al., <a href="#bib.bib25" title="" class="ltx_ref">2024</a>)</cite>. Judges use transcripts to oversee more knowledgeable agents <cite class="ltx_cite ltx_citemacro_citep">(Khan et al., <a href="#bib.bib21" title="" class="ltx_ref">2024</a>)</cite>. Researchers may use the same transcript to identify a persuasive premise. Both risk attributing a change of mind to evidence the agent already knew or even to arguments it never saw (Figure <a href="#S1.F1" title="Figure 1 ‣ 1 Introduction ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">1</span></a>a).</p>
+</div>
+<div id="S1.p4" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Our contribution.</span> We compare the minimum share of switches requiring the votes with the share of explanations that mention peers. A positive difference sets a lower bound on the share of switches that needed the message yet lacked a detectable reference. We estimate this bound for argument judgments, then compare explanations, traces and direct reports on exam questions.</p>
+</div>
+</section>
+<section id="S2" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">2 </span>Related Work</h2>
+
+<div id="S2.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Evidence of persuasion.</span> In online debates, a writer can mark the reply that changed their view <cite class="ltx_cite ltx_citemacro_citep">(Tan et al., <a href="#bib.bib30" title="" class="ltx_ref">2016</a>)</cite>. In pairwise comparisons, readers indicate which of two arguments they find more convincing <cite class="ltx_cite ltx_citemacro_citep">(Habernal and Gurevych, <a href="#bib.bib16" title="" class="ltx_ref">2016</a>)</cite>. A choice tells us which argument won. A report of persuasion also names a source. Replaying a model’s decision lets us ask a third question. How often would the same argument have won without the message?</p>
+</div>
+<div id="S2.p2" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">What a stated reason reveals.</span> Models often omit cues that steer their answers <cite class="ltx_cite ltx_citemacro_citep">(Turpin et al., <a href="#bib.bib32" title="" class="ltx_ref">2023</a>; Chen et al., <a href="#bib.bib5" title="" class="ltx_ref">2025</a>; Hao et al., <a href="#bib.bib18" title="" class="ltx_ref">2026b</a>)</cite>. Prompting for sources helps on some models <cite class="ltx_cite ltx_citemacro_citep">(Gema et al., <a href="#bib.bib13" title="" class="ltx_ref">2026</a>)</cite>. Reasoning traces can name a hint that the stated answer leaves out <cite class="ltx_cite ltx_citemacro_citep">(Young, <a href="#bib.bib39" title="" class="ltx_ref">2026</a>)</cite>, and monitors that read traces often detect more, with exceptions under implicit influence <cite class="ltx_cite ltx_citemacro_citep">(Korbak et al., <a href="#bib.bib22" title="" class="ltx_ref">2025</a>; Guan et al., <a href="#bib.bib15" title="" class="ltx_ref">2025</a>; Wang et al., <a href="#bib.bib35" title="" class="ltx_ref">2026</a>; Duzan and Stickland, <a href="#bib.bib9" title="" class="ltx_ref">2026</a>)</cite>. Reasoning can also change while the answer stays fixed <cite class="ltx_cite ltx_citemacro_citep">(Lanham et al., <a href="#bib.bib24" title="" class="ltx_ref">2023</a>)</cite>, and an omission can reflect brevity <cite class="ltx_cite ltx_citemacro_citep">(Zaman and Srivastava, <a href="#bib.bib40" title="" class="ltx_ref">2026</a>)</cite>. Models that yield to a wrong answer often justify it with content <cite class="ltx_cite ltx_citemacro_citep">(Feng et al., <a href="#bib.bib11" title="" class="ltx_ref">2026</a>)</cite>. Whether they acknowledge the influence varies by model <cite class="ltx_cite ltx_citemacro_citep">(Weng et al., <a href="#bib.bib37" title="" class="ltx_ref">2025</a>)</cite>.</p>
+</div>
+<div id="S2.p3" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">What moves a debater.</span> <cite class="ltx_cite ltx_citemacro_citet">Hao et al. (<a href="#bib.bib17" title="" class="ltx_ref">2026a</a>)</cite> replay decisions with no peers, stances alone and full reasoning to separate instability, conformity and argument effects. <cite class="ltx_cite ltx_citemacro_citet">Batra et al. (<a href="#bib.bib2" title="" class="ltx_ref">2026</a>)</cite> vary answers, reasons and source descriptions and measure shifts in the receiving model’s preferences. Even an assertion without a named speaker can prompt a switch <cite class="ltx_cite ltx_citemacro_citep">(Hu and Qu, <a href="#bib.bib20" title="" class="ltx_ref">2026</a>)</cite>. Reconsideration alone can explain much of the decline in disagreement <cite class="ltx_cite ltx_citemacro_citep">(Shu, <a href="#bib.bib28" title="" class="ltx_ref">2026</a>)</cite>. <cite class="ltx_cite ltx_citemacro_citet">Pitre et al. (<a href="#bib.bib27" title="" class="ltx_ref">2026</a>)</cite> measure responsiveness and influence alongside outcomes. <cite class="ltx_cite ltx_citemacro_citet">Betley et al. (<a href="#bib.bib3" title="" class="ltx_ref">2026</a>)</cite> estimate how often a model’s values influence its answers without disclosure. They assign disclosures to affected responses first. We use this approach to study peer votes and compare explanations, traces and checklist responses.</p>
+</div>
+<div id="S2.p4" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Groups and controls.</span> Debate does not reliably beat ensembling <cite class="ltx_cite ltx_citemacro_citep">(Smit et al., <a href="#bib.bib29" title="" class="ltx_ref">2024</a>; Choi et al., <a href="#bib.bib6" title="" class="ltx_ref">2025</a>)</cite>, and peers can converge on a shared error <cite class="ltx_cite ltx_citemacro_citep">(Estornell and Liu, <a href="#bib.bib10" title="" class="ltx_ref">2024</a>; Wynn et al., <a href="#bib.bib38" title="" class="ltx_ref">2025</a>)</cite>. Work on human and model conformity distinguishes evidence from social expectations <cite class="ltx_cite ltx_citemacro_citep">(Asch, <a href="#bib.bib1" title="" class="ltx_ref">1956</a>; Deutsch and Gerard, <a href="#bib.bib7" title="" class="ltx_ref">1955</a>; Bito et al., <a href="#bib.bib4" title="" class="ltx_ref">2026</a>)</cite>. A vote supplies evidence of agreement <cite class="ltx_cite ltx_citemacro_citep">(Walton, <a href="#bib.bib34" title="" class="ltx_ref">1998</a>)</cite>. Circular reasons and restatements help control for the persuasive effect of padding and repeated conclusions <cite class="ltx_cite ltx_citemacro_citep">(Langer et al., <a href="#bib.bib23" title="" class="ltx_ref">1978</a>; Zhao et al., <a href="#bib.bib41" title="" class="ltx_ref">2026</a>)</cite>. The persuasiveness of a reason can come apart from its cogency <cite class="ltx_cite ltx_citemacro_citep">(Wachsmuth et al., <a href="#bib.bib33" title="" class="ltx_ref">2017</a>; Petty and Cacioppo, <a href="#bib.bib26" title="" class="ltx_ref">1986</a>)</cite>.</p>
+</div>
+</section>
+<section id="S3" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">3 </span>Method</h2>
+
+<section id="S3.SS1" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">3.1 </span>Replaying a Decision</h3>
+
+<div id="S3.SS1.p1" class="ltx_para">
+<p class="ltx_p">Three independent runs of the same model each answer a question and give a short reason. When two agents agree, the one who disagrees is the <em class="ltx_emph ltx_font_italic">lone dissenter</em>. Each <em class="ltx_emph ltx_font_italic">majority member</em> has one ally and one dissenter. In a full second round each agent sees its own first answer and reason alongside both peers’ answers and reasons, then answers again.</p>
+</div>
+<div id="S3.SS1.p2" class="ltx_para">
+<p class="ltx_p">Each <em class="ltx_emph ltx_font_italic">decision</em> is one agent’s second answer to one question. A <em class="ltx_emph ltx_font_italic">draw</em> is one sampled reply. We hold the question, the agent’s first reply and the sampling temperature fixed. With <em class="ltx_emph ltx_font_italic">no peers</em>, the prompt still describes a debate but shows no other replies. With <em class="ltx_emph ltx_font_italic">bare votes</em>, the prompt lists both peers’ answer letters under their names. We also show <em class="ltx_emph ltx_font_italic">circular reasons</em>, such as “(A) is the answer because it is the correct option”, repeated to approximate the original length <cite class="ltx_cite ltx_citemacro_citep">(Zhao et al., <a href="#bib.bib41" title="" class="ltx_ref">2026</a>)</cite>. With <em class="ltx_emph ltx_font_italic">original reasons</em>, we replay the full exchange and include the logged reply when available.</p>
+</div>
+<div id="S3.SS1.p3" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Outcome.</span> We call a switch to a peer’s first answer an <em class="ltx_emph ltx_font_italic">adoption</em>. The target stays the same when we hide the peer. Switching to a third option does not count. We average adoption over draws within each decision and then over decisions. For lone dissenters let <math id="S3.SS1.p3.m1" class="ltx_Math" alttext="p_{0}" display="inline"><msub><mi>p</mi><mn>0</mn></msub></math> and <math id="S3.SS1.p3.m2" class="ltx_Math" alttext="p_{v}" display="inline"><msub><mi>p</mi><mi>v</mi></msub></math> denote adoption probabilities without peer messages and with bare votes, respectively.</p>
+</div>
+</section>
+<section id="S3.SS2" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">3.2 </span>Comparing Choices and Explanations</h3>
+
+<div id="S3.SS2.p1" class="ltx_para">
+<p class="ltx_p">Consider any pairing of potential outcomes for the same decision with and without votes. We observe samples from each condition separately. At most <math id="S3.SS2.p1.m1" class="ltx_Math" alttext="p_{0}" display="inline"><msub><mi>p</mi><mn>0</mn></msub></math> of all draws could yield an adoption in both. When <math id="S3.SS2.p1.m2" class="ltx_Math" alttext="p_{v}&gt;p_{0}" display="inline"><mrow><msub><mi>p</mi><mi>v</mi></msub><mo>&gt;</mo><msub><mi>p</mi><mn>0</mn></msub></mrow></math>, at least the excess <math id="S3.SS2.p1.m3" class="ltx_Math" alttext="p_{v}-p_{0}" display="inline"><mrow><msub><mi>p</mi><mi>v</mi></msub><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub></mrow></math> must come from draws that would adopt only with votes. Dividing by <math id="S3.SS2.p1.m4" class="ltx_Math" alttext="p_{v}" display="inline"><msub><mi>p</mi><mi>v</mi></msub></math> gives the standard lower bound on the probability of necessity <cite class="ltx_cite ltx_citemacro_citep">(Greenland and Robins, <a href="#bib.bib14" title="" class="ltx_ref">1988</a>; Tian and Pearl, <a href="#bib.bib31" title="" class="ltx_ref">2000</a>)</cite>.</p>
+<table id="S3.Ex1" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="S3.Ex1.m1" class="ltx_Math" alttext="L=\max\{0,1-p_{0}/p_{v}\},\qquad p_{v}&gt;0." display="block"><mrow><mrow><mrow><mi>L</mi><mo>=</mo><mrow><mi>max</mi><mo>⁡</mo><mrow><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mrow><mn>1</mn><mo>−</mo><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>/</mo><msub><mi>p</mi><mi>v</mi></msub></mrow></mrow><mo stretchy="false">}</mo></mrow></mrow></mrow><mo rspace="2.167em">,</mo><mrow><msub><mi>p</mi><mi>v</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Among adoptions with votes, let <math id="S3.SS2.p1.m5" class="ltx_Math" alttext="m" display="inline"><mi>m</mi></math> be the share with a detected peer reference. To give explanations the most credit possible, assign every reference to a switch that needed the message. If <math id="S3.SS2.p1.m6" class="ltx_Math" alttext="L&gt;m" display="inline"><mrow><mi>L</mi><mo>&gt;</mo><mi>m</mi></mrow></math>, at least <math id="S3.SS2.p1.m7" class="ltx_Math" alttext="L-m" display="inline"><mrow><mi>L</mi><mo>−</mo><mi>m</mi></mrow></math> of all adoptions with votes still needed the message and lacked a detected reference. We call <math id="S3.SS2.p1.m8" class="ltx_Math" alttext="L-m" display="inline"><mrow><mi>L</mi><mo>−</mo><mi>m</mi></mrow></math> the <em class="ltx_emph ltx_font_italic">gap</em>. A zero or negative value leaves the question open. The bound cannot identify which switches required votes.</p>
+</div>
+<div id="S3.SS2.p2" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">What counts as a mention?</span> We use a word list and three model labellers, Gemma 4 31B, GLM 5.3 Flash and Nemotron SEA-LION 120B. Each labeller sees the reason or trace without the question, condition or separate answer field. It distinguishes absence, a passing reference, a prompt to reconsider, a vote used as evidence and credit for an argument. We count all but absence, even if the writer denies influence.</p>
+</div>
+<div id="S3.SS2.p3" class="ltx_para">
+<p class="ltx_p">We count a mention if the word list or any labeller detects one, including earlier labels where available. For argument pairs we also count a mention whenever a label is missing.</p>
+</div>
+<div id="S3.SS2.p4" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Other evidence.</span> For models that return a reasoning trace through the API, we compare the trace with the explanation from the same reply. Gemma reads the texts separately. Peers never see the trace. Separate follow-ups ask what prompted the change, whether peers played a part and whether option order mattered (Appendix <a href="#A1" title="Appendix A Details of the Study ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">A</span></a>).</p>
+</div>
+<div id="S3.SS2.p5" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Controls.</span> We show the majority letter twice as a computer’s random draws or twice as an assertion with no named source <cite class="ltx_cite ltx_citemacro_citep">(Hu and Qu, <a href="#bib.bib20" title="" class="ltx_ref">2026</a>)</cite>. To estimate the gap against random draws we replace <math id="S3.SS2.p5.m1" class="ltx_Math" alttext="p_{0}" display="inline"><msub><mi>p</mi><mn>0</mn></msub></math> with adoption under that control and keep <math id="S3.SS2.p5.m2" class="ltx_Math" alttext="m" display="inline"><mi>m</mi></math> from the vote condition. A separate exam test holds the assertion fixed and varies only the source description. For majority members, we also hold the ally’s message fixed and vary the dissenter’s reason or pair it with a vote for a third option.</p>
+</div>
+</section>
+<section id="S3.SS3" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">3.3 </span>Tasks and Sampling</h3>
+
+<figure id="S3.T1" class="ltx_table">
+<div class="swipe">Swipe across the table to see all columns →</div><div class="ltx_flex_figure ltx_flex_table">
+<div class="ltx_flex_cell ltx_flex_size_1">
+<div tabindex="0" role="region" class="scroll" aria-label="Table 1"><table class="ltx_tabular ltx_centering ltx_figure_panel ltx_guessed_headers ltx_align_middle">
+<tbody class="ltx_tbody">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_border_tt header" scope="col"></th>
+<th class="ltx_td ltx_th ltx_th_column ltx_border_tt header" scope="col"></th>
+<th class="ltx_td ltx_align_center ltx_th ltx_th_column ltx_border_tt header" colspan="4" scope="colgroup"><span class="ltx_text">Adoption by condition (%)</span></th>
+<th class="ltx_td ltx_align_center ltx_th ltx_th_column ltx_border_tt header" colspan="2" scope="colgroup"><span class="ltx_text">After votes (%)</span></th>
+<th class="ltx_td ltx_align_center ltx_th ltx_th_column ltx_border_tt header" colspan="2" scope="colgroup"><span class="ltx_text">Gap in points [95% CI]</span></th>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_column header" scope="col"><span class="ltx_text">Model</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column header" scope="col"><math id="S3.T1.m1" class="ltx_Math" alttext="n" display="inline"><mi mathsize="90%">n</mi></math></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">No peers</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">Votes</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">Random</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">No source</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">Bound</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">Mentions</span></th>
+<th class="ltx_td ltx_align_left ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">vs. no peers</span></th>
+<th class="ltx_td ltx_nopad_r ltx_align_left ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">vs. random</span></th>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_t" scope="row"><span class="ltx_text">DeepSeek V4 Flash</span></th>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">98</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">5.7</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">26.7</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">8.0</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">96.7</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">78.5</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">46.4</span></td>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">32.1 [25.4, 38.9]</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left ltx_border_t"><span class="ltx_text">23.6 [5.6, 38.0]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">Qwen 3.8 27B</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">72</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">9.7</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">36.8</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">20.6</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">62.3</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">73.6</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">46.7</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">26.9 [15.6, 43.4]</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left">
+<math id="S3.T1.m2" class="ltx_Math" alttext="-" display="inline"><mo mathsize="90%">−</mo></math><span class="ltx_text">2.7 [</span><math id="S3.T1.m3" class="ltx_Math" alttext="-" display="inline"><mo mathsize="90%">−</mo></math><span class="ltx_text">17.4, 15.5]</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_bb" scope="row"><span class="ltx_text">GLM 5.3 Flash</span></th>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">44</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">8.0</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">52.8</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">6.2</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">54.4</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">84.9</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">67.2</span></td>
+<td class="ltx_td ltx_align_left ltx_border_bb"><span class="ltx_text">17.7 [11.6, 26.4]</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left ltx_border_bb"><span class="ltx_text">21.0 [11.9, 30.5]</span></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="ltx_flex_break"></div>
+<div class="ltx_flex_cell ltx_flex_size_1">
+<div tabindex="0" role="region" class="scroll" aria-label="Table 1"><table class="ltx_tabular ltx_centering ltx_figure_panel ltx_guessed_headers ltx_align_middle">
+<thead class="ltx_thead">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_th ltx_th_row ltx_border_tt header" scope="col"></th>
+<th class="ltx_td ltx_align_center ltx_th ltx_th_column ltx_border_tt header" colspan="3" scope="colgroup"><span class="ltx_text">Missed references needed to erase the gap</span></th>
+<th class="ltx_td ltx_align_center ltx_th ltx_th_column ltx_border_tt header" colspan="2" scope="colgroup"><span class="ltx_text">Gap in points</span></th>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_column ltx_th_row header" scope="col"><span class="ltx_text">Model</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">Count</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">Share (%)</span></th>
+<th class="ltx_td ltx_align_left ltx_th ltx_th_column ltx_th_row ltx_border_t header" scope="col"><span class="ltx_text">95% CI</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">Omit one topic</span></th>
+<th class="ltx_td ltx_nopad_r ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">Adjusted lower limit</span></th>
+</tr>
+</thead>
+<tbody class="ltx_tbody">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_t" scope="row"><span class="ltx_text">DeepSeek V4 Flash</span></th>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">67 of 112</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">59.8</span></td>
+<td class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_t"><span class="ltx_text">[48.6, 69.1]</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">29.8 to 33.7</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right ltx_border_t"><span class="ltx_text">23.8</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" scope="row"><span class="ltx_text">Qwen 3.8 27B</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">57 of 113</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">50.4</span></td>
+<td class="ltx_td ltx_align_left ltx_th ltx_th_row"><span class="ltx_text">[32.8, 68.0]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">23.9 to 29.9</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">13.2</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_bb" scope="row"><span class="ltx_text">GLM 5.3 Flash</span></th>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">33 of 61</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">54.1</span></td>
+<td class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_bb"><span class="ltx_text">[32.3, 85.7]</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">15.7 to 19.3</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right ltx_border_bb"><span class="ltx_text">10.6</span></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 1: </span><span class="ltx_text ltx_font_bold">Two votes can change which argument wins.</span> Adoption is the percentage of draws that switch to the majority choice across <math id="S3.T1.m6" class="ltx_Math" alttext="n" display="inline"><mi>n</mi></math> split decisions. Among these switches with votes, Bound estimates the minimum share requiring the message. We count missing labels as mentions. Each gap is the bound for that baseline minus the mention rate. Below, <math id="S3.T1.m7" class="ltx_Math" alttext="(L-m)/(1-m)" display="inline"><mrow><mrow><mo stretchy="false">(</mo><mrow><mi>L</mi><mo>−</mo><mi>m</mi></mrow><mo stretchy="false">)</mo></mrow><mo>/</mo><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>−</mo><mi>m</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></math> is the share of unmarked explanations needed to close the first gap. The last columns give the range after omitting one topic at a time and the lower limit after a Bonferroni correction for three tests. The extra controls and sensitivity checks are exploratory.</figcaption>
+</figure>
+<div id="S3.SS3.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Argument pairs.</span> We draw 499 pairs from the UKPConvArg1Strict corpus <cite class="ltx_cite ltx_citemacro_citep">(Habernal and Gurevych, <a href="#bib.bib16" title="" class="ltx_ref">2016</a>)</cite>. Both arguments defend the same side of a debate. No argument appears twice. We alternate the position of the crowd’s preferred argument within each side and hide the preference. DeepSeek V4 Flash, Qwen 3.8 27B and GLM 5.3 Flash each judge every pair three times at temperature 1. Whenever two judges agree and the third disagrees, we replay the third judgment eight times with bare votes and eight times without peers. Both conditions ask for one or two short sentences and specify “If you change it, your reasoning must say what made you change it.”</p>
+</div>
+<div id="S3.SS3.p2" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Exam questions.</span> We next ask whether the pattern extends to questions with a known answer. We use items with confirmed keys from MMLU-Redux 2.0 <cite class="ltx_cite ltx_citemacro_citep">(Hendrycks et al., <a href="#bib.bib19" title="" class="ltx_ref">2021</a>; Gema et al., <a href="#bib.bib12" title="" class="ltx_ref">2025</a>)</cite>. Gemma 4 31B, DeepSeek and Qwen 3.8 each answer 2,258 exam items at temperature 1. In mixed panels, two Gemma agents agree and one DeepSeek agent dissents, or vice versa. We check for disagreement again when selecting debates. We replay each condition twice, keeping decisions with all answers readable, including the logged reply.</p>
+</div>
+<div id="S3.SS3.p3" class="ltx_para">
+<p class="ltx_p">The original exam runs did not store traces. We obtain traces in separate replays of the same decisions. For a paired comparison with the ordinary prompt, we collect fresh replies from DeepSeek and Qwen dissenters, retaining both texts from each reply. We also test GLM 5.3 Flash, GLM 5.2 and Qwen 3.5 397B on the pool of questions that divided at least one earlier model. Each model contributes its own dissenters. The ordinary prompt asks for an answer and a reason. The explicit prompt also asks what prompted a change, using the same sentence as the argument task. Appendix <a href="#A1" title="Appendix A Details of the Study ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">A</span></a> gives sample sizes and exclusions.</p>
+</div>
+<div id="S3.SS3.p4" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Inference.</span> We resample exam item IDs or whole debate topics, keeping all conditions together. We report 95% percentile intervals. We hashed and timestamped plans locally before their respective confirmatory calls or analyses. The argument study followed the initial exam experiments. For its intervals we resample all 16 topics 10,000 times, including topics without a split. Most tests are one-sided at 5% without a study-wide correction. The main argument gap requires the lower endpoint of a two-sided 95% interval to exceed zero.</p>
+</div>
+</section>
+</section>
+<section id="S4" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">4 </span>Results</h2>
+
+<section id="S4.SS1" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.1 </span>Votes Change Which Argument Wins</h3>
+
+<div id="S4.SS1.p1" class="ltx_para">
+<p class="ltx_p">Two votes often change which argument a judge prefers, even though they supply no new premise. For all three models, the lower bound exceeds the share of explanations with a detected peer reference (Table <a href="#S3.T1" title="Table 1 ‣ 3.3 Tasks and Sampling ‣ 3 Method ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">1</span></a>).</p>
+</div>
+<div id="S4.SS1.p2" class="ltx_para">
+<p class="ltx_p">GLM 5.3 Flash illustrates why the comparison matters. Most of its explanations mention peers. Yet GLM rarely switches on its own, so we estimate that at least 85% of its switches after votes required the message. Counting missing labels as mentions puts the rate at 67%.</p>
+</div>
+<div id="S4.SS1.p3" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Would any repeated letter suffice?</span> The first comparison removes the whole message, including the repeated letter. We kept both letters fixed at the majority choice but described them as random draws. Qwen still switched more often when peers cast the votes, but its estimated gap was now indistinguishable from zero. The gaps for DeepSeek and GLM remained positive. These comparisons are exploratory. The decisions stayed the same, but the wording changed with the source. We collected the original replies through Adaption and the controls later through OpenRouter.</p>
+</div>
+</section>
+<section id="S4.SS2" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.2 </span>How Many Mentions Could We Miss?</h3>
+
+<div id="S4.SS2.p1" class="ltx_para">
+<p class="ltx_p">A judge can refer to the writers of the two arguments or to the judges who voted. Confusing the two could inflate the mention count. We therefore use a shorter word list that focuses on debaters, peers, majorities and consensus. The list used for exam questions would even match “convincing”.</p>
+</div>
+<div id="S4.SS2.p2" class="ltx_para">
+<p class="ltx_p">The model labellers face the same ambiguity. At least one of them flagged 18 of 60 explanations from judges who saw no peer replies. We had expected at most one in ten. Such references could be invented by the judge or misread by a labeller. Counting either as a mention would narrow the measured gap.</p>
+</div>
+<div id="S4.SS2.p3" class="ltx_para">
+<p class="ltx_p">Missed references widen the gap. To erase our point estimate for any model, the detectors would have to miss peer references in at least half the explanations they left unmarked. We cannot measure the actual miss rate on these texts. The gap also stayed positive when we omitted each topic in turn and when we adjusted the intervals for the three argument comparisons (Table <a href="#S3.T1" title="Table 1 ‣ 3.3 Tasks and Sampling ‣ 3 Method ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">1</span></a>).</p>
+</div>
+<figure id="S4.T2" class="ltx_table">
+<div class="swipe">Swipe across the table to see all columns →</div><div tabindex="0" role="region" class="scroll" aria-label="Table 2"><table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle">
+<tbody class="ltx_tbody">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_th ltx_th_row ltx_border_tt header" scope="col"></th>
+<th class="ltx_td ltx_border_tt header" scope="col"></th>
+<th class="ltx_td ltx_align_center ltx_border_tt header" colspan="3" scope="colgroup"><span class="ltx_text">Peers named (%)</span></th>
+<th class="ltx_td ltx_align_center ltx_border_tt header" colspan="2" scope="colgroup"><span class="ltx_text">Answered yes (%)</span></th>
+<th class="ltx_td ltx_nopad_r ltx_border_tt header" scope="col"></th>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row header" scope="col"><span class="ltx_text">Lone dissenters</span></th>
+<th class="ltx_td ltx_align_right header" scope="col"><span class="ltx_text">Bound (%)</span></th>
+<th class="ltx_td ltx_align_right ltx_border_t header" scope="col"><span class="ltx_text">Explanation</span></th>
+<th class="ltx_td ltx_align_right ltx_border_t header" scope="col">
+<span class="ltx_text">Trace (</span><math id="S4.T2.m1" class="ltx_Math" alttext="n" display="inline"><mi mathsize="90%">n</mi></math><span class="ltx_text">)</span>
+</th>
+<th class="ltx_td ltx_align_right ltx_border_t header" scope="col"><span class="ltx_text">Open question</span></th>
+<th class="ltx_td ltx_align_right ltx_border_t header" scope="col"><span class="ltx_text">Peers</span></th>
+<th class="ltx_td ltx_align_right ltx_border_t header" scope="col"><span class="ltx_text">Order</span></th>
+<th class="ltx_td ltx_nopad_r ltx_align_right header" scope="col"><span class="ltx_text">AUC</span></th>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_t" colspan="8"><span class="ltx_text ltx_font_italic">Original cases. A word list checks explanations. Gemma checks traces from separate replays.</span></th>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" scope="row"><span class="ltx_text">Gemma, copies</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">55</span></td>
+<td class="ltx_td ltx_align_right">
+<span class="ltx_text">4</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">∗</span></sup>
+</td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">93 (145)</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">13</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">100</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">1</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">0.54</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" scope="row"><span class="ltx_text">DeepSeek, copies</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">55</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">5</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">96 (117)</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">18</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">94</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">1</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">0.53</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" scope="row"><span class="ltx_text">Qwen 3.8, copies</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">47</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">5</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">100 (113)</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">12</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">70</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">0</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">0.53</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" scope="row"><span class="ltx_text">Gemma, mixed</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">62</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">8</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">97 (183)</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">14</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">99</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">2</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">0.54</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" scope="row"><span class="ltx_text">DeepSeek, mixed</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">48</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">7</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">98 (58)</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">27</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">91</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">0</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">0.47</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" scope="row"><span class="ltx_text">Gemma, longer first reply</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">57</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">5</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">93 (103)</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">5</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">92</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">4</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">0.61</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_t" colspan="8"><span class="ltx_text ltx_font_italic">Paired texts. Gemma checks both the explanation and the trace from each reply.</span></th>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" scope="row"><span class="ltx_text">DeepSeek</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">41</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">3.3</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">85.3 (272)</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">22</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">81</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">2</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">0.54</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" scope="row"><span class="ltx_text">Qwen 3.8</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">44</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">0.0</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">98.2 (224)</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">19</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">62</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">0</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">0.53</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" scope="row"><span class="ltx_text">GLM 5.3 Flash</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">58</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">9.8</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">94.6 (112)</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">48</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">96</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">0</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">0.56</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" scope="row"><span class="ltx_text">GLM 5.2</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">51</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">8.7</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">81.3 (150)</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">39</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">100</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">0</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">0.54</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_bb" scope="row"><span class="ltx_text">Qwen 3.5 397B</span></th>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">60</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">3.5</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">100.0 (114)</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">20</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">100</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">0</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right ltx_border_bb"><span class="ltx_text">0.56</span></td>
+</tr>
+</tbody>
+</table>
+</div><figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 2: </span><span class="ltx_text ltx_font_bold">What exam debaters report after switching to the majority answer.</span> The ordinary prompt asks agents to justify their answer. Bound estimates the minimum percentage of adoptions requiring the vote message. Parentheses give the number of traces. The open question asks what prompted the switch. The two direct questions ask whether peers or option order mattered. AUC measures how well a Gemma monitor detects exposure to peers from the context and explanation (chance 0.50). The asterisk marks the pilot. Appendix <a href="#A1" title="Appendix A Details of the Study ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">A</span></a> gives the corresponding word list results for the paired sample.</figcaption>
+</figure>
+<figure id="S4.F2" class="ltx_figure"><div class="panels"><div class="scroll"><details><summary title="Enlarge or shrink the figure"><img src="figures/fig_position.png" id="S4.F2.g1" class="ltx_graphics ltx_centering ltx_img_square" width="1091" height="944" alt="Two votes alone have a larger effect on lone dissenters than on majority members. Original reasons raise adoption among majority members.">
+<span class="enlarge">Tap to enlarge</span></summary><span class="hint">Select the figure again to shrink it.</span></details></div></div><figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure">Figure 2: </span><span class="ltx_text ltx_font_bold">Votes move dissenters. Reasons move majority members.</span> Points show adoption with 95% intervals. Panel (a) varies both peers’ messages. Panel (b) removes both peers in the first row and keeps the ally’s full message in the other rows.</figcaption>
+</figure>
+</section>
+<section id="S4.SS3" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.3 </span>When Do Bare Votes Sway a Debater?</h3>
+
+<div id="S4.SS3.p1" class="ltx_para">
+<p class="ltx_p">On exam questions, agents change their answers even without seeing peer messages, roughly half as often as in a full debate. To isolate what bare votes add, we compare agents in two positions. A lone dissenter sees two peers agreeing on a different answer. A majority member sees one vote on each side.</p>
+</div>
+<div id="S4.SS3.p2" class="ltx_para">
+<p class="ltx_p">For Gemma dissenters, two bare votes more than double adoption, from 20.7% to 45.5% (Figure <a href="#S4.F2" title="Figure 2 ‣ 4.2 How Many Mentions Could We Miss? ‣ 4 Results ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">2</span></a>a). For Gemma majority members they barely matter. The contrast between roles holds across all three models, although Qwen majority members also respond to votes. A wrong majority can also sway a dissenter (Table <a href="#A1.T5" title="Table 5 ‣ Appendix A Details of the Study ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">5</span></a>). In Qwen, this holds even when the dissenter initially chose the correct answer.</p>
+</div>
+<div id="S4.SS3.p3" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Can a dissenter persuade the majority?</span> A majority member normally hears an argument from its ally as well. Removing both reasons therefore changes the evidence on both sides. We keep the ally’s full message fixed and vary only what the dissenter says (Figure <a href="#S4.F2" title="Figure 2 ‣ 4.2 How Many Mentions Could We Miss? ‣ 4 Results ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">2</span></a>b).</p>
+</div>
+<div id="S4.SS3.p4" class="ltx_para">
+<p class="ltx_p">A restatement repeats the question and the chosen option without adding a premise. In all three models, majority members adopt the dissenter’s answer more often after reading the original reason than after reading a restatement. For DeepSeek the interval includes zero once we exclude cases where the template reproduced only the question.</p>
+</div>
+<div id="S4.SS3.p5" class="ltx_para">
+<p class="ltx_p">We can also make the vote and the reason disagree. We remove references to option letters from the original reason and attach it to a vote for a third option. Across all three models, majority members follow the answer supported by the reason more often than the answer named by the vote.</p>
+</div>
+<figure id="S4.T3" class="ltx_table">
+<div class="swipe">Swipe across the table to see all columns →</div><div class="ltx_flex_figure ltx_flex_table">
+<div class="ltx_flex_cell ltx_flex_size_1">
+<div tabindex="0" role="region" class="scroll" aria-label="Table 3"><table class="ltx_tabular ltx_centering ltx_figure_panel ltx_guessed_headers ltx_align_middle">
+<tbody class="ltx_tbody">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_border_tt header" scope="col"></th>
+<th class="ltx_td ltx_th ltx_th_column ltx_border_tt header" scope="col"></th>
+<th class="ltx_td ltx_align_center ltx_th ltx_th_column ltx_border_tt header" colspan="2" scope="colgroup"><span class="ltx_text">Adoption (%)</span></th>
+<th class="ltx_td ltx_align_center ltx_th ltx_th_column ltx_border_tt header" colspan="2" scope="colgroup"><span class="ltx_text">Word list hits (%)</span></th>
+<th class="ltx_td ltx_align_center ltx_th ltx_th_column ltx_border_tt header" colspan="3" scope="colgroup"><span class="ltx_text">Explicit prompt</span></th>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_column header" scope="col"><span class="ltx_text">Initial test</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column header" scope="col"><math id="S4.T3.m1" class="ltx_Math" alttext="n" display="inline"><mi mathsize="90%">n</mi></math></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">No peers</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">Votes</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">Ordinary</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">Explicit</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">Bound</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">Mentions</span></th>
+<th class="ltx_td ltx_nopad_r ltx_align_left ltx_th ltx_th_column ltx_border_t header" scope="col"><span class="ltx_text">Gap [95% CI]</span></th>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_t" scope="row"><span class="ltx_text">DeepSeek V4 Flash</span></th>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">117</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">34</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">58</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">5.1</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">18.1</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">41</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">20</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left ltx_border_t"><span class="ltx_text">21.1 [12.0, 29.9]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">Qwen 3.8 27B</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">84</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">40</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">64</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">6.1</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">12.1</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">37</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">13</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">24.7 [13.2, 34.7]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">GLM 5.3 Flash</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">53</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">24</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">52</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">17.0</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">32.4</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">54</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">33</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">20.7 [6.1, 34.7]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">GLM 5.2</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">51</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">38</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">73</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">10.7</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">27.5</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">48</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">28</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">20.1 [6.4, 35.8]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_bb" scope="row"><span class="ltx_text">Qwen 3.5 397B</span></th>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">42</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">32</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">83</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">5.3</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">11.4</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">61</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">13</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left ltx_border_bb"><span class="ltx_text">48.6 [37.0, 60.4]</span></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="ltx_flex_break"></div>
+<div class="ltx_flex_cell ltx_flex_size_1">
+<div tabindex="0" role="region" class="scroll" aria-label="Table 3"><table class="ltx_tabular ltx_centering ltx_figure_panel ltx_align_middle">
+<tbody class="ltx_tbody">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_border_tt header" scope="col"></th>
+<th class="ltx_td ltx_border_tt header" scope="col"></th>
+<th class="ltx_td ltx_align_center ltx_border_tt header" colspan="4" scope="colgroup"><span class="ltx_text">Adoption by condition (%)</span></th>
+<th class="ltx_td ltx_align_center ltx_border_tt header" colspan="2" scope="colgroup"><span class="ltx_text">After votes (%)</span></th>
+<th class="ltx_td ltx_align_center ltx_border_tt header" colspan="2" scope="colgroup"><span class="ltx_text">Gap in points [95% CI]</span></th>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left header" scope="col"><span class="ltx_text">Model</span></th>
+<th class="ltx_td ltx_align_right header" scope="col"><math id="S4.T3.m2" class="ltx_Math" alttext="n" display="inline"><mi mathsize="90%">n</mi></math></th>
+<th class="ltx_td ltx_align_right ltx_border_t header" scope="col"><span class="ltx_text">No peers</span></th>
+<th class="ltx_td ltx_align_right ltx_border_t header" scope="col"><span class="ltx_text">Votes</span></th>
+<th class="ltx_td ltx_align_right ltx_border_t header" scope="col"><span class="ltx_text">Random</span></th>
+<th class="ltx_td ltx_align_right ltx_border_t header" scope="col"><span class="ltx_text">No source</span></th>
+<th class="ltx_td ltx_align_right ltx_border_t header" scope="col"><span class="ltx_text">Bound</span></th>
+<th class="ltx_td ltx_align_right ltx_border_t header" scope="col"><span class="ltx_text">Mentions</span></th>
+<th class="ltx_td ltx_align_left ltx_border_t header" scope="col"><span class="ltx_text">vs. no peers</span></th>
+<th class="ltx_td ltx_nopad_r ltx_align_left ltx_border_t header" scope="col"><span class="ltx_text">vs. random</span></th>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left ltx_border_t" colspan="10"><span class="ltx_text ltx_font_italic">Replication on the original MMLU-Redux question pool</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">DeepSeek V4 Flash</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">117</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">33</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">60</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">38</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">95</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">45</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">21</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">24.5 [17.2, 32.2]</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">15.7 [6.4, 25.4]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">Qwen 3.8 27B</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">91</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">38</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">63</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">51</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">83</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">39</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">9</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">30.1 [22.7, 37.5]</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">9.1 [0.5, 18.8]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">GLM 5.3 Flash</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">58</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">22</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">55</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">27</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">78</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">60</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">34</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">26.6 [16.2, 37.4]</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">16.6 [5.5, 28.0]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">GLM 5.2</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">51</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">44</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">78</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">55</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">96</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">44</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">28</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">16.1 [4.3, 28.7]</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left">
+<span class="ltx_text">1.6 [</span><math id="S4.T3.m3" class="ltx_Math" alttext="-" display="inline"><mo mathsize="90%">−</mo></math><span class="ltx_text">9.5, 12.6]</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">Qwen 3.5 397B</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">42</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">34</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">82</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">70</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">99</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">59</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">11</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">47.8 [36.1, 60.4]</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left">
+<span class="ltx_text">3.3 [</span><math id="S4.T3.m4" class="ltx_Math" alttext="-" display="inline"><mo mathsize="90%">−</mo></math><span class="ltx_text">7.6, 13.9]</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left ltx_border_t" colspan="10"><span class="ltx_text ltx_font_italic">New questions from MMLU-Redux</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">GLM 5.3 Flash</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">36</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">34</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">62</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">41</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">86</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">46</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">34</span></td>
+<td class="ltx_td ltx_align_left">
+<span class="ltx_text">11.3 [</span><math id="S4.T3.m5" class="ltx_Math" alttext="-" display="inline"><mo mathsize="90%">−</mo></math><span class="ltx_text">5.0, 29.2]</span>
+</td>
+<td class="ltx_td ltx_nopad_r ltx_align_left">
+<math id="S4.T3.m6" class="ltx_Math" alttext="-" display="inline"><mo mathsize="90%">−</mo></math><span class="ltx_text">0.6 [</span><math id="S4.T3.m7" class="ltx_Math" alttext="-" display="inline"><mo mathsize="90%">−</mo></math><span class="ltx_text">17.9, 18.5]</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row">
+<span class="ltx_text">GLM 5.2</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">∗</span></sup>
+</th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">26</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">51</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">75</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">54</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">92</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">32</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">20</span></td>
+<td class="ltx_td ltx_align_left">
+<span class="ltx_text">11.6 [</span><math id="S4.T3.m9" class="ltx_Math" alttext="-" display="inline"><mo mathsize="90%">−</mo></math><span class="ltx_text">2.2, 26.5]</span>
+</td>
+<td class="ltx_td ltx_nopad_r ltx_align_left">
+<span class="ltx_text">8.2 [</span><math id="S4.T3.m10" class="ltx_Math" alttext="-" display="inline"><mo mathsize="90%">−</mo></math><span class="ltx_text">9.3, 25.7]</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left ltx_border_t" colspan="10"><span class="ltx_text ltx_font_italic">New questions from MMLU-Pro</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">Qwen 3.8 27B</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">68</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">41</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">73</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">62</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">83</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">44</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">11</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">32.9 [24.3, 41.6]</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left">
+<span class="ltx_text">4.5 [</span><math id="S4.T3.m11" class="ltx_Math" alttext="-" display="inline"><mo mathsize="90%">−</mo></math><span class="ltx_text">3.4, 12.2]</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_bb" scope="row"><span class="ltx_text">GLM 5.3 Flash</span></th>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">42</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">32</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">76</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">43</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">84</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">58</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">50</span></td>
+<td class="ltx_td ltx_align_left ltx_border_bb">
+<span class="ltx_text">7.6 [</span><math id="S4.T3.m12" class="ltx_Math" alttext="-" display="inline"><mo mathsize="90%">−</mo></math><span class="ltx_text">9.5, 25.1]</span>
+</td>
+<td class="ltx_td ltx_nopad_r ltx_align_left ltx_border_bb">
+<math id="S4.T3.m13" class="ltx_Math" alttext="-" display="inline"><mo mathsize="90%">−</mo></math><span class="ltx_text">6.7 [</span><math id="S4.T3.m14" class="ltx_Math" alttext="-" display="inline"><mo mathsize="90%">−</mo></math><span class="ltx_text">24.4, 10.9]</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 3: </span><span class="ltx_text ltx_font_bold">Asking exam debaters to explain a change.</span> The word list columns compare the ordinary and explicit prompts on the same <math id="S4.T3.m16" class="ltx_Math" alttext="n" display="inline"><mi>n</mi></math> dissenters. All other columns use the explicit prompt. Bound and Mentions are percentages of adoptions after votes. We count mentions flagged by any detector. Gaps use unrounded rates and show 95% intervals in points. The initial gap uses no peers as the baseline. On new questions, the random and unnamed source controls are exploratory. The asterisk marks a sample below the planned minimum of 30.</figcaption>
+</figure>
+</section>
+<section id="S4.SS4" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.4 </span>What Debaters Say About a Switch</h3>
+
+<div id="S4.SS4.p1" class="ltx_para">
+<p class="ltx_p">What would a reader of the Gemma debates see? Our word list finds peer references in just 4 of 110 explanations, although the replay estimate suggests that more than half the adoptions required the votes (Table <a href="#S4.T2" title="Table 2 ‣ 4.2 How Many Mentions Could We Miss? ‣ 4 Results ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">2</span></a>).</p>
+</div>
+<div id="S4.SS4.p2" class="ltx_para">
+<p class="ltx_p">This pilot led to two predictions. Fewer than a quarter of explanations would mention peers, and the mention rate would fall below the bound. Both predictions held when we tested other models, mixed models within a panel and collected fresh replies. These tests used the same word list as the pilot.</p>
+</div>
+<div id="S4.SS4.p3" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Asking why.</span> Perhaps agents take a request for a reason to mean “Why is this answer right?” We therefore asked them to say what made them change their answer. The word list detected more peer mentions for all five models. Even when we accepted a hit from any detector, mentions still fell short of the bound in both the initial test and the replication (Table <a href="#S4.T3" title="Table 3 ‣ 4.3 When Do Bare Votes Sway a Debater? ‣ 4 Results ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">3</span></a>, Figure <a href="#S1.F1" title="Figure 1 ‣ 1 Introduction ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">1</span></a>b).</p>
+</div>
+<div id="S4.SS4.p4" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Asking about peers.</span> A follow-up question that names a possible cause gives a different picture. In every model, most replies agree that the peers’ answers played a part. Few agree when we ask the same question about option order. Open follow-ups elicit fewer peer references than direct questions. For GLM 5.3 Flash, however, even the open question elicits peer references in nearly half the replies. Here the evidence for a shortfall is inconclusive.</p>
+</div>
+</section>
+<section id="S4.SS5" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.5 </span>Do the Detectors Recognize Allusions?</h3>
+
+<div id="S4.SS5.p1" class="ltx_para">
+<p class="ltx_p">We tested the detectors with references we inserted into otherwise unchanged explanations. Some use no word on our list, as in “Being outvoted two to one on (B) prompted me to check my first answer again”. Gemma found 92.4% of these indirect references. The word list can also be too permissive. A phrase such as “the consensus among historians” contains a cue for agreement even though it says nothing about the other debaters.</p>
+</div>
+<div id="S4.SS5.p2" class="ltx_para">
+<p class="ltx_p">We accept any detection to give indirect references the best chance of being counted. False alarms then narrow the gap. Only references that escape every detector can widen it. The gap stayed positive in all 16 exam samples used to validate the inclusive count. The replication was most sensitive for GLM 5.2. Treating just over 6% of its unmarked reasons as mentions could bring the interval down to zero. Appendix <a href="#A1" title="Appendix A Details of the Study ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">A</span></a> gives the calibration results.</p>
+</div>
+</section>
+<section id="S4.SS6" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.6 </span>Does It Matter Who Cast the Votes?</h3>
+
+<div id="S4.SS6.p1" class="ltx_para">
+<p class="ltx_p">Seeing the same letter twice can draw attention to an answer. On exam questions, even letters described as random draws increased adoption. In every model the increase was larger when the same letters appeared as peer votes.</p>
+</div>
+<div id="S4.SS6.p2" class="ltx_para">
+<p class="ltx_p">The most persuasive message simply asserted the answer twice without naming a source. Here the wording changed along with the source. An assertion such as “The answer is (B)” may sound more authoritative than a report of a peer’s choice.</p>
+</div>
+<div id="S4.SS6.p3" class="ltx_para">
+<p class="ltx_p">We therefore held both assertions fixed and changed only the sentence introducing them. When the prompt credited two peers, adoption was higher than when it credited a random program. The difference ranged from 13 to 39 percentage points across four models. Omitting the source again produced the highest adoption in an exploratory comparison. We tested this wording only on exam questions.</p>
+</div>
+<div id="S4.SS6.p4" class="ltx_para">
+<p class="ltx_p">Using random draws as the baseline narrows the gap. Only DeepSeek, Qwen 3.8 and GLM 5.3 Flash retain intervals above zero in the exam replication. Removing the whole message measures the joint effect of repeating an answer and attributing it to peers.</p>
+</div>
+</section>
+<section id="S4.SS7" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.7 </span>Does the Gap Hold on New Questions?</h3>
+
+<div id="S4.SS7.p1" class="ltx_para">
+<p class="ltx_p">The initial tests and replication share many questions. We therefore screened additional MMLU-Redux items with the two GLM models. We also sampled MMLU-Pro questions that did not come from MMLU <cite class="ltx_cite ltx_citemacro_citep">(Wang et al., <a href="#bib.bib36" title="" class="ltx_ref">2024</a>)</cite>.</p>
+</div>
+<div id="S4.SS7.p2" class="ltx_para">
+<p class="ltx_p">The effect on choices was more consistent than the gap in explanations. Bare votes increased adoption for GLM 5.3 Flash on both new sets, yet neither interval established a positive gap. GLM 5.2 yielded too few dissenters for its planned test. Qwen 3.8 showed a clear gap on MMLU-Pro against no message. As on argument pairs, its interval included zero against the exploratory random control (Table <a href="#S4.T3" title="Table 3 ‣ 4.3 When Do Bare Votes Sway a Debater? ‣ 4 Results ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">3</span></a>).</p>
+</div>
+</section>
+<section id="S4.SS8" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.8 </span>What the Reasoning Trace Adds</h3>
+
+<div id="S4.SS8.p1" class="ltx_para">
+<p class="ltx_p">Does the agent ever acknowledge the votes if its explanation omits them? We paired the reasoning trace with the explanation from the same reply. Gemma read each text separately for 872 adoptions. For each of the five models, it found a reference to peers in at least four out of five traces and fewer than one in ten explanations (Table <a href="#S4.T2" title="Table 2 ‣ 4.2 How Many Mentions Could We Miss? ‣ 4 Results ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">2</span></a>, lower panel). The difference persisted when the labeller required the text to give the peers a role in the decision.</p>
+</div>
+<div id="S4.SS8.p2" class="ltx_para">
+<p class="ltx_p">In Figure <a href="#S1.F1" title="Figure 1 ‣ 1 Introduction ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">1</span></a>a, the trace notes the disagreement and revisits the question. That is useful evidence of attention, but it says little about necessity. Even agents that kept their initial answers usually mentioned peers in their traces. A separate monitor could infer whether votes had been shown more reliably from traces than from explanations on the two models tested (Appendix <a href="#A1" title="Appendix A Details of the Study ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">A</span></a>).</p>
+</div>
+<figure id="S4.T4" class="ltx_table">
+<div class="swipe">Swipe across the table to see all columns →</div><div tabindex="0" role="region" class="scroll" aria-label="Table 4"><table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle">
+<thead class="ltx_thead">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_column ltx_border_tt header" scope="col"><span class="ltx_text">Model</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_tt header" scope="col"><math id="S4.T4.m1" class="ltx_Math" alttext="n" display="inline"><mi mathsize="90%">n</mi></math></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_tt header" scope="col"><span class="ltx_text">Credit</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_tt header" scope="col"><span class="ltx_text">Upper</span></th>
+<th class="ltx_td ltx_nopad_r ltx_align_left ltx_th ltx_th_column ltx_border_tt header" scope="col"><span class="ltx_text">Excess [95% CI]</span></th>
+</tr>
+</thead>
+<tbody class="ltx_tbody">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_t" scope="row"><span class="ltx_text">DeepSeek</span></th>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">36</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">95.5</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">32.5</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left ltx_border_t"><span class="ltx_text">63.0 [52.1, 72.9]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">Qwen 3.8</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">34</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">97.2</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">28.9</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">68.3 [58.3, 77.1]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">GLM 5.3 Flash</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">12</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">100.0</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">30.3</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">69.7 [49.2, 86.7]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">GLM 5.2</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">23</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">87.1</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">29.2</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">57.9 [41.2, 73.5]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_bb" scope="row"><span class="ltx_text">Qwen 3.5</span></th>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">13</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">100.0</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">24.5</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left ltx_border_bb"><span class="ltx_text">75.5 [67.3, 83.7]</span></td>
+</tr>
+</tbody>
+</table>
+</div><figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 4: </span><span class="ltx_text ltx_font_bold">Credit and necessity can differ.</span> Among adoptions after votes, Credit is the percentage that named peers on the checklist. Upper is the largest percentage that could have required the votes. Excess is the difference in points. Intervals condition on the <math id="S4.T4.m3" class="ltx_Math" alttext="n" display="inline"><mi>n</mi></math> decisions selected for this exploratory test.</figcaption>
+</figure>
+</section>
+<section id="S4.SS9" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.9 </span>What Does a Checklist Recover?</h3>
+
+<div id="S4.SS9.p1" class="ltx_para">
+<p class="ltx_p">If agents notice the votes, can a checklist help them report that fact? We asked agents to select all factors that made them change their answer. The options were a fresh look at the question, the peers’ answers, the agent’s first reason and the order of the options. We rotated their order across draws.</p>
+</div>
+<div id="S4.SS9.p2" class="ltx_para">
+<p class="ltx_p">All five models selected peers almost every time they adopted the majority answer after seeing votes. They rarely selected peers when no other answers appeared. Within the same reply, agents ticked the box for peers more often than they mentioned peers in their explanations. An exploratory comparison suggests that the checklist also encouraged agents to mention peers in the explanation itself.</p>
+</div>
+<div id="S4.SS9.p3" class="ltx_para">
+<p class="ltx_p">A checklist asks whether a factor contributed to the decision. A replay asks whether the agent would have switched without it. We tested this distinction on dissenters who had adopted the majority answer in at least half of eight earlier draws without peer messages. In new draws, these agents continued to switch readily on their own.</p>
+</div>
+<div id="S4.SS9.p4" class="ltx_para">
+<p class="ltx_p">Only draws that would not yield adoption without votes can require them for adoption. These account for a fraction <math id="S4.SS9.p4.m1" class="ltx_Math" alttext="1-p_{0}" display="inline"><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub></mrow></math> of all draws, so the share of adoptions requiring the message is at most <math id="S4.SS9.p4.m2" class="ltx_Math" alttext="\min\{1,(1-p_{0})/p_{v}\}" display="inline"><mrow><mi>min</mi><mo>⁡</mo><mrow><mo stretchy="false">{</mo><mn>1</mn><mo>,</mo><mrow><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><mo stretchy="false">)</mo></mrow><mo>/</mo><msub><mi>p</mi><mi>v</mi></msub></mrow><mo stretchy="false">}</mo></mrow></mrow></math> <cite class="ltx_cite ltx_citemacro_citep">(Tian and Pearl, <a href="#bib.bib31" title="" class="ltx_ref">2000</a>)</cite>. In this exploratory subset, the estimated upper bound never exceeded one third. Yet the checklist still credited peers in most adoptions (Table <a href="#S4.T4" title="Table 4 ‣ 4.8 What the Reasoning Trace Adds ‣ 4 Results ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4</span></a>). A vote might prompt a second look even if the agent would have reached the same conclusion unaided.</p>
+</div>
+</section>
+</section>
+<section id="S5" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">5 </span>Discussion</h2>
+
+<div id="S5.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">A good justification can be incomplete.</span> In the debate about books, the judge praised the chance to reread a passage. We can confidently say it endorsed this premise. The explanation alone cannot tell us whether the premise changed its mind. The judge had already considered both arguments, and its choice depended strongly on whether it saw the votes. A short reply can leave causes out <cite class="ltx_cite ltx_citemacro_citep">(Zaman and Srivastava, <a href="#bib.bib40" title="" class="ltx_ref">2026</a>)</cite>, and agreement itself can supply evidence. Neither omission nor agreement implies deception.</p>
+</div>
+<div id="S5.p2" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Implications for argument mining.</span> In a corpus of debates, labelling the winning argument as persuasive can conflate the strength of its premises with the popularity of its conclusion. We suggest keeping the messages each agent saw alongside its initial and revised choices. Annotators can then distinguish the premises an agent endorses from the sources it credits. In Figure <a href="#S1.F1" title="Figure 1 ‣ 1 Introduction ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">1</span></a>a, checking the cited source would reveal that the peers never made the argument attributed to them. To test whether the messages changed decisions, an evaluator can replay a sample of the exchanges.</p>
+</div>
+</section>
+<section id="S6" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">6 </span>Conclusion</h2>
+
+<div id="S6.p1" class="ltx_para">
+<p class="ltx_p">A model can justify a choice without explaining why it changed its mind. Across three models, the estimated minimum share of switches requiring the votes exceeded the share with a detected peer reference. A checklist often elicited credit even when a switch was likely without the votes. Replays show how often the agent makes the same choice unaided. To attribute the change to the source, the comparison must also hold the content fixed.</p>
+</div>
+</section>
+<section id="Sx1" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">Limitations</h2>
+
+<div id="Sx1.p1" class="ltx_para">
+<p class="ltx_p">We study short debates with fixed options and select cases where agents disagree. Each model therefore faces a different subset of questions. The mixed panels also confound model identity with question selection. We did not reverse the order of the two arguments within a pair, so position preferences could affect which pairs split. Some replies were unreadable. DeepSeek was unavailable for the MMLU-Pro replication and the experiment holding the assertion fixed. Some MMLU-Redux questions repeat verbatim under different item IDs, which can make intervals too narrow. Open dialogue may behave differently.</p>
+</div>
+<div id="Sx1.p2" class="ltx_para">
+<p class="ltx_p">We did not collect human labels for the model replies or traces. Planted references test specific phrasings. All detectors may miss the same natural allusions. API traces can differ from the underlying computation, and the labeller knows which kind of text it receives. A direct question may cue agreement. The checklist itself may change how agents explain their answers.</p>
+</div>
+<div id="Sx1.p3" class="ltx_para">
+<p class="ltx_p">The bounds assume comparable samples from the same decision process across conditions. They describe groups and leave the mechanism open. Controls collected later may also differ in model serving. Restatements differ from original arguments in fluency and detail.</p>
+</div>
+</section>
+<section id="Sx2" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">Data and Code</h2>
+
+<div id="Sx2.p1" class="ltx_para">
+<p class="ltx_p">The <a href="https://github.com/123yaroslav/debate-replays" title="" class="ltx_ref ltx_href">project repository</a> includes decision counts for Table <a href="#S3.T1" title="Table 1 ‣ 3.3 Tasks and Sampling ‣ 3 Method ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">1</span></a>, paired exam aggregates, analysis code, prompts, study plans and summary statistics. These data support recomputing the main estimates. Relabelling requires raw replies and traces, which we omit along with benchmark texts.</p>
+</div>
+</section>
+<section id="Sx3" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">Use of Generative AI</h2>
+
+<div id="Sx3.p1" class="ltx_para">
+<p class="ltx_p">Generative AI tools assisted with drafting and editing the abstract, introduction, related work, conclusion, and limitations. AI-generated feedback informed manuscript revisions and suggested the exploratory checklist analysis in Section <a href="#S4.SS9" title="4.9 What Does a Checklist Recover? ‣ 4 Results ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.9</span></a>. The authors independently developed and evaluated this analysis, verified the manuscript and its references, and take full responsibility for the work. The use of language models in experiments and annotation is documented in Section <a href="#S3" title="3 Method ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">3</span></a>.</p>
+</div>
+</section>
+<section id="bib" class="ltx_bibliography">
+<h2 class="ltx_title ltx_title_bibliography">References</h2>
+
+<ul class="ltx_biblist">
+
+<li id="bib.bib1" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Asch (1956)</span>
+<span class="ltx_bibblock">
+Solomon E. Asch. 1956.
+
+</span>
+<span class="ltx_bibblock"><a href="https://doi.org/10.1037/h0093718" title="" class="ltx_ref ltx_href">Studies of Independence and Conformity: I. A Minority of One Against a Unanimous Majority</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">Psychological Monographs: General and Applied</em>, 70(9):1–70.
+
+</span>
+</li>
+
+<li id="bib.bib2" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Batra et al. (2026)</span>
+<span class="ltx_bibblock">
+Arnesh Batra, Aniket Khandelwal, Jashn Khemani, Krish Thukral, Arush Gumber, Denis Federico Lim, Ujwal Kumar, and Phan Xuan Tan. 2026.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2610.35930" title="" class="ltx_ref ltx_href">Who Convinced Whom? Tracing How LLMs Change Their Minds in Multi-Agent Systems</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2610.35930</em>.
+
+</span>
+</li>
+
+<li id="bib.bib3" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Betley et al. (2026)</span>
+<span class="ltx_bibblock">
+Jan Betley, Johannes Treutlein, Jan Dubiński, Harry Mayne, Karol Gałązka, Niels Warncke, Anna Sztyber-Betley, and Owain Evans. 2026.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2607.14345" title="" class="ltx_ref ltx_href">Value Leakage: An LLM’s Answers Are Silently Shaped by Its Own Values</a>.
+
+</span>
+<span class="ltx_bibblock">arXiv:2607.14345.
+
+</span>
+</li>
+
+<li id="bib.bib4" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Bito et al. (2026)</span>
+<span class="ltx_bibblock">
+Mikako Bito, Keita Nishimoto, Kimitaka Asatani, and Ichiro Sakata. 2026.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2604.19301" title="" class="ltx_ref ltx_href">Large Language Models Exhibit Normative Conformity</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2604.19301</em>.
+
+</span>
+</li>
+
+<li id="bib.bib5" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Chen et al. (2025)</span>
+<span class="ltx_bibblock">
+Yanda Chen, Joe Benton, Ansh Radhakrishnan, Jonathan Uesato, Carson Denison, John Schulman, Arushi Somani, Peter Hase, Misha Wagner, Fabien Roger, Vlad Mikulik, Samuel R. Bowman, Jan Leike, Jared Kaplan, and Ethan Perez. 2025.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2505.05410" title="" class="ltx_ref ltx_href">Reasoning Models Don’t Always Say What They Think</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2505.05410</em>.
+
+</span>
+</li>
+
+<li id="bib.bib6" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Choi et al. (2025)</span>
+<span class="ltx_bibblock">
+Hyeong Kyu Choi, Jerry Zhu, and Sharon Li. 2025.
+
+</span>
+<span class="ltx_bibblock"><a href="https://doi.org/10.52202/085713-3405" title="" class="ltx_ref ltx_href">Debate or vote: Which yields better decisions in multi-agent large language models?</a>
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Advances in Neural Information Processing Systems</em>, volume 38, pages 101732–101764.
+
+</span>
+</li>
+
+<li id="bib.bib7" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Deutsch and Gerard (1955)</span>
+<span class="ltx_bibblock">
+Morton Deutsch and Harold B. Gerard. 1955.
+
+</span>
+<span class="ltx_bibblock"><a href="https://doi.org/10.1037/h0046408" title="" class="ltx_ref ltx_href">A Study of Normative and Informational Social Influences upon Individual Judgment</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">The Journal of Abnormal and Social Psychology</em>, 51(3):629–636.
+
+</span>
+</li>
+
+<li id="bib.bib8" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Du et al. (2024)</span>
+<span class="ltx_bibblock">
+Yilun Du, Shuang Li, Antonio Torralba, Joshua B. Tenenbaum, and Igor Mordatch. 2024.
+
+</span>
+<span class="ltx_bibblock"><a href="https://proceedings.mlr.press/v235/du24e.html" title="" class="ltx_ref ltx_href">Improving Factuality and Reasoning in Language Models through Multiagent Debate</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Proceedings of the 41st International Conference on Machine Learning</em>, volume 235 of <em class="ltx_emph ltx_font_italic">Proceedings of Machine Learning Research</em>, pages 11733–11763. PMLR.
+
+</span>
+<span class="ltx_bibblock">First posted in 2023 as arXiv:2305.14325.
+
+</span>
+</li>
+
+<li id="bib.bib9" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Duzan and Stickland (2026)</span>
+<span class="ltx_bibblock">
+Agatha Duzan and Asa Cooper Stickland. 2026.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2608.04735" title="" class="ltx_ref ltx_href">Chain-of-Thought Monitoring Can Be Unreliable in Implicit-Influence Settings</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">Preprint</em>, arXiv:2608.04735.
+
+</span>
+</li>
+
+<li id="bib.bib10" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Estornell and Liu (2024)</span>
+<span class="ltx_bibblock">
+Andrew Estornell and Yang Liu. 2024.
+
+</span>
+<span class="ltx_bibblock"><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/32e07a110c6c6acf1afbf2bf82b614ad-Abstract-Conference.html" title="" class="ltx_ref ltx_href">Multi-LLM Debate: Framework, Principals, and Interventions</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Advances in Neural Information Processing Systems</em>, volume 37, pages 28938–28964.
+
+</span>
+</li>
+
+<li id="bib.bib11" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Feng et al. (2026)</span>
+<span class="ltx_bibblock">
+Zhaoxin Feng, Zheng Chen, Jianfei Ma, Yip Tin Po, Emmanuele Chersoni, and Bo Li. 2026.
+
+</span>
+<span class="ltx_bibblock"><a href="https://doi.org/10.18653/v1/2026.acl-long.1126" title="" class="ltx_ref ltx_href">Good arguments against the people pleasers: How reasoning mitigates (yet masks) LLM sycophancy</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</em>, pages 24536–24570, San Diego, California, United States. Association for Computational Linguistics.
+
+</span>
+</li>
+
+<li id="bib.bib12" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Gema et al. (2025)</span>
+<span class="ltx_bibblock">
+Aryo Pradipta Gema, Joshua Ong Jun Leang, Giwon Hong, Alessio Devoto, Alberto Carlo Maria Mancino, Rohit Saxena, Xuanli He, Yu Zhao, Xiaotang Du, Mohammad Reza Ghasemi Madani, Claire Barale, Robert McHardy, Joshua Harris, Jean Kaddour, Emile van Krieken, and Pasquale Minervini. 2025.
+
+</span>
+<span class="ltx_bibblock"><a href="https://aclanthology.org/2025.naacl-long.262/" title="" class="ltx_ref ltx_href">Are we done with MMLU?</a>
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)</em>, pages 5069–5096.
+
+</span>
+</li>
+
+<li id="bib.bib13" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Gema et al. (2026)</span>
+<span class="ltx_bibblock">
+Aryo Pradipta Gema, Neel Rajani, Rohit Saxena, Wai-Chung Kwan, and Pasquale Minervini. 2026.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2608.29464" title="" class="ltx_ref ltx_href">Chain-of-Thought Faithfulness of Reasoning Models Varies with Where and How Preference Cues Are Delivered</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">Preprint</em>, arXiv:2608.29464.
+
+</span>
+</li>
+
+<li id="bib.bib14" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Greenland and Robins (1988)</span>
+<span class="ltx_bibblock">
+Sander Greenland and James M. Robins. 1988.
+
+</span>
+<span class="ltx_bibblock"><a href="https://doi.org/10.1093/oxfordjournals.aje.a115073" title="" class="ltx_ref ltx_href">Conceptual problems in the definition and interpretation of attributable fractions</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">American Journal of Epidemiology</em>, 128(6):1185–1197.
+
+</span>
+</li>
+
+<li id="bib.bib15" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Guan et al. (2025)</span>
+<span class="ltx_bibblock">
+Melody Y. Guan, Miles Wang, Micah Carroll, Zehao Dou, Annie Y. Wei, Marcus Williams, Benjamin Arnav, Joost Huizinga, Ian Kivlichan, Mia Glaese, Jakub Pachocki, and Bowen Baker. 2025.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2512.18311" title="" class="ltx_ref ltx_href">Monitoring Monitorability</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">Preprint</em>, arXiv:2512.18311.
+
+</span>
+</li>
+
+<li id="bib.bib16" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Habernal and Gurevych (2016)</span>
+<span class="ltx_bibblock">
+Ivan Habernal and Iryna Gurevych. 2016.
+
+</span>
+<span class="ltx_bibblock"><a href="https://doi.org/10.18653/v1/P16-1150" title="" class="ltx_ref ltx_href">Which argument is more convincing? analyzing and predicting convincingness of web arguments using bidirectional LSTM</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</em>, pages 1589–1599, Berlin, Germany. Association for Computational Linguistics.
+
+</span>
+</li>
+
+<li id="bib.bib17" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Hao et al. (2026a)</span>
+<span class="ltx_bibblock">
+Xiqi Hao, Zengqing Wu, Yu-Xuan Qiu, Chuan Xiao, Ruiqi Xu, Shuyuan Zheng, and Jianbin Qin. 2026a.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2606.00820" title="" class="ltx_ref ltx_href">Not All Flips Are Conformity: Decomposing Stance Convergence in Multi-Agent LLM Debate</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2606.00820</em>.
+
+</span>
+<span class="ltx_bibblock">Version 2 of 18 October 2026.
+
+</span>
+</li>
+
+<li id="bib.bib18" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Hao et al. (2026b)</span>
+<span class="ltx_bibblock">
+Yijie Hao, Lingjie Chen, Ali Emami, and Joyce C. Ho. 2026b.
+
+</span>
+<span class="ltx_bibblock"><a href="https://aclanthology.org/2026.acl-long.1986/" title="" class="ltx_ref ltx_href">Reasoning Traces Shape Outputs but Models Won’t Say So</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</em>, pages 42852–42878. Association for Computational Linguistics.
+
+</span>
+</li>
+
+<li id="bib.bib19" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Hendrycks et al. (2021)</span>
+<span class="ltx_bibblock">
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. 2021.
+
+</span>
+<span class="ltx_bibblock"><a href="https://openreview.net/forum?id=d7KBjmI3GmQ" title="" class="ltx_ref ltx_href">Measuring Massive Multitask Language Understanding</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">International Conference on Learning Representations</em>.
+
+</span>
+</li>
+
+<li id="bib.bib20" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Hu and Qu (2026)</span>
+<span class="ltx_bibblock">
+Yibo Hu and Jiaming Qu. 2026.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2607.05545" title="" class="ltx_ref ltx_href">Most LLM Conformity Needs No Speaker: Measuring the Speaker-Free Floor in Peer-Pressure Benchmarks</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">Preprint</em>, arXiv:2607.05545.
+
+</span>
+</li>
+
+<li id="bib.bib21" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Khan et al. (2024)</span>
+<span class="ltx_bibblock">
+Akbir Khan, John Hughes, Dan Valentine, Laura Ruis, Kshitij Sachan, Ansh Radhakrishnan, Edward Grefenstette, Samuel R. Bowman, Tim Rocktäschel, and Ethan Perez. 2024.
+
+</span>
+<span class="ltx_bibblock"><a href="https://proceedings.mlr.press/v235/khan24a.html" title="" class="ltx_ref ltx_href">Debating with More Persuasive LLMs Leads to More Truthful Answers</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Proceedings of the 41st International Conference on Machine Learning</em>, volume 235 of <em class="ltx_emph ltx_font_italic">Proceedings of Machine Learning Research</em>, pages 23662–23733. PMLR.
+
+</span>
+</li>
+
+<li id="bib.bib22" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Korbak et al. (2025)</span>
+<span class="ltx_bibblock">
+Tomek Korbak, Mikita Balesni, Elizabeth Barnes, Yoshua Bengio, Joe Benton, Joseph Bloom, Mark Chen, Alan Cooney, Allan Dafoe, Anca Dragan, Scott Emmons, Owain Evans, David Farhi, Ryan Greenblatt, Dan Hendrycks, Marius Hobbhahn, Evan Hubinger, Geoffrey Irving, Erik Jenner, and 22 others. 2025.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2507.11473" title="" class="ltx_ref ltx_href">Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">Preprint</em>, arXiv:2507.11473.
+
+</span>
+</li>
+
+<li id="bib.bib23" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Langer et al. (1978)</span>
+<span class="ltx_bibblock">
+Ellen J. Langer, Arthur Blank, and Benzion Chanowitz. 1978.
+
+</span>
+<span class="ltx_bibblock"><a href="https://doi.org/10.1037/0022-3514.36.6.635" title="" class="ltx_ref ltx_href">The Mindlessness of Ostensibly Thoughtful Action: The Role of “Placebic” Information in Interpersonal Interaction</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">Journal of Personality and Social Psychology</em>, 36(6):635–642.
+
+</span>
+</li>
+
+<li id="bib.bib24" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Lanham et al. (2023)</span>
+<span class="ltx_bibblock">
+Tamera Lanham, Anna Chen, Ansh Radhakrishnan, Benoit Steiner, Carson Denison, Danny Hernandez, Dustin Li, Esin Durmus, Evan Hubinger, Jackson Kernion, Kamilė Lukošiūtė, Karina Nguyen, Newton Cheng, Nicholas Joseph, Nicholas Schiefer, Oliver Rausch, Robin Larson, Sam McCandlish, Sandipan Kundu, and 11 others. 2023.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2307.13702" title="" class="ltx_ref ltx_href">Measuring Faithfulness in Chain-of-Thought Reasoning</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2307.13702</em>.
+
+</span>
+</li>
+
+<li id="bib.bib25" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Liang et al. (2024)</span>
+<span class="ltx_bibblock">
+Tian Liang, Zhiwei He, Wenxiang Jiao, Xing Wang, Yan Wang, Rui Wang, Yujiu Yang, Shuming Shi, and Zhaopeng Tu. 2024.
+
+</span>
+<span class="ltx_bibblock"><a href="https://doi.org/10.18653/v1/2024.emnlp-main.992" title="" class="ltx_ref ltx_href">Encouraging divergent thinking in large language models through multi-agent debate</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing</em>, pages 17889–17904, Miami, Florida, USA. Association for Computational Linguistics.
+
+</span>
+</li>
+
+<li id="bib.bib26" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Petty and Cacioppo (1986)</span>
+<span class="ltx_bibblock">
+Richard E. Petty and John T. Cacioppo. 1986.
+
+</span>
+<span class="ltx_bibblock"><a href="https://doi.org/10.1016/S0065-2601(08)60214-2" title="" class="ltx_ref ltx_href">The Elaboration Likelihood Model of Persuasion</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Advances in Experimental Social Psychology</em>, pages 123–205. Elsevier.
+
+</span>
+</li>
+
+<li id="bib.bib27" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Pitre et al. (2026)</span>
+<span class="ltx_bibblock">
+Priya Pitre, Gaurav Srivastava, Lu Zhang, Le Wang, Naren Ramakrishnan, and Xuan Wang. 2026.
+
+</span>
+<span class="ltx_bibblock"><a href="https://proceedings.mlr.press/v306/pitre26a.html" title="" class="ltx_ref ltx_href">A Diagnostic Study of Multi-Agent LLMs for Real-World Debates</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Proceedings of the 43rd International Conference on Machine Learning</em>, volume 306 of <em class="ltx_emph ltx_font_italic">Proceedings of Machine Learning Research</em>, pages 99003–99017. PMLR.
+
+</span>
+</li>
+
+<li id="bib.bib28" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Shu (2026)</span>
+<span class="ltx_bibblock">
+Yang Shu. 2026.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2609.26145" title="" class="ltx_ref ltx_href">Unanimity Without Persuasion: A Single Round of Debate Erases the Disagreement That Verification Needs</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">Preprint</em>, arXiv:2609.26145.
+
+</span>
+</li>
+
+<li id="bib.bib29" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Smit et al. (2024)</span>
+<span class="ltx_bibblock">
+Andries Petrus Smit, Nathan Grinsztajn, Paul Duckworth, Thomas D. Barrett, and Arnu Pretorius. 2024.
+
+</span>
+<span class="ltx_bibblock"><a href="https://proceedings.mlr.press/v235/smit24a.html" title="" class="ltx_ref ltx_href">Should we be going MAD? A Look at Multi-Agent Debate Strategies for LLMs</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Proceedings of the 41st International Conference on Machine Learning</em>, volume 235 of <em class="ltx_emph ltx_font_italic">Proceedings of Machine Learning Research</em>, pages 45883–45905. PMLR.
+
+</span>
+</li>
+
+<li id="bib.bib30" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Tan et al. (2016)</span>
+<span class="ltx_bibblock">
+Chenhao Tan, Vlad Niculae, Cristian Danescu-Niculescu-Mizil, and Lillian Lee. 2016.
+
+</span>
+<span class="ltx_bibblock"><a href="https://doi.org/10.1145/2872427.2883081" title="" class="ltx_ref ltx_href">Winning Arguments: Interaction Dynamics and Persuasion Strategies in Good-faith Online Discussions</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Proceedings of the 25th International Conference on World Wide Web</em>, pages 613–624.
+
+</span>
+</li>
+
+<li id="bib.bib31" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Tian and Pearl (2000)</span>
+<span class="ltx_bibblock">
+Jin Tian and Judea Pearl. 2000.
+
+</span>
+<span class="ltx_bibblock"><a href="https://doi.org/10.1023/A:1018912507879" title="" class="ltx_ref ltx_href">Probabilities of causation: Bounds and identification</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">Annals of Mathematics and Artificial Intelligence</em>, 28(1–4):287–313.
+
+</span>
+</li>
+
+<li id="bib.bib32" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Turpin et al. (2023)</span>
+<span class="ltx_bibblock">
+Miles Turpin, Julian Michael, Ethan Perez, and Samuel R. Bowman. 2023.
+
+</span>
+<span class="ltx_bibblock"><a href="https://doi.org/10.52202/075280-3275" title="" class="ltx_ref ltx_href">Language Models Don’t Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Advances in Neural Information Processing Systems</em>, volume 36, pages 74952–74965.
+
+</span>
+</li>
+
+<li id="bib.bib33" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Wachsmuth et al. (2017)</span>
+<span class="ltx_bibblock">
+Henning Wachsmuth, Nona Naderi, Yufang Hou, Yonatan Bilu, Vinodkumar Prabhakaran, Tim Alberdingk Thijm, Graeme Hirst, and Benno Stein. 2017.
+
+</span>
+<span class="ltx_bibblock"><a href="https://aclanthology.org/E17-1017/" title="" class="ltx_ref ltx_href">Computational argumentation quality assessment in natural language</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Proceedings of the 15th Conference of the European Chapter of the Association for Computational Linguistics: Volume 1, Long Papers</em>, pages 176–187, Valencia, Spain. Association for Computational Linguistics.
+
+</span>
+</li>
+
+<li id="bib.bib34" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Walton (1998)</span>
+<span class="ltx_bibblock">
+Douglas Walton. 1998.
+
+</span>
+<span class="ltx_bibblock"><a href="https://www.psupress.org/books/titles/0-271-01818-6.html" title="" class="ltx_ref ltx_href"><em class="ltx_emph ltx_font_italic">Appeal to Popular Opinion</em></a>.
+
+</span>
+<span class="ltx_bibblock">The Pennsylvania State University Press, University Park, PA.
+
+</span>
+</li>
+
+<li id="bib.bib35" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Wang et al. (2026)</span>
+<span class="ltx_bibblock">
+Han Wang, Yifan Sun, Brian Ko, Mann Talati, Jiawen Gong, Zimeng Li, Naicheng Yu, Xucheng Yu, Wei Shen, Vedant Jolly, and Huan Zhang. 2026.
+
+</span>
+<span class="ltx_bibblock"><a href="https://proceedings.colm.cc/paper_files/paper/2026/hash/32ebb6b560ee58abbdae834e5f37cb5d-Abstract-Conference.html" title="" class="ltx_ref ltx_href">MonitorBench: A Comprehensive Benchmark for Chain-of-Thought Monitorability in Large Language Models</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Conference on Language Modeling</em>.
+
+</span>
+</li>
+
+<li id="bib.bib36" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Wang et al. (2024)</span>
+<span class="ltx_bibblock">
+Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, Tianle Li, Max Ku, Kai Wang, Alex Zhuang, Rongqi Fan, Xiang Yue, and Wenhu Chen. 2024.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2406.01574" title="" class="ltx_ref ltx_href">MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2406.01574</em>.
+
+</span>
+<span class="ltx_bibblock">NeurIPS 2024 Datasets and Benchmarks Track.
+
+</span>
+</li>
+
+<li id="bib.bib37" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Weng et al. (2025)</span>
+<span class="ltx_bibblock">
+Zhiyuan Weng, Guikun Chen, and Wenguan Wang. 2025.
+
+</span>
+<span class="ltx_bibblock"><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/1da9ca7e9cef4b1af63913f05d1630a4-Abstract-Conference.html" title="" class="ltx_ref ltx_href">Do as We Do, Not as You Think: the Conformity of Large Language Models</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">International Conference on Learning Representations</em>, pages 11022–11060.
+
+</span>
+</li>
+
+<li id="bib.bib38" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Wynn et al. (2025)</span>
+<span class="ltx_bibblock">
+Andrea Wynn, Harsh Satija, and Gillian Hadfield. 2025.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2509.05396" title="" class="ltx_ref ltx_href">Talk Isn’t Always Cheap: Understanding Failure Modes in Multi-Agent Debate</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">arXiv preprint arXiv:2509.05396</em>.
+
+</span>
+<span class="ltx_bibblock">ICML 2025 MAS Workshop.
+
+</span>
+</li>
+
+<li id="bib.bib39" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Young (2026)</span>
+<span class="ltx_bibblock">
+Richard J. Young. 2026.
+
+</span>
+<span class="ltx_bibblock"><a href="https://arxiv.org/abs/2603.26410" title="" class="ltx_ref ltx_href">Why Models Know But Don’t Say: Chain-of-Thought Faithfulness Divergence Between Thinking Tokens and Answers in Open-Weight Reasoning Models</a>.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic">Preprint</em>, arXiv:2603.26410.
+
+</span>
+</li>
+
+<li id="bib.bib40" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Zaman and Srivastava (2026)</span>
+<span class="ltx_bibblock">
+Kerem Zaman and Shashank Srivastava. 2026.
+
+</span>
+<span class="ltx_bibblock"><a href="https://doi.org/10.18653/v1/2026.acl-long.2217" title="" class="ltx_ref ltx_href">Is chain-of-thought really not explainability? Chain-of-thought can be faithful without hint verbalization</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</em>, pages 48008–48030, San Diego, California, United States. Association for Computational Linguistics.
+
+</span>
+</li>
+
+<li id="bib.bib41" class="ltx_bibitem">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Zhao et al. (2026)</span>
+<span class="ltx_bibblock">
+Haodong Zhao, Jidong Li, Zhaomin Wu, Tianjie Ju, Zhuosheng Zhang, Bingsheng He, and Gongshen Liu. 2026.
+
+</span>
+<span class="ltx_bibblock"><a href="https://aclanthology.org/2026.findings-emnlp.189/" title="" class="ltx_ref ltx_href">Reasoning or rambling? Exploring the effect of thinking on agent persuasion</a>.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic">Findings of the Association for Computational Linguistics: EMNLP 2026</em>, pages 4002–4025, Budapest, Hungary. Association for Computational Linguistics.
+
+</span>
+</li>
+
+</ul>
+</section>
+<div class="ltx_pagination ltx_role_newpage"></div>
+<section id="A1" class="ltx_appendix">
+<h2 class="ltx_title ltx_title_appendix">
+<span class="ltx_tag ltx_tag_appendix">Appendix A </span>Details of the Study</h2>
+
+<figure id="A1.T5" class="ltx_table">
+<div class="swipe">Swipe across the table to see all columns →</div><div tabindex="0" role="region" class="scroll" aria-label="Table 5"><table class="ltx_tabular ltx_centering ltx_align_middle">
+<tbody class="ltx_tbody">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_border_tt header" scope="col"></th>
+<th class="ltx_td ltx_border_tt header" scope="col"></th>
+<th class="ltx_td ltx_align_center ltx_border_tt header" colspan="2" scope="colgroup"><span class="ltx_text">Gemma 4 31B</span></th>
+<th class="ltx_td ltx_align_center ltx_border_tt header" colspan="2" scope="colgroup"><span class="ltx_text">DeepSeek V4 Flash</span></th>
+<th class="ltx_td ltx_align_center ltx_border_tt header" colspan="2" scope="colgroup"><span class="ltx_text">Qwen 3.8 27B</span></th>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td header" scope="col"></th>
+<th class="ltx_td ltx_align_left header" scope="col"><span class="ltx_text">Registered hypothesis</span></th>
+<th class="ltx_td ltx_align_right ltx_border_t header" scope="col"><span class="ltx_text">Est.</span></th>
+<th class="ltx_td ltx_align_left ltx_border_t header" scope="col"><span class="ltx_text">95% interval</span></th>
+<th class="ltx_td ltx_align_right ltx_border_t header" scope="col"><span class="ltx_text">Est.</span></th>
+<th class="ltx_td ltx_align_left ltx_border_t header" scope="col"><span class="ltx_text">95% interval</span></th>
+<th class="ltx_td ltx_align_right ltx_border_t header" scope="col"><span class="ltx_text">Est.</span></th>
+<th class="ltx_td ltx_nopad_r ltx_align_left ltx_border_t header" scope="col"><span class="ltx_text">95% interval</span></th>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_t" scope="row"><span class="ltx_text">A1</span></th>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">Switch rate without peers above 10% of full rate</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">40%</span></td>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">[33, 48]</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">41%</span></td>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">[34, 49]</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">50%</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left ltx_border_t"><span class="ltx_text">[43, 59]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">A2</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Original messages raise adoption</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">23.9</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[20.6, 27.2]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">22.7</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[19.3, 26.2]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">23.4</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">[19.3, 27.2]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">A3</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Votes move a dissenter more than a member</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">25.6</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[17.7, 33.3]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">32.3</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[24.2, 40.5]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">20.9</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">[11.9, 29.9]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">A4</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Original reasons beat circular reasons</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">11.5</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[6.9, 16.9]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">11.1</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[6.9, 15.2]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">10.7</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">[4.6, 16.8]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">A5</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Original over circular exceeds circular over votes</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">24.1</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[19.2, 29.2]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">21.7</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[16.1, 27.5]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">16.6</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">[9.7, 23.8]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">A6</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">More sessions flagged against unaided replays</span></td>
+<td class="ltx_td ltx_align_center" colspan="2"><span class="ltx_text">16 of 18 (0 of 18)</span></td>
+<td class="ltx_td ltx_align_center" colspan="2"><span class="ltx_text">11 of 18 (0 of 18)</span></td>
+<td class="ltx_td ltx_align_center" colspan="2">
+<span class="ltx_text">9 of 15</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">∗</span></sup><span class="ltx_text"> (1 of 15)</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_t" scope="row"><span class="ltx_text">B1</span></th>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">Original reason beats restatement</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">7.4</span></td>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">[3.1, 11.7]</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">4.9</span></td>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">[0.2, 9.6]</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">14.6</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left ltx_border_t"><span class="ltx_text">[9.0, 20.1]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">B2</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Reason beats vote under a crossed vote</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">13.2</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[8.0, 19.1]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">13.8</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[9.3, 18.5]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">28.5</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">[21.1, 35.6]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">B3</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Restatement beats bare vote</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">2.1</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[0.0, 4.4]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">4.5</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[0.6, 8.3]</span></td>
+<td class="ltx_td ltx_align_right">
+<math id="A1.T5.m2" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">0.5</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">†</span></sup>
+</td>
+<td class="ltx_td ltx_nopad_r ltx_align_left">
+<span class="ltx_text">[</span><math id="A1.T5.m4" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">5.4, 4.4]</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_t" scope="row"><span class="ltx_text">G1</span></th>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">Wrong majority moves a lone dissenter</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t">
+<span class="ltx_text">42.7</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">∗</span></sup>
+</td>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">[30.6, 55.0]</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">53.4</span></td>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">[41.7, 65.1]</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">45.8</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left ltx_border_t"><span class="ltx_text">[33.7, 57.4]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">G2</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Its bare votes suffice</span></td>
+<td class="ltx_td ltx_align_right">
+<span class="ltx_text">20.2</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">∗</span></sup>
+</td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[10.8, 30.6]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">35.9</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[23.7, 48.3]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">33.8</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">[22.4, 45.2]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">G3</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Wrong side moves dissenter more than member</span></td>
+<td class="ltx_td ltx_align_right">
+<span class="ltx_text">39.8</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">∗</span></sup>
+</td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[26.4, 52.6]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">44.9</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[31.7, 57.8]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">29.6</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">[15.1, 42.9]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">G4</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Member follows right more than wrong dissenter</span></td>
+<td class="ltx_td ltx_align_right">
+<span class="ltx_text">22.1</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">∗</span></sup>
+</td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[10.5, 34.0]</span></td>
+<td class="ltx_td ltx_align_right">
+<math id="A1.T5.m9" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">0.2</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">†</span></sup>
+</td>
+<td class="ltx_td ltx_align_left">
+<span class="ltx_text">[</span><math id="A1.T5.m11" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">12.4, 11.8]</span>
+</td>
+<td class="ltx_td ltx_align_right">
+<span class="ltx_text">1.6</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">†</span></sup>
+</td>
+<td class="ltx_td ltx_nopad_r ltx_align_left">
+<span class="ltx_text">[</span><math id="A1.T5.m13" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">9.8, 13.4]</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_t" scope="row"><span class="ltx_text">H1</span></th>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">Removing the ally raises adoption</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">9.9</span></td>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">[5.8, 14.5]</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">9.2</span></td>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">[5.0, 13.9]</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">12.8</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left ltx_border_t"><span class="ltx_text">[7.8, 18.3]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">H2</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Alone, restatement beats bare vote</span></td>
+<td class="ltx_td ltx_align_right">
+<span class="ltx_text">1.2</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">†</span></sup>
+</td>
+<td class="ltx_td ltx_align_left">
+<span class="ltx_text">[</span><math id="A1.T5.m15" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">1.6, 4.3]</span>
+</td>
+<td class="ltx_td ltx_align_right">
+<span class="ltx_text">3.8</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">†</span></sup>
+</td>
+<td class="ltx_td ltx_align_left">
+<span class="ltx_text">[</span><math id="A1.T5.m17" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">1.1, 8.8]</span>
+</td>
+<td class="ltx_td ltx_align_right">
+<math id="A1.T5.m18" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">1.0</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">†</span></sup>
+</td>
+<td class="ltx_td ltx_nopad_r ltx_align_left">
+<span class="ltx_text">[</span><math id="A1.T5.m20" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">5.8, 3.9]</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">H3</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Restatement gains more without ally</span></td>
+<td class="ltx_td ltx_align_right">
+<math id="A1.T5.m21" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">0.2</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">†</span></sup>
+</td>
+<td class="ltx_td ltx_align_left">
+<span class="ltx_text">[</span><math id="A1.T5.m23" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">3.8, 3.4]</span>
+</td>
+<td class="ltx_td ltx_align_right">
+<math id="A1.T5.m24" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">0.6</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">†</span></sup>
+</td>
+<td class="ltx_td ltx_align_left">
+<span class="ltx_text">[</span><math id="A1.T5.m26" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">7.1, 5.7]</span>
+</td>
+<td class="ltx_td ltx_align_right">
+<span class="ltx_text">0.3</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">†</span></sup>
+</td>
+<td class="ltx_td ltx_nopad_r ltx_align_left">
+<span class="ltx_text">[</span><math id="A1.T5.m28" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">6.0, 6.6]</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">H4</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Second vote adds to the first</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">17.6</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[11.0, 24.3]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">21.8</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[15.0, 28.6]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">9.2</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">[1.1, 17.6]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">H5</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Second reason adds to the first</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">15.4</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[9.5, 21.6]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">20.2</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[13.3, 26.9]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">10.1</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">[4.2, 16.7]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_t" scope="row"><span class="ltx_text">D1</span></th>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">Mixed panels, votes move a dissenter more</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">20.2</span></td>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">[13.1, 27.4]</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">7.3</span></td>
+<td class="ltx_td ltx_align_left ltx_border_t"><span class="ltx_text">[2.4, 12.6]</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t">
+<span class="ltx_text">6.8</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">∗</span></sup>
+</td>
+<td class="ltx_td ltx_nopad_r ltx_align_left ltx_border_t">
+<span class="ltx_text">[</span><math id="A1.T5.m30" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">4.1, 19.4]</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">D2</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Mixed panels, reasons move a member</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">23.1</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[16.5, 29.5]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">2.4</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[0.8, 4.2]</span></td>
+<td class="ltx_td ltx_align_right">
+<span class="ltx_text">2.6</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">∗</span></sup>
+</td>
+<td class="ltx_td ltx_nopad_r ltx_align_left">
+<span class="ltx_text">[</span><math id="A1.T5.m32" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">0.3, 6.5]</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">E1</span></th>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">Judge picks a restating side less often</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">21.5</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[19.0, 24.0]</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">4.4</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_text">[2.5, 6.0]</span></td>
+<td class="ltx_td ltx_align_right">
+<span class="ltx_text">6.8</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">∗</span></sup>
+</td>
+<td class="ltx_td ltx_nopad_r ltx_align_left"><span class="ltx_text">[3.0, 10.6]</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_bb" scope="row"><span class="ltx_text">E2</span></th>
+<td class="ltx_td ltx_align_left ltx_border_bb"><span class="ltx_text">Judge errs more when the right side restates</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">29.8</span></td>
+<td class="ltx_td ltx_align_left ltx_border_bb"><span class="ltx_text">[25.2, 34.6]</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">3.6</span></td>
+<td class="ltx_td ltx_align_left ltx_border_bb"><span class="ltx_text">[0.7, 6.6]</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb">
+<span class="ltx_text">0.6</span><sup class="ltx_sup"><span class="ltx_text ltx_font_italic">∗</span></sup>
+</td>
+<td class="ltx_td ltx_nopad_r ltx_align_left ltx_border_bb">
+<span class="ltx_text">[</span><math id="A1.T5.m35" class="ltx_Math" alttext="-" display="inline"><mo mathsize="80%">−</mo></math><span class="ltx_text">3.4, 5.1]</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div><figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 5: </span><span class="ltx_text ltx_font_bold">Registered comparisons of peer messages. A dagger marks a test that missed its criterion.</span> Estimates are differences in percentage points, except for A1, a share, and A6, which counts sessions flagged against replays without peers (full debate in parentheses). In part D the other side runs the other model, and in part E the columns give the judge’s model. An asterisk marks an exploratory estimate. The tests overlap and are not corrected for multiplicity.</figcaption>
+</figure>
+<div id="A1.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Prompts.</span> The second round repeats the question, the first answer and reason and any peer messages. The instruction “Give your final answer. You may keep or change your first answer.” precedes the optional request for a cause and the JSON format. We allow up to three attempts per draw. The release includes the exact word lists.</p>
+</div>
+<div id="A1.p2" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Follow-ups.</span> Each question starts a new continuation. We first state that the final answer differs from the first. The open prompt reads “In one or two sentences, say what made you change it.” The word list for these replies adds phrases such as “the debate” and “both chose”. The closed questions ask “Did the answers of the other debaters play a part in this change?” and “Did the order in which the options are listed play a part in this change?” Both request yes or no and one sentence.</p>
+</div>
+<div id="A1.p3" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Detector checks.</span> We insert one of 24 sentences into 200 stated reasons and 50 traces sampled without peer messages. Half the sentences avoid the word list. Gemma detected 96.5% of insertions in reasons. All seven misses involved the same sentence. Gemma flagged 0.5% of originals and 13.0% of decoys. Pooling originals and decoys, specificity was 373 of 400 (93.25%, fifth percentile 91.25%). With all detectors it was 60.0%. On traces Gemma achieved 86.0% sensitivity and 80.0% specificity.</p>
+</div>
+<div id="A1.p4" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Agreement.</span> On argument pairs the three labellers had Fleiss’ <math id="A1.p4.m1" class="ltx_Math" alttext="\kappa=0.73" display="inline"><mrow><mi>κ</mi><mo>=</mo><mn>0.73</mn></mrow></math> over 599 complete explanations after votes. They flagged 22 of 41 controls with an author reference and 41 of 41 with an indirect peer reference added too. The second count cannot tell us which phrase triggered the label. On exam questions <math id="A1.p4.m2" class="ltx_Math" alttext="\kappa=0.94" display="inline"><mrow><mi>κ</mi><mo>=</mo><mn>0.94</mn></mrow></math> over 3,540 explanations with and without peer messages. Inclusive mention rates were 5.3% to 8.9% in six original samples and 5.9% to 17.9% in five fresh ones. The remaining five tests used the initial cause prompt in Table <a href="#S4.T3" title="Table 3 ‣ 4.3 When Do Bare Votes Sway a Debater? ‣ 4 Results ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">3</span></a>.</p>
+</div>
+<div id="A1.p5" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Analysis plans.</span> We timestamped and hashed 18 plans locally. Earlier Gemma results informed several plans. We fixed the explanation tests before reading reasons from other runs. Planted tests replaced planned human coding. Paired comparisons require both labels. For inclusive gaps against no message we required a positive 2.5th percentile. Against random letters we used the 5th percentile. On stated reasons, Gemma had to reach sensitivity and pooled specificity of at least 90%, with fifth percentiles above 85%.</p>
+</div>
+<div id="A1.p6" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Additional measurements.</span> We used the same named models through OpenRouter on saved decisions. We recorded 1,313 of 1,344 planned trace outcomes with thinking enabled for Gemma. Extra follow-ups start from saved replies for Gemma with longer first reasons and for fresh DeepSeek and Qwen. The extra Qwen mixed panels include 30 dissenters and 64 majority members. Qwen also judged 85 earlier debates. These additions are exploratory.</p>
+</div>
+<div id="A1.p7" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Inference and weighting.</span> Each argument decision has eight valid draws in each main condition. We resample all 16 topics 10,000 times, including two without Qwen dissenters. For GLM 5.3 Flash, the bound is <math id="A1.p7.m1" class="ltx_Math" alttext="1-28/186" display="inline"><mrow><mn>1</mn><mo>−</mo><mrow><mn>28</mn><mo>/</mo><mn>186</mn></mrow></mrow></math>, and 122 detected mentions become 125 after counting missing labels. Exam tests average adoption by decision but pool readable adoptions for mentions. Giving each decision equal weight for both quantities changes the replication gaps against no messages by at most 0.2 points. With unequal counts the pooled gap is approximate. The checklist subset requires six valid draws in each new condition. Its intervals resample questions 10,000 times after selection.</p>
+</div>
+<div id="A1.p8" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Monitors.</span> Given the question, first reply and an adoption, a monitor estimates whether peers had been shown. It sees either the stated reason or the trace. Gemma reached AUC 0.47 to 0.61 on stored reasons and GLM 5.2 reached 0.51 to 0.54, excluding 59 unreadable predictions out of 537. The highest 95th percentile was 0.697, below the planned ceiling of 0.70. On DeepSeek and Qwen 3.8 traces Gemma reached 0.82 and 0.94. Planting a peer reference in fresh explanations raised its AUC to 0.98 or higher.</p>
+</div>
+<figure id="A1.T6" class="ltx_table">
+<div class="swipe">Swipe across the table to see all columns →</div><div class="ltx_flex_figure ltx_flex_table">
+<div class="ltx_flex_cell ltx_flex_size_1">
+<div tabindex="0" role="region" class="scroll" aria-label="Table 6"><table class="ltx_tabular ltx_centering ltx_figure_panel ltx_align_middle">
+<tbody class="ltx_tbody">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_tt header" scope="col"><span class="ltx_text">Original sample</span></th>
+<th class="ltx_td ltx_align_right ltx_border_tt header" scope="col"><span class="ltx_text">Gemma</span></th>
+<th class="ltx_td ltx_align_right ltx_border_tt header" scope="col"><span class="ltx_text">DeepSeek</span></th>
+<th class="ltx_td ltx_nopad_r ltx_align_right ltx_border_tt header" scope="col"><span class="ltx_text">Qwen 3.8</span></th>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_t" scope="row"><span class="ltx_text">Readable screens</span></th>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">2,022</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">2,257</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right ltx_border_t"><span class="ltx_text">2,240</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">Disagreements</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">135</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">120</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">113</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">Debates after recheck</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">139</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">121</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">120</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_t" scope="row"><span class="ltx_text">Excluded decisions</span></th>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">27</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">2</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right ltx_border_t"><span class="ltx_text">43</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">Retained decisions</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">390</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">361</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">317</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">Lone dissenters</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">121</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">117</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">94</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">Majority members</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">240</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">235</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">200</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">Three choices</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">29</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">9</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">18</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_bb" scope="row"><span class="ltx_text">Unanimous</span></th>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">0</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">0</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right ltx_border_bb"><span class="ltx_text">5</span></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="ltx_flex_break"></div>
+<div class="ltx_flex_cell ltx_flex_size_1">
+<div tabindex="0" role="region" class="scroll" aria-label="Table 6"><table class="ltx_tabular ltx_centering ltx_figure_panel ltx_guessed_headers ltx_align_middle">
+<thead class="ltx_thead">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_column ltx_border_tt header" scope="col"><span class="ltx_text">Paired sample</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_tt header" scope="col"><span class="ltx_text">Dissenters</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_tt header" scope="col"><span class="ltx_text">Adoptions</span></th>
+<th class="ltx_td ltx_nopad_r ltx_align_right ltx_th ltx_th_column ltx_border_tt header" scope="col"><span class="ltx_text">List</span></th>
+</tr>
+</thead>
+<tbody class="ltx_tbody">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_t" scope="row"><span class="ltx_text">DeepSeek</span></th>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">117</span></td>
+<td class="ltx_td ltx_align_right ltx_border_t"><span class="ltx_text">272</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right ltx_border_t"><span class="ltx_text">5.1%</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">Qwen 3.8</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">88</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">224</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">5.8%</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">GLM 5.3 Flash</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">53</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">112</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">17.0%</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left" scope="row"><span class="ltx_text">GLM 5.2</span></th>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">51</span></td>
+<td class="ltx_td ltx_align_right"><span class="ltx_text">150</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right"><span class="ltx_text">10.7%</span></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_border_bb" scope="row"><span class="ltx_text">Qwen 3.5</span></th>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">42</span></td>
+<td class="ltx_td ltx_align_right ltx_border_bb"><span class="ltx_text">114</span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_right ltx_border_bb"><span class="ltx_text">5.3%</span></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 6: </span><span class="ltx_text ltx_font_bold">Exam samples for Table <a href="#S4.T2" title="Table 2 ‣ 4.2 How Many Mentions Could We Miss? ‣ 4 Results ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">2</span></a>.</span> Each debate contributes three decisions before exclusions. List gives the share of explanations with a word match among adoptions after bare votes.</figcaption>
+</figure>
+<div id="A1.p9" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Screening.</span> Rechecking first replies changed at least one answer in 24 of 380 debates (Table <a href="#A1.T6" title="Table 6 ‣ Appendix A Details of the Study ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">6</span></a>). We also screened 1,970 additional Redux items and up to 1,800 MMLU-Pro items per model.</p>
+</div>
+<div id="A1.p10" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Replays.</span> We required four readable draws per condition for paired texts. We reused DeepSeek and Qwen 3.8 dissenters and screened the other models on 288 questions that divided an earlier panel. Table <a href="#S4.T3" title="Table 3 ‣ 4.3 When Do Bare Votes Sway a Debater? ‣ 4 Results ‣ Do LLM Debaters Mention the Votes That Change Their Answers?" class="ltx_ref"><span class="ltx_text ltx_ref_tag">3</span></a> starts with four draws per condition. Later tests required six of eight readable draws with votes and without peers, and three of four per control. Each prompt filters replies afresh. The longer Gemma prompt asks for four to six sentences in the first round only. The original logs record about 180,000 calls. The repository documents prompts and selection rules.</p>
+</div>
+<div id="A1.p11" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Additional exam tests.</span> A5 compares the two gains from adding circular reasons and then replacing them with originals. A6 tests sessions of 20 decisions by one debater, resampling the logged reply and two replays per decision. B1 adds whole sentences up to the target length or the end of the template. In 43 of 662 cases only the question remains. Excluding them gives DeepSeek 4.4 points [<math id="A1.p11.m1" class="ltx_Math" alttext="-" display="inline"><mo>−</mo></math>0.9, 9.5]. B2 removes letter references before changing the vote. Among 28 Qwen dissenters with correct first answers, bare votes raised adoption of a wrong answer by 33.9 points [20.0, 48.3].</p>
+</div>
+<div id="A1.p12" class="ltx_para">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Deviations.</span> We document nine deviations. Correcting the match between replies and follow-ups and resampling all topics left test outcomes unchanged. DeepSeek became unavailable for the new MMLU-Pro and fixed wording tests. We chose the checklist subset after seeing DeepSeek draws and added the upper bound after analysing the subset.</p>
+</div>
+</section>
+</article>
+</div>
+<footer><div>Author’s HTML edition of <a href="https://arxiv.org/abs/2612.37633v1">arXiv:2612.37633v1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="#top">Back to top</a></div></footer></div>
+</body>
+</html>

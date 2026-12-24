@@ -237,6 +237,16 @@ figcaption,
   margin-bottom: 20px
 }
 
+.paper-id {
+  text-transform: none;
+  letter-spacing: .045em
+}
+
+.paper-id:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em
+}
+
 .dot {
   display: inline-block;
   width: 8px;
@@ -286,6 +296,7 @@ em {
 }
 
 .actions {
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 24px
 }
@@ -315,13 +326,9 @@ em {
   background: #1d2cc5
 }
 
-.button small {
-  font: 11px var(--mono);
-  opacity: .85
-}
-
-.button span {
-  font-size: 18px
+.button .icon {
+  width: 17px;
+  height: 17px
 }
 
 #switches {
@@ -1173,13 +1180,17 @@ footer a:last-child {
 }
 
 @media(max-width:365px) {
+  .paper-date {
+    display: none
+  }
+
   .button {
     font-size: 13px;
     gap: 6px;
     padding-inline: 11px
   }
 
-  .button small,
+  .button .icon,
   .resources a span {
     display: none
   }

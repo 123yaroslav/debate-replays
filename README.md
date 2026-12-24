@@ -1,6 +1,6 @@
-[![Do LLM Debaters Mention the Votes That Change Their Answers? A preprint by Yaroslav Rogoza, ITMO University. All three models switched to the majority more often when shown the votes.](docs/social.png)](https://123yaroslav.github.io/debate-replays/)
+[![Do LLM Debaters Mention the Votes That Change Their Answers? A preprint by Yaroslav Rogoza, ITMO University. All three models switched to the majority more often when shown the votes.](docs/social.png)](https://arxiv.org/abs/2612.37633)
 
-[Paper](https://123yaroslav.github.io/debate-replays/paper.pdf) · [Interactive results](https://123yaroslav.github.io/debate-replays/) · [Data](data/) · [Prompts](research/PROMPTS.md) · [BibTeX](docs/citation.bib)
+[**arXiv:2612.37633**](https://arxiv.org/abs/2612.37633) · [PDF](https://arxiv.org/pdf/2612.37633) · [HTML](https://123yaroslav.github.io/debate-replays/paper.html) · [Interactive results](https://123yaroslav.github.io/debate-replays/) · [Data](data/) · [Prompts](research/PROMPTS.md) · [BibTeX](https://123yaroslav.github.io/debate-replays/citation.bib)
 
 Three copies of a model judged which of two arguments was more convincing. When they split two to one, we asked the dissenter to judge again. Sometimes it saw the other votes. Sometimes we hid them.
 

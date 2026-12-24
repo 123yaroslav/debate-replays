@@ -11,12 +11,15 @@ authors:
 repository-code: "https://github.com/123yaroslav/debate-replays"
 url: "https://123yaroslav.github.io/debate-replays/"
 preferred-citation:
-  type: generic
+  type: article
   title: "Do LLM Debaters Mention the Votes That Change Their Answers?"
   authors:
     - family-names: Rogoza
       given-names: Yaroslav
       affiliation: ITMO University
   year: 2026
-  notes: Preprint
-  url: "https://123yaroslav.github.io/debate-replays/"
+  status: preprint
+  journal: arXiv
+  notes: "arXiv:2612.37633 [cs.CL]"
+  doi: "10.48550/arXiv.2612.37633"
+  url: "https://arxiv.org/abs/2612.37633"

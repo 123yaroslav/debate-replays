@@ -1,0 +1,120 @@
+@font-face{font-family:News;src:url(fonts/newsreader-latin-wght-normal.woff2);font-weight:200 800}
+@font-face{font-family:News;src:url(fonts/newsreader-latin-wght-italic.woff2);font-weight:200 800;font-style:italic}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-wght-normal.woff2);font-weight:100 900}
+:root{
+  color-scheme:light dark;
+  --ink:#151b34;--muted:#4e576f;--blue:#2e41c9;--page:#fff;
+  --wash:#f1f4fd;--rule:#d5dbea;--sans:DM,system-ui,sans-serif;
+}
+@media screen and (prefers-color-scheme:dark){
+  :root{--page:#151722;--ink:#eef0fc;--muted:#c4c9dd;--blue:#a6b4ff;--wash:#22283e;--rule:#393e51}
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:2rem}
+body{margin:0;color:var(--ink);background:var(--page);font:400 20px/1.56 News,Georgia,serif}
+article,nav{width:min(100% - 40px,730px);margin:0 auto}
+article{padding:54px 0 4rem}
+nav{display:flex;align-items:center;gap:22px;width:min(100% - 40px,1040px);padding:22px 0;border-bottom:1px solid var(--rule);font:600 14px var(--sans)}
+nav a{color:var(--muted)}
+nav .name{margin-right:auto;color:var(--ink);font-size:17px;letter-spacing:-.045em}
+.name:before{content:'';display:inline-block;width:24px;height:24px;vertical-align:middle;background:url(favicon.svg) center/contain no-repeat;margin-right:9px}
+a{color:var(--blue);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:.17em}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3,h6,p{margin:0}
+h1{width:min(100vw - 40px,930px);position:relative;left:50%;transform:translateX(-50%);font-weight:590;font-size:clamp(34px,4.8vw,51px);line-height:1.06;letter-spacing:-.032em;text-align:center;text-wrap:balance}
+.ltx_authors{font:450 16px/1.8 var(--sans);text-align:center;margin:22px auto 8px}
+.sources{display:flex;justify-content:center;align-items:center;gap:20px;font:600 14px var(--sans);margin-bottom:36px}
+.ltx_abstract{border-block:1px solid var(--rule);padding:26px 0}
+.panels{display:flex;align-items:start;gap:16px;justify-content:center}
+.panels .scroll{flex:1;min-width:0;max-width:560px}
+.panels .scroll:first-child:not(:only-child){flex:.8}
+.panels .scroll:has(details[open]){flex:1.75}
+.panels .scroll:only-child:has(details[open]){max-width:100%}
+.ltx_figure .scroll{background:white;border-radius:6px}
+.ltx_figure .scroll .hint,.ltx_figure .scroll .enlarge{color:#3044c4;padding:6px 12px}
+
+.ltx_abstract p{font-size:.97em;line-height:1.51;margin:0}
+h6{color:var(--blue);font:700 15px var(--sans);margin-bottom:12px}
+h2,h3{letter-spacing:-.03em;line-height:1.14;font-weight:640;text-wrap:balance}
+h2{font-size:35px;margin-top:2.8rem;margin-bottom:1.1rem}
+h3{font-size:25px;margin-top:2rem;margin-bottom:.9rem}
+.ltx_tag{color:var(--blue);margin-right:.25em;font-weight:700}
+p{margin-bottom:1em}
+cite{font-style:normal}
+.ltx_font_bold{font-weight:680}
+.ltx_font_italic{font-style:italic}
+.ltx_eqn_table{margin:1.4em auto}
+math{font-size:.94em}
+figure{margin:2em 0}
+figure:target,li:target{outline:3px solid var(--blue);outline-offset:7px}
+.scroll{max-width:100%;overflow-x:auto}
+details{width:100%;max-width:870px;margin:auto}
+details[open]{width:140%;max-width:none;min-width:740px}
+summary{list-style:none;cursor:zoom-in;display:block}
+summary::-webkit-details-marker{display:none}
+details[open] summary{cursor:zoom-out}
+.hint{font:500 13px var(--sans);color:var(--muted)}
+.ltx_graphics{display:block;width:100%;height:auto;background:#fff;padding:12px;border-radius:5px}
+.ltx_figure,.ltx_table{position:relative;width:min(100vw - 44px,960px);left:50%;transform:translateX(-50%)}
+
+figcaption{max-width:730px;margin:16px auto 0;font:400 15px/1.53 var(--sans);color:var(--muted)}
+figcaption .ltx_font_bold{color:var(--ink)}
+.ltx_tabular{border-collapse:collapse;white-space:nowrap;margin:auto;font:450 14px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.ltx_flex_cell~.ltx_flex_cell{margin-top:22px}
+.swipe{display:none}
+.ltx_tabular th[scope=row]{font-weight:550;text-align:left}
+.ltx_tabular th.header{background:var(--wash);font-weight:650}
+.ltx_tabular tr:first-child .ltx_td[colspan]{color:var(--blue)}
+.ltx_td{padding:6px 8px;border-bottom:1px solid var(--rule)}
+.ltx_align_right{text-align:right}
+.ltx_align_left{text-align:left}
+.ltx_align_center{text-align:center}
+.ltx_th_column,.ltx_border_tt,.ltx_td[colspan]:first-child{background:var(--wash);font-weight:600}
+.ltx_border_t{border-top:1px solid var(--rule)}
+.ltx_tabular .ltx_font_bold{color:var(--blue)}
+.ltx_tabular tr:hover{background:var(--wash)}
+.ltx_biblist{list-style:none;margin:0;padding:0;font:400 15px/1.5 var(--sans);overflow-wrap:anywhere}
+.ltx_bibitem{margin-bottom:1.3em}
+.ltx_tag_bibitem{display:none}
+footer{font:500 14px var(--sans);text-align:center;padding:1.5rem 0 3rem;border-top:1px solid var(--rule)}
+.enlarge{display:none}
+@media(max-width:760px){
+  .panels{display:grid;grid-template-columns:100%;justify-items:center}
+  .panels .scroll{width:100%}
+  .swipe{display:block;color:var(--muted);font:500 12px var(--sans);margin-bottom:8px}
+  .ltx_tabular th[scope=row]{position:sticky;left:0;background:var(--page);box-shadow:1px 0 var(--rule)}
+  [id="A1.T5"] th[scope=row]{position:static;box-shadow:none}
+  .enlarge{display:block;text-align:right;font:600 12px var(--sans);color:var(--blue);padding-top:5px}
+  details[open] .enlarge{display:none}
+  body{font-size:18px}
+  article{padding:38px 0 5rem}
+  nav{gap:14px;font-size:12px;padding:16px 0}
+  nav .name{font-size:14px}
+  .ltx_authors{font-size:14px;margin:16px auto 9px}
+  .sources{font-size:13px;margin-bottom:26px}
+  h1 br{display:none}
+  h2{font-size:29px}h3{font-size:22px}
+  figure{margin:1.5em 0}
+  .ltx_graphics{padding:5px}
+  figcaption{font-size:14px}
+}
+@media(max-width:420px){
+  nav{gap:10px;width:calc(100% - 28px)}
+  .name:before{display:none}
+  .ltx_table .scroll{border-right:1px solid var(--rule)}
+  .ltx_td{padding:6px}
+}
+@media(max-width:365px){nav a[href="#S3"]{display:none}}
+@media print{
+  nav,.hint,footer,.enlarge,.swipe{display:none}
+  .ltx_abstract p{font-size:11pt}
+  body{font-size:11pt}
+  article{padding:0;width:100%}
+  h1{font-size:26pt}
+  figure,.ltx_figure,.ltx_table{break-inside:avoid;width:100%;transform:none;left:auto}
+  .ltx_tabular{font-size:7pt}
+  .ltx_td{padding:2px}
+  figcaption,.ltx_biblist{font-size:9pt}
+  details[open]{width:100%;min-width:0}
+}
